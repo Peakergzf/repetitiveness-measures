@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The strings S_n of Kociumaka, Navarro and Prezza</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="../math.js"></script>
+</head>
+<body>
+<article class="prose" data-generated="true">
+
+  <a class="backlink" href="../index.html">Back to visualization</a>
+
+  <h1>The strings \(S_n\) of Kociumaka, Navarro and Prezza</h1>
+  <p class="subtitle"><span class="fk-swatch" style="border-top-color:#00b894" aria-hidden="true"></span> Kociumaka, Navarro and Prezza 2023 · One of the <a href="../families.html">separating families</a> of the figure.</p>
+
+  <h2 id="definition">Definition</h2>
+  <p>\(S_n\) is the prefix of length \(n\) of the infinite string with \(b\) at each position \(2^j\) and \(a\) elsewhere (Def. III.1); it has \(\delta \le 2\) and \(\gamma = \Omega(\log n)\) (Lem. III.2). Copies over disjoint alphabets, separated by delimiters, give \(\gamma = \Omega(\delta\log(n/\delta))\) for every \(\delta\) (Thm. III.3). The authors write \(\mathcal{S} = \{S_n : n \ge 1\}\) for the family and give it no name in words.</p>
+  <h2 id="separates">Separates</h2>
+  <p><a href="../edges/delta-gamma.html">\(\delta = o(\gamma)\)</a></p>
+  <h2 id="values">Growth of each measure</h2>
+  <p class="kind-desc">How each measure grows with the length \(n\) on this family, and where each bound comes from. A chain such as \(\delta \to \gamma \to s\) runs along solid arrows of the figure, from the smaller measure to the larger. Where one source accounts for both bounds, it spans both columns. The Kind column says which of five kinds each entry is: <em>stated</em> (1); <em>derived</em> (16); <em>not determined</em> (1). They are explained on <a href="../families.html#family-values">the overview of the families</a>.</p>
+  <div class="table-scroll">
+  <table class="bounds fam-sources">
+    <caption class="sr-only">Growth of each measure on The strings S_n of Kociumaka, Navarro and Prezza, with the source of each bound</caption>
+    <thead><tr><th>Measure</th><th>Growth</th><th>Kind</th><th>Lower bound from</th><th>Upper bound from</th></tr></thead>
+    <tbody>
+      <tr id="v-knp-s-delta"><td><a href="../nodes/delta.html">\(\delta\)</a></td><td class="fam-growth">\(\Theta(1)\)</td><td class="fam-kind fam-kind--paper">stated</td><td colspan="2"><span style="white-space:nowrap"><a href="#ref1">[1]</a> —</span> Lem. III.2: \(\delta \le 2\)</td></tr>
+      <tr id="v-knp-s-nu"><td><a href="../nodes/nu.html">\(\nu\)</a></td><td class="fam-growth">\(O(\log n)\)</td><td class="fam-kind fam-kind--derived">derived</td><td><span class="fam-none">—</span></td><td>From <a href="../edges/r-dloglog.html">\(r = O(\delta\log(n/\delta)\log\delta)\)</a> with \(\delta = \Theta(1)\), carried along \(\nu \to b \to v \to r\)</td></tr>
+      <tr id="v-knp-s-gamma"><td><a href="../nodes/gamma.html">\(\gamma\)</a></td><td class="fam-growth">\(\Theta(\log n)\)</td><td class="fam-kind fam-kind--derived">derived</td><td><span style="white-space:nowrap"><a href="#ref1">[1]</a> —</span> Lem. III.2: \(\gamma \ge \frac12\lfloor\log n\rfloor\)</td><td>From <a href="../edges/r-dloglog.html">\(r = O(\delta\log(n/\delta)\log\delta)\)</a> with \(\delta = \Theta(1)\), carried along \(\gamma \to s \to \chi \to r\)</td></tr>
+      <tr id="v-knp-s-s"><td><a href="../nodes/s.html">\(s\)</a></td><td class="fam-growth">\(\Theta(\log n)\)</td><td class="fam-kind fam-kind--derived">derived</td><td>From \(\gamma\), along \(\gamma \to s\)</td><td>From <a href="../edges/r-dloglog.html">\(r = O(\delta\log(n/\delta)\log\delta)\)</a> with \(\delta = \Theta(1)\), carried along \(s \to \chi \to r\)</td></tr>
+      <tr id="v-knp-s-b"><td><a href="../nodes/b.html">\(b\)</a></td><td class="fam-growth">\(\Theta(\log n)\)</td><td class="fam-kind fam-kind--derived">derived</td><td>From \(\gamma\), along \(\gamma \to s \to b\)</td><td>From <a href="../edges/r-dloglog.html">\(r = O(\delta\log(n/\delta)\log\delta)\)</a> with \(\delta = \Theta(1)\), carried along \(b \to v \to r\)</td></tr>
+      <tr id="v-knp-s-rB"><td><a href="../nodes/rB.html">\(r_B\)</a></td><td class="fam-growth">\(\Omega(\log n)\)</td><td class="fam-kind fam-kind--derived">derived</td><td>From \(\gamma\), along \(\gamma \to s \to b \to r_B\)</td><td><span class="fam-none">only \(O(n)\), which holds for every string</span></td></tr>
+      <tr id="v-knp-s-chi"><td><a href="../nodes/chi.html">\(\chi\)</a></td><td class="fam-growth">\(\Theta(\log n)\)</td><td class="fam-kind fam-kind--derived">derived</td><td>From \(\gamma\), along \(\gamma \to s \to \chi\)</td><td>From <a href="../edges/r-dloglog.html">\(r = O(\delta\log(n/\delta)\log\delta)\)</a> with \(\delta = \Theta(1)\), carried along \(\chi \to r\)</td></tr>
+      <tr id="v-knp-s-c"><td><a href="../nodes/c.html">\(c\)</a></td><td class="fam-growth">\(\Theta(\log n)\)</td><td class="fam-kind fam-kind--derived">derived</td><td>From \(\gamma\), along \(\gamma \to s \to b \to c\)</td><td>From <a href="../edges/grl-dlog.html">\(g_{rl} = O(\delta\log(n/\delta))\)</a> with \(\delta = \Theta(1)\), carried along \(c \to z \to g_{rl}\)</td></tr>
+      <tr id="v-knp-s-v"><td><a href="../nodes/v.html">\(v\)</a></td><td class="fam-growth">\(\Theta(\log n)\)</td><td class="fam-kind fam-kind--derived">derived</td><td>From \(\gamma\), along \(\gamma \to s \to b \to v\)</td><td>From <a href="../edges/r-dloglog.html">\(r = O(\delta\log(n/\delta)\log\delta)\)</a> with \(\delta = \Theta(1)\), carried along \(v \to r\)</td></tr>
+      <tr id="v-knp-s-z"><td><a href="../nodes/z.html">\(z\)</a></td><td class="fam-growth">\(\Theta(\log n)\)</td><td class="fam-kind fam-kind--derived">derived</td><td>From \(\gamma\), along \(\gamma \to s \to b \to c \to z\)</td><td>From <a href="../edges/grl-dlog.html">\(g_{rl} = O(\delta\log(n/\delta))\)</a> with \(\delta = \Theta(1)\), carried along \(z \to g_{rl}\)</td></tr>
+      <tr id="v-knp-s-ell"><td><a href="../nodes/ell.html">\(\ell\)</a></td><td class="fam-growth"><span class="fam-none">—</span></td><td class="fam-kind fam-kind--open">not determined</td><td colspan="2"><span class="fam-none">nothing beyond \(O(n)\)</span></td></tr>
+      <tr id="v-knp-s-zno"><td><a href="../nodes/zno.html">\(z_{no}\)</a></td><td class="fam-growth">\(\Omega(\log n)\), \(O(\log^2 n)\)</td><td class="fam-kind fam-kind--derived">derived</td><td>From \(\gamma\), along \(\gamma \to s \to b \to c \to z \to z_{no}\)</td><td>From <a href="../edges/ze-dlog2.html">\(z_e = O(\delta\log^2(n/\delta))\)</a> with \(\delta = \Theta(1)\), carried along \(z_{no} \to z_{end} \to z_e\)</td></tr>
+      <tr id="v-knp-s-r"><td><a href="../nodes/r.html">\(r\)</a></td><td class="fam-growth">\(\Theta(\log n)\)</td><td class="fam-kind fam-kind--derived">derived</td><td>From \(\gamma\), along \(\gamma \to s \to \chi \to r\)</td><td>From <a href="../edges/r-dloglog.html">\(r = O(\delta\log(n/\delta)\log\delta)\)</a> with \(\delta = \Theta(1)\)</td></tr>
+      <tr id="v-knp-s-zend"><td><a href="../nodes/zend.html">\(z_{end}\)</a></td><td class="fam-growth">\(\Omega(\log n)\), \(O(\log^2 n)\)</td><td class="fam-kind fam-kind--derived">derived</td><td>From \(\gamma\), along \(\gamma \to s \to b \to c \to z \to z_{no} \to z_{end}\)</td><td>From <a href="../edges/ze-dlog2.html">\(z_e = O(\delta\log^2(n/\delta))\)</a> with \(\delta = \Theta(1)\), carried along \(z_{end} \to z_e\)</td></tr>
+      <tr id="v-knp-s-grl"><td><a href="../nodes/grl.html">\(g_{rl}\)</a></td><td class="fam-growth">\(\Theta(\log n)\)</td><td class="fam-kind fam-kind--derived">derived</td><td>From \(\gamma\), along \(\gamma \to s \to b \to v \to g_{rl}\)</td><td>From <a href="../edges/grl-dlog.html">\(g_{rl} = O(\delta\log(n/\delta))\)</a> with \(\delta = \Theta(1)\)</td></tr>
+      <tr id="v-knp-s-ze"><td><a href="../nodes/ze.html">\(z_e\)</a></td><td class="fam-growth">\(\Omega(\log n)\), \(O(\log^2 n)\)</td><td class="fam-kind fam-kind--derived">derived</td><td>From \(\gamma\), along \(\gamma \to s \to b \to c \to z \to z_{no} \to z_{end} \to z_e\)</td><td>From <a href="../edges/ze-dlog2.html">\(z_e = O(\delta\log^2(n/\delta))\)</a> with \(\delta = \Theta(1)\)</td></tr>
+      <tr id="v-knp-s-g"><td><a href="../nodes/g.html">\(g\)</a></td><td class="fam-growth">\(\Omega(\log n)\)</td><td class="fam-kind fam-kind--derived">derived</td><td>From \(\gamma\), along \(\gamma \to s \to b \to v \to g_{rl} \to g\)</td><td><span class="fam-none">only \(O(n)\), which holds for every string</span></td></tr>
+      <tr id="v-knp-s-e"><td><a href="../nodes/e.html">\(e\)</a></td><td class="fam-growth">\(\Omega(\log n)\)</td><td class="fam-kind fam-kind--derived">derived</td><td>From \(\gamma\), along \(\gamma \to s \to \chi \to r \to e\)</td><td><span class="fam-none">only \(O(n)\), which holds for every string</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>References</h2>
+  <ol class="refs">
+    <li id="ref1">Tomasz Kociumaka, Gonzalo Navarro, Nicola Prezza. <em>Toward a Definitive Compressibility Measure for Repetitive Sequences</em>. IEEE Transactions on Information Theory 69(4), 2074–2092, 2023. <a href="https://doi.org/10.1109/TIT.2022.3224382">doi:10.1109/TIT.2022.3224382</a><span style="display:block;color:#5c5852;font-size:.88em">Theorem numbers cited here follow arXiv:1910.02151v3.</span></li>
+  </ol>
+
+  <p style="margin-top:1.6rem"><a class="backlink" href="../index.html">Back to visualization</a></p>
+
+</article>
+
+</body>
+</html>

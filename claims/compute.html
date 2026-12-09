@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Computing it: every claim of this kind</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="../math.js"></script>
+</head>
+<body>
+<article class="prose" data-generated="true">
+
+  <a class="backlink" href="../index.html">Back to visualization</a>
+
+  <h1>Computing it</h1>
+  <p class="subtitle">How hard the measure is to compute. 16 claims, from the detail pages; each name links to the page its claim comes from. The definitions of the measures are under <a href="definition.html">Definition</a>.</p>
+  <ul class="claim-index" aria-label="Every kind of claim">
+    <li><a class="prov prov--primary" href="definition.html">Definition</a> 18</li>
+    <li><a class="prov prov--primary" href="introduced.html">Introduced by</a> 24</li>
+    <li><a class="prov prov--status" href="reachable.html">Reachability</a> 15</li>
+    <li><a class="prov prov--status" href="access.html">Access</a> 6</li>
+    <li><a class="prov prov--status" href="search.html">Indexed search</a> 6</li>
+    <li><a class="prov prov--primary" href="bound.html">Establishes the bound</a> 30</li>
+    <li><a class="prov prov--status" href="derived.html">Follows from</a> 8</li>
+    <li><a class="prov prov--primary" href="separation.html">Separation</a> 37</li>
+    <li><a class="prov prov--open" href="none.html">No separation</a> 2</li>
+    <li><a class="prov prov--primary" href="tight.html">Tightness</a> 7</li>
+    <li><a class="prov prov--primary" href="compute.html" aria-current="page">Computing it</a> 16</li>
+    <li><a class="prov prov--open" href="open.html">Open</a> 9</li>
+    <li><a class="prov prov--status" href="sensitivity-edit.html">Sensitivity to edits</a> 14</li>
+    <li><a class="prov prov--status" href="sensitivity.html">Sensitivity to reversal</a> 18</li>
+    <li><a class="prov prov--status" href="sensitivity-op.html">Sensitivity, other operations</a> 4</li>
+  </ul>
+
+  <div class="table-scroll">
+  <table class="bounds">
+    <caption class="sr-only">Claims with the badge Computing it</caption>
+    <thead><tr><th>Measure or edge</th><th>Statement</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td><a href="../nodes/delta.html" title="substring complexity">\(\delta\)</a></td><td>\(O(n)\) time.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref1">[1]</a> —</span> Lem. 5.7</td></tr>
+      <tr><td><a href="../nodes/gamma.html" title="smallest string attractor">\(\gamma\)</a></td><td>NP-hard to find a smallest attractor: deciding whether \(\gamma \le p\) is NP-complete.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref2">[2]</a> —</span> Thm. 4.2, the case \(k = n\)</td></tr>
+      <tr><td><a href="../nodes/s.html" title="smallest substring equation system">\(s\)</a></td><td>NP-hard, and NP-hard to approximate within \(2757/2756\).</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref3">[3]</a> —</span> Thm. 13</td></tr>
+      <tr><td><a href="../nodes/b.html" title="smallest bidirectional macro scheme">\(b\)</a></td><td>NP-hard to find the smallest bidirectional macro scheme.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref4">[4]</a></span></td></tr>
+      <tr><td><a href="../nodes/rB.html" title="number of equal-letter runs in the bijective BWT">\(r_B\)</a></td><td>Linear time, by way of a linear-time Lyndon factorization and eBWT construction. Whether \(O(n/\log_\sigma n)\) time is achievable, as it is for the BWT, is open; so is finding in \(o(n^2)\) time the rotation of \(T\) that minimises \(r_B\).</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref5">[5]</a></span> · <span style="white-space:nowrap"><a href="#ref6">[6]</a> —</span> §3 and Open problems</td></tr>
+      <tr><td><a href="../nodes/chi.html" title="size of the smallest suffixient set">\(\chi\)</a></td><td>\(O(n)\) time and space, online in either direction. Earlier algorithms: Cenzato et al.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref7">[7]</a> —</span> Thm. 2 and Thm. 3 · <span style="white-space:nowrap"><a href="#ref8">[8]</a></span></td></tr>
+      <tr><td><a href="../nodes/c.html" title="smallest collage system">\(c\)</a></td><td>NP-hard to find the smallest collage system.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref9">[9]</a></span></td></tr>
+      <tr><td><a href="../nodes/v.html" title="size of the lexicographic parse">\(v\)</a></td><td>Computable in linear time from the longest-common-prefix array.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref10">[10]</a></span></td></tr>
+      <tr><td><a href="../nodes/z.html" title="size of the Lempel–Ziv parse">\(z\)</a></td><td>The parse can be built in \(O(n)\) time.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref11">[11]</a></span> · <span style="white-space:nowrap"><a href="#ref12">[12]</a></span></td></tr>
+      <tr><td><a href="../nodes/zno.html" title="Lempel–Ziv without overlaps">\(z_{no}\)</a></td><td>Linear-time parsing is also possible for the non-overlapping variant.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref13">[13]</a></span></td></tr>
+      <tr><td><a href="../nodes/r.html" title="number of equal-letter runs in the BWT">\(r\)</a></td><td>The BWT follows from the suffix array in linear time. (Choosing the alphabet order that minimises \(r\) is, separately, NP-hard: the decision version is NP-complete.)</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref14">[14]</a></span> · <span style="white-space:nowrap"><a href="#ref15">[15]</a> —</span> abstract</td></tr>
+      <tr><td><a href="../nodes/zend.html" title="smallest LZ-End-like parse">\(z_{end}\)</a></td><td>NP-complete, by reduction from vertex cover over an alphabet that grows with the input.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref16">[16]</a> —</span> Thms. 3 and 4; §4</td></tr>
+      <tr><td><a href="../nodes/grl.html" title="smallest run-length grammar">\(g_{rl}\)</a></td><td>NP-hard.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref9">[9]</a></span></td></tr>
+      <tr><td><a href="../nodes/ze.html" title="the LZ-End parse">\(z_e\)</a></td><td>The greedy LZ-End parse can be computed in linear time.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref17">[17]</a></span></td></tr>
+      <tr><td><a href="../nodes/g.html" title="smallest context-free grammar">\(g\)</a></td><td>NP-complete to find the smallest grammar.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref12">[12]</a></span> · <span style="white-space:nowrap"><a href="#ref18">[18]</a></span></td></tr>
+      <tr><td><a href="../nodes/e.html" title="size of the CDAWG">\(e\)</a></td><td>The CDAWG is built in linear time.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref19">[19]</a></span></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>References</h2>
+  <ol class="refs">
+    <li id="ref1">Anders Roy Christiansen, Mikko Berggren Ettienne, Tomasz Kociumaka, Gonzalo Navarro, Nicola Prezza. <em>Optimal-Time Dictionary-Compressed Indexes</em>. ACM Transactions on Algorithms 17(1), article 8, 2021. <a href="https://doi.org/10.1145/3426473">doi:10.1145/3426473</a></li>
+    <li id="ref2">Dominik Kempa, Nicola Prezza. <em>At the Roots of Dictionary Compression: String Attractors</em>. STOC 2018, 827–840, 2018. <a href="https://doi.org/10.1145/3188745.3188814">doi:10.1145/3188745.3188814</a><span style="display:block;color:#5c5852;font-size:.88em">Theorem numbers cited here follow arXiv:1710.10964v4 (28 May 2019).</span></li>
+    <li id="ref3">Hiroki Shibata, Hideo Bannai. <em>String Representation Based on Substring Equation Systems</em>. arXiv preprint, 2026. <a href="https://doi.org/10.48550/arXiv.2604.04377">doi:10.48550/arXiv.2604.04377</a><span style="display:block;color:#5c5852;font-size:.88em">Theorem numbers cited here follow arXiv v5 (10 Oct 2026).</span></li>
+    <li id="ref4">John K. Gallant. <em>String Compression Algorithms</em>. Ph.D. thesis, Princeton University, 1982. no DOI</li>
+    <li id="ref5">Hideo Bannai, Juha Kärkkäinen, Dominik Köppl, Marcin Piatkowski. <em>Constructing and indexing the bijective and extended Burrows-Wheeler transform</em>. Information and Computation 297, article 105153, 2024. <a href="https://doi.org/10.1016/j.ic.2024.105153">doi:10.1016/j.ic.2024.105153</a></li>
+    <li id="ref6">Hideo Bannai, Dominik Köppl, Zsuzsanna Lipták. <em>A Survey of the Bijective Burrows-Wheeler Transform</em>. The Expanding World of Compressed Data: A Festschrift for Giovanni Manzini's 60th Birthday, OASIcs vol. 131, article 2, 2025. <a href="https://doi.org/10.4230/OASIcs.Manzini.2">doi:10.4230/OASIcs.Manzini.2</a><span style="display:block;color:#5c5852;font-size:.88em">Section numbers cited here follow this article.</span></li>
+    <li id="ref7">Hiroto Fujimaru, Gonzalo Navarro, Giuseppe Romana, Cristian Urbina. <em>Smallest Suffixient Sets: Effectiveness, Resilience, and Calculation</em>. Theoretical Computer Science 1085, article 116184 (preprint: arXiv:2506.05638), 2026. <a href="https://doi.org/10.1016/j.tcs.2026.116184">doi:10.1016/j.tcs.2026.116184</a><span style="display:block;color:#5c5852;font-size:.88em">Lemma and corollary numbers cited here follow arXiv v7; they match v5 and v6.</span></li>
+    <li id="ref8">Davide Cenzato, Francisco Olivares, Nicola Prezza. <em>On Computing the Smallest Suffixient Set</em>. SPIRE 2024, LNCS 14899, 78–95, 2024. <a href="https://doi.org/10.1007/978-3-031-72200-4_6">doi:10.1007/978-3-031-72200-4_6</a></li>
+    <li id="ref9">Akiyoshi Kawamoto, Tomohiro I, Dominik Köppl, Hideo Bannai. <em>On the Hardness of Smallest RLSLPs and Collage Systems</em>. DCC 2024, 243–252, 2024. <a href="https://doi.org/10.1109/DCC58796.2024.00032">doi:10.1109/DCC58796.2024.00032</a></li>
+    <li id="ref10">Gonzalo Navarro, Carlos Ochoa, Nicola Prezza. <em>On the Approximation Ratio of Ordered Parsings</em>. IEEE Transactions on Information Theory 67(2), 1008–1026, 2021. <a href="https://doi.org/10.1109/TIT.2020.3042746">doi:10.1109/TIT.2020.3042746</a><span style="display:block;color:#5c5852;font-size:.88em">Theorem and lemma numbers cited here follow the journal version; in the latest arXiv version, 1803.09517v2, each is two lower.</span></li>
+    <li id="ref11">Michael Rodeh, Vaughan R. Pratt, Shimon Even. <em>Linear Algorithm for Data Compression via String Matching</em>. Journal of the ACM 28(1), 16–24, 1981. <a href="https://doi.org/10.1145/322234.322237">doi:10.1145/322234.322237</a></li>
+    <li id="ref12">James A. Storer, Thomas G. Szymanski. <em>Data Compression via Textual Substitution</em>. Journal of the ACM 29(4), 928–951, 1982. <a href="https://doi.org/10.1145/322344.322346">doi:10.1145/322344.322346</a></li>
+    <li id="ref13">Maxime Crochemore, Costas S. Iliopoulos, Marcin Kubica, Wojciech Rytter, Tomasz Waleń. <em>Efficient Algorithms for Three Variants of the LPF Table</em>. Journal of Discrete Algorithms 11, 51–61, 2012. <a href="https://doi.org/10.1016/j.jda.2011.02.002">doi:10.1016/j.jda.2011.02.002</a></li>
+    <li id="ref14">Michael Burrows, David J. Wheeler. <em>A Block Sorting Lossless Data Compression Algorithm</em>. Technical Report 124, Digital Equipment Corporation, 1994. <a href="https://www.hpl.hp.com/techreports/Compaq-DEC/SRC-RR-124.pdf">https://www.hpl.hp.com/techreports/Compaq-DEC/SRC-RR-124.pdf</a></li>
+    <li id="ref15">Jason W. Bentley, Daniel Gibney, Sharma V. Thankachan. <em>On the Complexity of BWT-Runs Minimization via Alphabet Reordering</em>. ESA 2020, LIPIcs 173, 15:1–15:13, 2020. <a href="https://doi.org/10.4230/LIPIcs.ESA.2020.15">doi:10.4230/LIPIcs.ESA.2020.15</a></li>
+    <li id="ref16">Hideo Bannai, Mitsuru Funakoshi, Kazuhiro Kurita, Yuto Nakashima, Kazuhisa Seto, Takeaki Uno. <em>Optimal LZ-End Parsing Is Hard</em>. CPM 2023, LIPIcs 259, 3:1–3:11, 2023. <a href="https://doi.org/10.4230/LIPIcs.CPM.2023.3">doi:10.4230/LIPIcs.CPM.2023.3</a></li>
+    <li id="ref17">Dominik Kempa, Dmitry Kosolobov. <em>LZ-End Parsing in Linear Time</em>. ESA 2017, LIPIcs 87, 53:1–53:14, 2017. <a href="https://doi.org/10.4230/LIPIcs.ESA.2017.53">doi:10.4230/LIPIcs.ESA.2017.53</a></li>
+    <li id="ref18">Moses Charikar, Eric Lehman, Ding Liu, Rina Panigrahy, Manoj Prabhakaran, Amit Sahai, Abhi Shelat. <em>The Smallest Grammar Problem</em>. IEEE Transactions on Information Theory 51(7), 2554–2576, 2005. <a href="https://doi.org/10.1109/TIT.2005.850116">doi:10.1109/TIT.2005.850116</a></li>
+    <li id="ref19">Anselm Blumer, Janet Blumer, David Haussler, Ross M. McConnell, Andrzej Ehrenfeucht. <em>Complete Inverted Files for Efficient Text Retrieval and Analysis</em>. Journal of the ACM 34(3), 578–595, 1987. <a href="https://doi.org/10.1145/28869.28873">doi:10.1145/28869.28873</a></li>
+  </ol>
+
+  <p style="margin-top:1.6rem"><a class="backlink" href="../index.html">Back to visualization</a></p>
+
+</article>
+
+</body>
+</html>

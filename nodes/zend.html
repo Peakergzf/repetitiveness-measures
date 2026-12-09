@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>zend — smallest LZ-End-like parse</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="../math.js"></script>
+</head>
+<body>
+<article class="prose" data-generated="true">
+
+  <a class="backlink" href="../index.html">Back to visualization</a>
+
+  <h1>\(z_{end}\) — smallest LZ-End-like parse</h1>
+
+  <div class="table-scroll">
+  <table class="bounds bounds--detail">
+    <caption class="sr-only">Claims about this measure, with their sources</caption>
+    <thead class="sr-only"><tr><th>Claim</th><th>Statement</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td><a class="prov prov--primary" href="../claims/definition.html" title="Every claim of this kind">Definition</a></td><td>\(z_{end}\) is the size of the smallest parsing in which every phrase is either an individual symbol or occurs earlier ending at a phrase boundary.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref1">[1]</a> —</span> §3.2.3</td></tr>
+      <tr><td><a class="prov prov--primary" href="../claims/introduced.html" title="Every claim of this kind">Introduced by</a></td><td>Defined in the survey as the optimal parse under the LZ-End restriction — sources must end at a phrase boundary — as opposed to the greedy \(z_e\) of Kreft &amp; Navarro.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref1">[1]</a> —</span> §3.2.3 · <span style="white-space:nowrap"><a href="#ref2">[2]</a></span></td></tr>
+      <tr><td><a class="prov prov--status" href="../claims/reachable.html" title="Every claim of this kind">Reachability</a></td><td>Reachable: the access structure takes \(O(z_{end})\) space and encodes the string.</td><td style="min-width:11rem"><span class="muted">follows from the <em>Access</em> row</span></td></tr>
+      <tr><td><a class="prov prov--status" href="../claims/access.html" title="Every claim of this kind">Access</a></td><td>Efficient access and indexed search within \(O(z_{end})\) space. Access takes \(O(\log^2(n/z_{end}))\) time: Boneh and Gawrychowski's structure takes any LZ-End factorization, not only the greedy one.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref1">[1]</a> —</span> §3.12 and Fig. 9 · <span style="white-space:nowrap"><a href="#ref3">[3]</a> —</span> Thm. 1.1 and §2</td></tr>
+      <tr><td><a class="prov prov--primary" href="../claims/compute.html" title="Every claim of this kind">Computing it</a></td><td>NP-complete, by reduction from vertex cover over an alphabet that grows with the input.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref4">[4]</a> —</span> Thms. 3 and 4; §4</td></tr>
+      <tr><td><a class="prov prov--status" href="../claims/sensitivity.html" title="Every claim of this kind">Sensitivity to reversal</a></td><td><table class="sens"><tbody><tr><th scope="row">multiplicative</th><td>\(5/4 - o(1)\) to \(O(\log n)\)</td></tr><tr><th scope="row">additive</th><td>\(\Theta(n)\)</td></tr></tbody></table>The paper's table lists 1 as the lower bound; its family for the additive bound gives \(5/4\).</td><td style="min-width:11rem"><a class="prov prov--here" href="../claims/here.html#zend-sensitivity" title="Every claim worked out on this site">derived here</a> (the lower bound \(5/4\)) from <span style="white-space:nowrap"><a href="#ref5">[5]</a> —</span> Table 1, Lems. 23 and 24, Prop. 25</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>References</h2>
+  <ol class="refs">
+    <li id="ref1">Gonzalo Navarro. <em>Indexing Highly Repetitive String Collections, Part I: Repetitiveness Measures</em>. ACM Computing Surveys 54(2), article 29, 2022. <a href="https://doi.org/10.1145/3434399">doi:10.1145/3434399</a><span style="display:block;color:#5c5852;font-size:.88em">Section and figure numbers cited here follow the combined arXiv version, arXiv:2004.02781.</span></li>
+    <li id="ref2">Sebastian Kreft, Gonzalo Navarro. <em>On Compressing and Indexing Repetitive Sequences</em>. Theoretical Computer Science 483, 115–133, 2013. <a href="https://doi.org/10.1016/j.tcs.2012.02.006">doi:10.1016/j.tcs.2012.02.006</a></li>
+    <li id="ref3">Itai Boneh, Paweł Gawrychowski. <em>Random Access to LZ-End: Faster and Deterministic</em>. arXiv preprint, 2026. <a href="https://doi.org/10.48550/arXiv.2607.14923">doi:10.48550/arXiv.2607.14923</a><span style="display:block;color:#5c5852;font-size:.88em">Theorem numbers cited here follow arXiv v1 (16 Jul 2026).</span></li>
+    <li id="ref4">Hideo Bannai, Mitsuru Funakoshi, Kazuhiro Kurita, Yuto Nakashima, Kazuhisa Seto, Takeaki Uno. <em>Optimal LZ-End Parsing Is Hard</em>. CPM 2023, LIPIcs 259, 3:1–3:11, 2023. <a href="https://doi.org/10.4230/LIPIcs.CPM.2023.3">doi:10.4230/LIPIcs.CPM.2023.3</a></li>
+    <li id="ref5">Hideo Bannai, Yuto Fujie, Peaker Guo, Shunsuke Inenaga, Yuto Nakashima, Simon J. Puglisi, Cristian Urbina. <em>Sensitivity of Repetitiveness Measures to String Reversal</em>. CPM 2026, LIPIcs 369, pages 17:1-17:18, 2026. <a href="https://doi.org/10.4230/LIPIcs.CPM.2026.17">doi:10.4230/LIPIcs.CPM.2026.17</a><span style="display:block;color:#5c5852;font-size:.88em">Table 1 summarises the multiplicative and additive sensitivity of every measure below. Full version: arXiv:2602.14385.</span></li>
+  </ol>
+
+  <p style="margin-top:1.6rem"><a class="backlink" href="../index.html">Back to visualization</a></p>
+
+</article>
+
+</body>
+</html>

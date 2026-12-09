@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The edge grl -&gt; g</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="../math.js"></script>
+</head>
+<body>
+<article class="prose" data-generated="true">
+
+  <a class="backlink" href="../index.html">Back to visualization</a>
+
+  <h1>The edge \(g_{rl} \to g\)</h1>
+  <p class="subtitle">\(g_{rl} = O(g)\).</p>
+
+  <div class="table-scroll">
+  <table class="bounds bounds--detail">
+    <caption class="sr-only">Claims about this edge, with their sources</caption>
+    <thead class="sr-only"><tr><th>Claim</th><th>Statement</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td><a class="prov prov--primary" href="../claims/bound.html" title="Every claim of this kind">Establishes the bound</a></td><td>Immediate from the definition: every context-free grammar is a run-length grammar.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref1">[1]</a></span></td></tr>
+      <tr><td><a class="prov prov--primary" href="../claims/separation.html" title="Every claim of this kind">Separation</a></td><td>On <a href="../families/an.html">\(a^{n-1}\$\)</a>, \(g_{rl} = O(1)\) while \(g = \Theta(\log n)\). Another separation holds for every \(\delta \in [2..n]\), with the smaller ratio \(\Omega(\log(n/\delta)/\log\log(n/\delta))\): \(g = \Omega(\delta\log^2(n/\delta)/\log\log(n/\delta))\) against \(g_{rl} = O(\delta\log(n/\delta))\).</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref2">[2]</a> —</span> §3.4.1, for \(a^{n-1}\$\) · <span style="white-space:nowrap"><a href="#ref3">[3]</a> —</span> Thms. V.3 and V.18, for the separation at every \(\delta\)</td></tr>
+      <tr><td><a class="prov prov--primary" href="../claims/tight.html" title="Every claim of this kind">Tightness</a></td><td>No string has a larger ratio: expanding each rule \(A \to X^t\) by repeated squaring gives \(g = O(g_{rl}\log n)\) for every string, which \(a^{n-1}\$\) reaches.</td><td style="min-width:11rem"><span style="color:#5c5852">follows from the definitions</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>References</h2>
+  <ol class="refs">
+    <li id="ref1">Takaaki Nishimoto, Tomohiro I, Shunsuke Inenaga, Hideo Bannai, Masayuki Takeda. <em>Fully Dynamic Data Structure for LCE Queries in Compressed Space</em>. MFCS 2016, LIPIcs 58, 72:1–72:15, 2016. <a href="https://doi.org/10.4230/LIPIcs.MFCS.2016.72">doi:10.4230/LIPIcs.MFCS.2016.72</a></li>
+    <li id="ref2">Gonzalo Navarro. <em>Indexing Highly Repetitive String Collections, Part I: Repetitiveness Measures</em>. ACM Computing Surveys 54(2), article 29, 2022. <a href="https://doi.org/10.1145/3434399">doi:10.1145/3434399</a><span style="display:block;color:#5c5852;font-size:.88em">Section and figure numbers cited here follow the combined arXiv version, arXiv:2004.02781.</span></li>
+    <li id="ref3">Tomasz Kociumaka, Gonzalo Navarro, Nicola Prezza. <em>Toward a Definitive Compressibility Measure for Repetitive Sequences</em>. IEEE Transactions on Information Theory 69(4), 2074–2092, 2023. <a href="https://doi.org/10.1109/TIT.2022.3224382">doi:10.1109/TIT.2022.3224382</a><span style="display:block;color:#5c5852;font-size:.88em">Theorem numbers cited here follow arXiv:1910.02151v3.</span></li>
+  </ol>
+
+  <p style="margin-top:1.6rem"><a class="backlink" href="../index.html">Back to visualization</a></p>
+
+</article>
+
+</body>
+</html>

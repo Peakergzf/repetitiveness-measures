@@ -1,0 +1,640 @@
+{
+  "lempelZiv76": {
+    "authors": "Abraham Lempel, Jacob Ziv",
+    "title": "On the Complexity of Finite Sequences",
+    "venue": "IEEE Transactions on Information Theory 22(1), 75–81",
+    "year": 1976,
+    "doi": "10.1109/TIT.1976.1055501"
+  },
+  "zivLempel77": {
+    "authors": "Jacob Ziv, Abraham Lempel",
+    "title": "A Universal Algorithm for Sequential Data Compression",
+    "venue": "IEEE Transactions on Information Theory 23(3), 337–343",
+    "year": 1977,
+    "doi": "10.1109/TIT.1977.1055714"
+  },
+  "storer82": {
+    "authors": "James A. Storer, Thomas G. Szymanski",
+    "title": "Data Compression via Textual Substitution",
+    "venue": "Journal of the ACM 29(4), 928–951",
+    "year": 1982,
+    "doi": "10.1145/322344.322346"
+  },
+  "kida03": {
+    "authors": "Takuya Kida, Tetsuya Matsumoto, Yusuke Shibata, Masayuki Takeda, Ayumi Shinohara, Setsuo Arikawa",
+    "title": "Collage System: A Unifying Framework for Compressed Pattern Matching",
+    "venue": "Theoretical Computer Science 298(1), 253–272",
+    "year": 2003,
+    "doi": "10.1016/S0304-3975(02)00426-7"
+  },
+  "kieffer00": {
+    "authors": "John C. Kieffer, En-Hui Yang",
+    "title": "Grammar-Based Codes: A New Class of Universal Lossless Source Codes",
+    "venue": "IEEE Transactions on Information Theory 46(3), 737–754",
+    "year": 2000,
+    "doi": "10.1109/18.841160"
+  },
+  "rubin76": {
+    "authors": "Frank Rubin",
+    "title": "Experiments in Text File Compression",
+    "venue": "Communications of the ACM 19(11), 617–623",
+    "year": 1976,
+    "doi": "10.1145/360363.360368"
+  },
+  "charikar05": {
+    "authors": "Moses Charikar, Eric Lehman, Ding Liu, Rina Panigrahy, Manoj Prabhakaran, Amit Sahai, Abhi Shelat",
+    "title": "The Smallest Grammar Problem",
+    "venue": "IEEE Transactions on Information Theory 51(7), 2554–2576",
+    "year": 2005,
+    "doi": "10.1109/TIT.2005.850116"
+  },
+  "rytter03": {
+    "authors": "Wojciech Rytter",
+    "title": "Application of Lempel–Ziv Factorization to the Approximation of Grammar-Based Compression",
+    "venue": "Theoretical Computer Science 302(1–3), 211–222",
+    "year": 2003,
+    "doi": "10.1016/S0304-3975(02)00777-6"
+  },
+  "gawrychowski11": {
+    "authors": "Paweł Gawrychowski",
+    "title": "Pattern Matching in Lempel-Ziv Compressed Strings: Fast, Simple, and Deterministic",
+    "venue": "ESA 2011, LNCS 6942, 421–432",
+    "year": 2011,
+    "doi": "10.1007/978-3-642-23719-5_36"
+  },
+  "hucke16": {
+    "authors": "Danny Hucke, Markus Lohrey, Carl Philipp Reh",
+    "title": "The Smallest Grammar Problem Revisited",
+    "venue": "SPIRE 2016, LNCS 9954, 35–49",
+    "year": 2016,
+    "doi": "10.1007/978-3-319-46049-9_4"
+  },
+  "blumer87": {
+    "authors": "Anselm Blumer, Janet Blumer, David Haussler, Ross M. McConnell, Andrzej Ehrenfeucht",
+    "title": "Complete Inverted Files for Efficient Text Retrieval and Analysis",
+    "venue": "Journal of the ACM 34(3), 578–595",
+    "year": 1987,
+    "doi": "10.1145/28869.28873"
+  },
+  "kreft13": {
+    "authors": "Sebastian Kreft, Gonzalo Navarro",
+    "title": "On Compressing and Indexing Repetitive Sequences",
+    "venue": "Theoretical Computer Science 483, 115–133",
+    "year": 2013,
+    "doi": "10.1016/j.tcs.2012.02.006"
+  },
+  "kempaPrezza18": {
+    "authors": "Dominik Kempa, Nicola Prezza",
+    "title": "At the Roots of Dictionary Compression: String Attractors",
+    "venue": "STOC 2018, 827–840",
+    "year": 2018,
+    "doi": "10.1145/3188745.3188814",
+    "note": "Theorem numbers cited here follow arXiv:1710.10964v4 (28 May 2019)."
+  },
+  "nop21": {
+    "authors": "Gonzalo Navarro, Carlos Ochoa, Nicola Prezza",
+    "title": "On the Approximation Ratio of Ordered Parsings",
+    "venue": "IEEE Transactions on Information Theory 67(2), 1008–1026",
+    "year": 2021,
+    "doi": "10.1109/TIT.2020.3042746",
+    "note": "Theorem and lemma numbers cited here follow the journal version; in the latest arXiv version, 1803.09517v2, each is two lower."
+  },
+  "gnp18": {
+    "authors": "Travis Gagie, Gonzalo Navarro, Nicola Prezza",
+    "title": "On the Approximation Ratio of Lempel-Ziv Parsing",
+    "venue": "LATIN 2018, LNCS 10807, 490–503",
+    "year": 2018,
+    "doi": "10.1007/978-3-319-77404-6_36"
+  },
+  "gnp18soda": {
+    "authors": "Travis Gagie, Gonzalo Navarro, Nicola Prezza",
+    "title": "Optimal-Time Text Indexing in BWT-Runs Bounded Space",
+    "venue": "SODA 2018, 1459–1477",
+    "year": 2018,
+    "doi": "10.1137/1.9781611975031.96"
+  },
+  "gnp20": {
+    "authors": "Travis Gagie, Gonzalo Navarro, Nicola Prezza",
+    "title": "Fully Functional Suffix Trees and Optimal Text Searching in BWT-Runs Bounded Space",
+    "venue": "Journal of the ACM 67(1), article 2",
+    "year": 2020,
+    "doi": "10.1145/3375890"
+  },
+  "bille18sep": {
+    "authors": "Philip Bille, Travis Gagie, Inge Li Gørtz, Nicola Prezza",
+    "title": "A Separation Between RLSLPs and LZ77",
+    "venue": "Journal of Discrete Algorithms 50, 36–39",
+    "year": 2018,
+    "doi": "10.1016/j.jda.2018.09.002"
+  },
+  "bille15": {
+    "authors": "Philip Bille, Gad M. Landau, Rajeev Raman, Kunihiko Sadakane, Srinivasa Rao Satti, Oren Weimann",
+    "title": "Random Access to Grammar-Compressed Strings and Trees",
+    "venue": "SIAM Journal on Computing 44(3), 513–539",
+    "year": 2015,
+    "doi": "10.1137/130936889"
+  },
+  "nishimoto16": {
+    "authors": "Takaaki Nishimoto, Tomohiro I, Shunsuke Inenaga, Hideo Bannai, Masayuki Takeda",
+    "title": "Fully Dynamic Data Structure for LCE Queries in Compressed Space",
+    "venue": "MFCS 2016, LIPIcs 58, 72:1–72:15",
+    "year": 2016,
+    "doi": "10.4230/LIPIcs.MFCS.2016.72"
+  },
+  "christiansen21": {
+    "authors": "Anders Roy Christiansen, Mikko Berggren Ettienne, Tomasz Kociumaka, Gonzalo Navarro, Nicola Prezza",
+    "title": "Optimal-Time Dictionary-Compressed Indexes",
+    "venue": "ACM Transactions on Algorithms 17(1), article 8",
+    "year": 2021,
+    "doi": "10.1145/3426473"
+  },
+  "knp23": {
+    "authors": "Tomasz Kociumaka, Gonzalo Navarro, Nicola Prezza",
+    "title": "Toward a Definitive Compressibility Measure for Repetitive Sequences",
+    "venue": "IEEE Transactions on Information Theory 69(4), 2074–2092",
+    "year": 2023,
+    "doi": "10.1109/TIT.2022.3224382",
+    "note": "Theorem numbers cited here follow arXiv:1910.02151v3."
+  },
+  "ochoa19": {
+    "authors": "Carlos Ochoa, Gonzalo Navarro",
+    "title": "RePair and All Irreducible Grammars Are Upper Bounded by High-Order Empirical Entropy",
+    "venue": "IEEE Transactions on Information Theory 65(5), 3160–3164",
+    "year": 2019,
+    "doi": "10.1109/TIT.2018.2871452"
+  },
+  "bannai21": {
+    "authors": "Hideo Bannai, Mitsuru Funakoshi, Tomohiro I, Dominik Köppl, Takuya Mieno, Takaaki Nishimoto",
+    "title": "A Separation of γ and b via Thue–Morse Words",
+    "venue": "SPIRE 2021, LNCS 12944, 167–178",
+    "year": 2021,
+    "doi": "10.1007/978-3-030-86692-1_14"
+  },
+  "claude12": {
+    "authors": "Francisco Claude, Gonzalo Navarro",
+    "title": "Improved Grammar-Based Compressed Indexes",
+    "venue": "SPIRE 2012, LNCS 7608, 180–192",
+    "year": 2012,
+    "doi": "10.1007/978-3-642-34109-0_19"
+  },
+  "claude21": {
+    "authors": "Francisco Claude, Gonzalo Navarro, Alejandro Pacheco",
+    "title": "Grammar-Compressed Indexes with Logarithmic Search Time",
+    "venue": "Journal of Computer and System Sciences 118, 53–74",
+    "year": 2021,
+    "doi": "10.1016/j.jcss.2020.12.001"
+  },
+  "belNav15": {
+    "authors": "Djamal Belazzougui, Gonzalo Navarro",
+    "title": "Optimal Lower and Upper Bounds for Representing Sequences",
+    "venue": "ACM Transactions on Algorithms 11(4), article 31",
+    "year": 2015,
+    "doi": "10.1145/2629339"
+  },
+  "belCunial17": {
+    "authors": "Djamal Belazzougui, Fabio Cunial",
+    "title": "Fast Label Extraction in the CDAWG",
+    "venue": "SPIRE 2017, LNCS 10508, 161–175",
+    "year": 2017,
+    "doi": "10.1007/978-3-319-67428-5_14"
+  },
+  "kempaKociumaka20": {
+    "authors": "Dominik Kempa, Tomasz Kociumaka",
+    "title": "Resolution of the Burrows-Wheeler Transform Conjecture",
+    "venue": "FOCS 2020, 1002–1013",
+    "year": 2020,
+    "doi": "10.1109/FOCS46700.2020.00097"
+  },
+  "kempaSaha22": {
+    "authors": "Dominik Kempa, Barna Saha",
+    "title": "An Upper Bound and Linear-Space Queries on the LZ-End Parsing",
+    "venue": "SODA 2022, 2847–2866",
+    "year": 2022,
+    "doi": "10.1137/1.9781611977073.111"
+  },
+  "bonehGawrychowski26": {
+    "authors": "Itai Boneh, Paweł Gawrychowski",
+    "title": "Random Access to LZ-End: Faster and Deterministic",
+    "venue": "arXiv preprint",
+    "year": 2026,
+    "doi": "10.48550/arXiv.2607.14923",
+    "note": "Theorem numbers cited here follow arXiv v1 (16 Jul 2026)."
+  },
+  "gkm23": {
+    "authors": "Paweł Gawrychowski, Maria Kosche, Florin Manea",
+    "title": "On the Number of Factors in the LZ-End Factorization",
+    "venue": "SPIRE 2023, LNCS 14240, 253–259",
+    "year": 2023,
+    "doi": "10.1007/978-3-031-43980-3_20"
+  },
+  "manzini01": {
+    "authors": "Giovanni Manzini",
+    "title": "An Analysis of the Burrows—Wheeler Transform",
+    "venue": "Journal of the ACM 48(3), 407–430",
+    "year": 2001,
+    "doi": "10.1145/382780.382782"
+  },
+  "navUrbina21": {
+    "authors": "Gonzalo Navarro, Cristian Urbina",
+    "title": "On Stricter Reachable Repetitiveness Measures",
+    "venue": "SPIRE 2021, LNCS 12944, 193–206",
+    "year": 2021,
+    "doi": "10.1007/978-3-030-86692-1_16"
+  },
+  "navUrbina25": {
+    "authors": "Gonzalo Navarro, Cristian Urbina",
+    "title": "Repetitiveness Measures Based on String Morphisms",
+    "venue": "Theoretical Computer Science 1043, article 115259",
+    "year": 2025,
+    "doi": "10.1016/j.tcs.2025.115259",
+    "note": "Lemma and theorem numbers cited here follow the authors' copy of the journal version. It extends the SPIRE 2021 paper and the CPM 2023 paper (arXiv:2206.01688), which number the same results differently."
+  },
+  "depuydt23": {
+    "authors": "Lore Depuydt, Travis Gagie, Ben Langmead, Giovanni Manzini, Nicola Prezza",
+    "title": "Suffixient Sets",
+    "venue": "arXiv preprint",
+    "year": 2023,
+    "doi": "10.48550/arXiv.2312.01359"
+  },
+  "dateZatesko26": {
+    "authors": "V. T. V. Date, L. M. Zatesko",
+    "title": "On the Near-Tightness of χ ≤ 2r: A General σ-ary Construction and a Binary Case via LFSRs",
+    "venue": "LATIN 2026",
+    "year": 2026,
+    "doi": null,
+    "note": "Not consulted directly; cited as reported in Fujimaru et al., arXiv v7, §6.1."
+  },
+  "cenzato24": {
+    "authors": "Davide Cenzato, Francisco Olivares, Nicola Prezza",
+    "title": "On Computing the Smallest Suffixient Set",
+    "venue": "SPIRE 2024, LNCS 14899, 78–95",
+    "year": 2024,
+    "doi": "10.1007/978-3-031-72200-4_6"
+  },
+  "fujimaru26": {
+    "authors": "Hiroto Fujimaru, Gonzalo Navarro, Giuseppe Romana, Cristian Urbina",
+    "title": "Smallest Suffixient Sets: Effectiveness, Resilience, and Calculation",
+    "venue": "Theoretical Computer Science 1085, article 116184 (preprint: arXiv:2506.05638)",
+    "year": 2026,
+    "doi": "10.1016/j.tcs.2026.116184",
+    "note": "Lemma and corollary numbers cited here follow arXiv v7; they match v5 and v6."
+  },
+  "shibataBannai26": {
+    "authors": "Hiroki Shibata, Hideo Bannai",
+    "title": "String Representation Based on Substring Equation Systems",
+    "venue": "arXiv preprint",
+    "year": 2026,
+    "doi": "10.48550/arXiv.2604.04377",
+    "note": "Theorem numbers cited here follow arXiv v5 (10 Oct 2026)."
+  },
+  "shibataFujie26": {
+    "authors": "Hiroki Shibata, Yuto Fujie",
+    "title": "Sensitivity and Size Relationships of the Lempel–Ziv Factorization",
+    "venue": "arXiv preprint",
+    "year": 2026,
+    "doi": "10.48550/arXiv.2608.03351",
+    "note": "Theorem numbers cited here follow arXiv v3 (8 Oct 2026); v1 numbers them differently."
+  },
+  "bille26end": {
+    "authors": "Philip Bille, Inge Li Gørtz, Rikke Jessen, Jingxun Li, Simon Rumle Tarnow, Renfei Zhou",
+    "title": "Logarithmic Separation between LZ77 and LZ-End and Grammar Compression",
+    "venue": "arXiv preprint",
+    "year": 2026,
+    "doi": "10.48550/arXiv.2610.32818",
+    "note": "Theorem numbers cited here follow arXiv v2 (28 Oct 2026)."
+  },
+  "burrows94": {
+    "authors": "Michael Burrows, David J. Wheeler",
+    "title": "A Block Sorting Lossless Data Compression Algorithm",
+    "venue": "Technical Report 124, Digital Equipment Corporation",
+    "year": 1994,
+    "doi": null,
+    "url": "https://www.hpl.hp.com/techreports/Compaq-DEC/SRC-RR-124.pdf"
+  },
+  "raskhodnikova13": {
+    "authors": "Sofya Raskhodnikova, Dana Ron, Ronitt Rubinfeld, Adam Smith",
+    "title": "Sublinear Algorithms for Approximating String Compressibility",
+    "venue": "Algorithmica 65(3), 685–709",
+    "year": 2013,
+    "doi": "10.1007/s00453-012-9618-6"
+  },
+  "belCunial17b": {
+    "authors": "Djamal Belazzougui, Fabio Cunial",
+    "title": "Representing the Suffix Tree with the CDAWG",
+    "venue": "CPM 2017, LIPIcs 78, 7:1–7:13",
+    "year": 2017,
+    "doi": "10.4230/LIPIcs.CPM.2017.7"
+  },
+  "bcgpr15": {
+    "authors": "Djamal Belazzougui, Fabio Cunial, Travis Gagie, Nicola Prezza, Mathieu Raffinot",
+    "title": "Composite Repetition-Aware Data Structures",
+    "venue": "CPM 2015, LNCS 9133, 26–39",
+    "year": 2015,
+    "doi": "10.1007/978-3-319-19929-0_3",
+    "note": "Theorem and section numbers cited here follow arXiv:1502.05937v2."
+  },
+  "gallant82": {
+    "authors": "John K. Gallant",
+    "title": "String Compression Algorithms",
+    "venue": "Ph.D. thesis, Princeton University",
+    "year": 1982,
+    "doi": null
+  },
+  "crochemore12": {
+    "authors": "Maxime Crochemore, Costas S. Iliopoulos, Marcin Kubica, Wojciech Rytter, Tomasz Waleń",
+    "title": "Efficient Algorithms for Three Variants of the LPF Table",
+    "venue": "Journal of Discrete Algorithms 11, 51–61",
+    "year": 2012,
+    "doi": "10.1016/j.jda.2011.02.002"
+  },
+  "kempaKosolobov17": {
+    "authors": "Dominik Kempa, Dmitry Kosolobov",
+    "title": "LZ-End Parsing in Linear Time",
+    "venue": "ESA 2017, LIPIcs 87, 53:1–53:14",
+    "year": 2017,
+    "doi": "10.4230/LIPIcs.ESA.2017.53"
+  },
+  "rodeh81": {
+    "authors": "Michael Rodeh, Vaughan R. Pratt, Shimon Even",
+    "title": "Linear Algorithm for Data Compression via String Matching",
+    "venue": "Journal of the ACM 28(1), 16–24",
+    "year": 1981,
+    "doi": "10.1145/322234.322237"
+  },
+  "bannai23": {
+    "authors": "Hideo Bannai, Mitsuru Funakoshi, Kazuhiro Kurita, Yuto Nakashima, Kazuhisa Seto, Takeaki Uno",
+    "title": "Optimal LZ-End Parsing Is Hard",
+    "venue": "CPM 2023, LIPIcs 259, 3:1–3:11",
+    "year": 2023,
+    "doi": "10.4230/LIPIcs.CPM.2023.3"
+  },
+  "kawamoto24": {
+    "authors": "Akiyoshi Kawamoto, Tomohiro I, Dominik Köppl, Hideo Bannai",
+    "title": "On the Hardness of Smallest RLSLPs and Collage Systems",
+    "venue": "DCC 2024, 243–252",
+    "year": 2024,
+    "doi": "10.1109/DCC58796.2024.00032"
+  },
+  "bannai26maxsat": {
+    "authors": "Hideo Bannai, Keisuke Goto, Masakazu Ishihata, Shunsuke Kanda, Dominik Köppl, Takaaki Nishimoto, Bernardo Subercaseaux",
+    "title": "Computing NP-hard Repetitiveness Measures via MAX-SAT",
+    "venue": "ACM Transactions on Algorithms 22, 1–25",
+    "year": 2026,
+    "doi": "10.1145/3777895",
+    "note": "Section numbers cited here follow arXiv:2207.02571."
+  },
+  "bblSurvey25": {
+    "authors": "Hideo Bannai, Dominik Köppl, Zsuzsanna Lipták",
+    "title": "A Survey of the Bijective Burrows-Wheeler Transform",
+    "venue": "The Expanding World of Compressed Data: A Festschrift for Giovanni Manzini's 60th Birthday, OASIcs vol. 131, article 2",
+    "year": 2025,
+    "doi": "10.4230/OASIcs.Manzini.2",
+    "note": "Section numbers cited here follow this article."
+  },
+  "gilScott12": {
+    "authors": "Joseph Yossi Gil, David Allen Scott",
+    "title": "A bijective string sorting transform",
+    "venue": "CoRR abs/1201.3077 (preprint circulated from 2009)",
+    "year": 2012,
+    "doi": "10.48550/arXiv.1201.3077",
+    "note": "The BBWT was announced by Scott in a Usenet thread in December 2007; this is the first written account with a proof of correctness."
+  },
+  "badkobeh24": {
+    "authors": "Golnaz Badkobeh, Hideo Bannai, Dominik Köppl",
+    "title": "Bijective BWT based compression schemes",
+    "venue": "SPIRE 2024, LNCS 14899, pages 16-25",
+    "year": 2024,
+    "doi": "10.1007/978-3-031-72200-4_2"
+  },
+  "bannaiIN25": {
+    "authors": "Hideo Bannai, Tomohiro I, Yuto Nakashima",
+    "title": "On the compressiveness of the Burrows-Wheeler transform",
+    "venue": "CPM 2025, LIPIcs 331, pages 17:1-17:15",
+    "year": 2025,
+    "doi": "10.4230/LIPIcs.CPM.2025.17"
+  },
+  "bkkp24": {
+    "authors": "Hideo Bannai, Juha Kärkkäinen, Dominik Köppl, Marcin Piatkowski",
+    "title": "Constructing and indexing the bijective and extended Burrows-Wheeler transform",
+    "venue": "Information and Computation 297, article 105153",
+    "year": 2024,
+    "doi": "10.1016/j.ic.2024.105153"
+  },
+  "biagi24": {
+    "authors": "Elena Biagi, Davide Cenzato, Zsuzsanna Lipták, Giuseppe Romana",
+    "title": "On the number of equal-letter runs of the Bijective Burrows-Wheeler Transform",
+    "venue": "Theoretical Computer Science 1027, article 115004",
+    "year": 2025,
+    "doi": "10.1016/j.tcs.2024.115004"
+  },
+  "biagi23": {
+    "authors": "Elena Biagi, Davide Cenzato, Zsuzsanna Lipták, Giuseppe Romana",
+    "title": "On the Number of Equal-Letter Runs of the Bijective Burrows-Wheeler Transform",
+    "venue": "ICTCS 2023, CEUR Workshop Proceedings 3587, 129–142",
+    "year": 2023,
+    "doi": null,
+    "url": "https://ceur-ws.org/Vol-3587/4564.pdf",
+    "note": "Conference version of the 2025 journal paper. Proposition, lemma and corollary numbers cited here follow this version; the journal version was not consulted."
+  },
+  "boucher24": {
+    "authors": "Christina Boucher, Davide Cenzato, Zsuzsanna Lipták, Massimiliano Rossi, Marinella Sciortino",
+    "title": "r-indexing the eBWT",
+    "venue": "Information and Computation 298, article 105155",
+    "year": 2024,
+    "doi": "10.1016/j.ic.2024.105155"
+  },
+  "mantaci03": {
+    "authors": "Sabrina Mantaci, Antonio Restivo, Marinella Sciortino",
+    "title": "Burrows-Wheeler Transform and Sturmian words",
+    "venue": "Information Processing Letters 86(5), pages 241-246",
+    "year": 2003,
+    "doi": "10.1016/S0020-0190(02)00512-4"
+  },
+  "christodoulakis06": {
+    "authors": "Manolis Christodoulakis, Costas S. Iliopoulos, Yoan José Pinzón Ardila",
+    "title": "Simple algorithm for sorting the Fibonacci string rotations",
+    "venue": "SOFSEM 2006, LNCS 3831, pages 218-225",
+    "year": 2006,
+    "doi": "10.1007/11611257_19"
+  },
+  "nakashima24": {
+    "authors": "Yuto Nakashima, Dominik Köppl, Mitsuru Funakoshi, Shunsuke Inenaga, Hideo Bannai",
+    "title": "Edit and alphabet-ordering sensitivity of lex-parse",
+    "venue": "MFCS 2024, LIPIcs 306, pages 75:1-75:15",
+    "year": 2024,
+    "doi": "10.4230/LIPIcs.MFCS.2024.75"
+  },
+  "survey": {
+    "authors": "Gonzalo Navarro",
+    "title": "Indexing Highly Repetitive String Collections, Part I: Repetitiveness Measures",
+    "venue": "ACM Computing Surveys 54(2), article 29",
+    "year": 2022,
+    "doi": "10.1145/3434399",
+    "note": "Section and figure numbers cited here follow the combined arXiv version, arXiv:2004.02781."
+  },
+  "bannai26reversal": {
+    "authors": "Hideo Bannai, Yuto Fujie, Peaker Guo, Shunsuke Inenaga, Yuto Nakashima, Simon J. Puglisi, Cristian Urbina",
+    "title": "Sensitivity of Repetitiveness Measures to String Reversal",
+    "venue": "CPM 2026, LIPIcs 369, pages 17:1-17:18",
+    "year": 2026,
+    "doi": "10.4230/LIPIcs.CPM.2026.17",
+    "note": "Table 1 summarises the multiplicative and additive sensitivity of every measure below. Full version: arXiv:2602.14385."
+  },
+  "akagi23": {
+    "authors": "Tooru Akagi, Mitsuru Funakoshi, Shunsuke Inenaga",
+    "title": "Sensitivity of string compressors and repetitiveness measures",
+    "venue": "Information and Computation 291, article 104999",
+    "year": 2023,
+    "doi": "10.1016/j.ic.2022.104999",
+    "note": "Introduced the term sensitivity for the asymptotic change in a measure under a string operation. Theorem numbers cited here follow arXiv:2107.08615v6."
+  },
+  "fujie25add": {
+    "authors": "Yuto Fujie, Hiroki Shibata, Yuto Nakashima, Shunsuke Inenaga",
+    "title": "Tight Additive Sensitivity on LZ-Style Compressors and String Attractors",
+    "venue": "SPIRE 2025, LNCS, 109–123",
+    "year": 2025,
+    "doi": "10.1007/978-3-032-05228-5_10",
+    "note": "Theorem numbers cited here follow arXiv:2506.22778v1."
+  },
+  "giuliani21": {
+    "authors": "Sara Giuliani, Shunsuke Inenaga, Zsuzsanna Lipták, Nicola Prezza, Marinella Sciortino, Anna Toffanello",
+    "title": "Novel results on the number of runs of the Burrows-Wheeler-Transform",
+    "venue": "SOFSEM 2021, LNCS 12607, pages 249-262",
+    "year": 2021,
+    "doi": "10.1007/978-3-030-67731-2_18"
+  },
+  "inenagaKosolobov24": {
+    "authors": "Shunsuke Inenaga, Dmitry Kosolobov",
+    "title": "Relating left and right extensions of maximal repeats",
+    "venue": "arXiv preprint",
+    "year": 2024,
+    "doi": "10.48550/arXiv.2410.15958"
+  },
+  "romana23": {
+    "authors": "Giuseppe Romana",
+    "title": "Repetitiveness Measures based on String Attractors and Burrows-Wheeler Transform: Properties and Applications",
+    "venue": "PhD thesis, Universita degli Studi di Palermo",
+    "year": 2023
+  },
+  "constantinescu08": {
+    "authors": "Sorin Constantinescu",
+    "title": "On the complexity of strings",
+    "venue": "PhD thesis, University of Western Ontario",
+    "year": 2008
+  },
+  "giulianiBit25": {
+    "authors": "Sara Giuliani, Shunsuke Inenaga, Zsuzsanna Lipták, Giuseppe Romana, Marinella Sciortino, Cristian Urbina",
+    "title": "Bit Catastrophes for the Burrows-Wheeler Transform",
+    "venue": "Theory of Computing Systems 69(2), article 19",
+    "year": 2025,
+    "doi": "10.1007/s00224-024-10212-9",
+    "note": "Proposition numbers cited here follow arXiv:2404.10426v2."
+  },
+  "jeon25": {
+    "authors": "Hyodam Jeon, Dominik Köppl",
+    "title": "Compression Sensitivity of the Burrows-Wheeler Transform and its Bijective Variant",
+    "venue": "Mathematics 13(7), article 1070",
+    "year": 2025,
+    "doi": "10.3390/math13071070"
+  },
+  "fici25": {
+    "authors": "Gabriele Fici, Giuseppe Romana, Marinella Sciortino, Cristian Urbina",
+    "title": "Morphisms and BWT-Run Sensitivity",
+    "venue": "MFCS 2025, LIPIcs 345, pages 49:1-49:18",
+    "year": 2025,
+    "doi": "10.4230/LIPIcs.MFCS.2025.49",
+    "note": "Theorem numbers cited here follow arXiv:2504.17443v1."
+  },
+  "constantinescuIlie06": {
+    "authors": "Sorin Constantinescu, Lucian Ilie",
+    "title": "The Lempel-Ziv Complexity of Fixed Points of Morphisms",
+    "venue": "MFCS 2006, LNCS 4162, pages 280-291",
+    "year": 2006,
+    "doi": "10.1007/11821069_25"
+  },
+  "bentley20": {
+    "authors": "Jason W. Bentley, Daniel Gibney, Sharma V. Thankachan",
+    "title": "On the Complexity of BWT-Runs Minimization via Alphabet Reordering",
+    "venue": "ESA 2020, LIPIcs 173, 15:1–15:13",
+    "year": 2020,
+    "doi": "10.4230/LIPIcs.ESA.2020.15"
+  },
+  "migita26": {
+    "authors": "Soichiro Migita, Kyotaro Uehata, Tomohiro I",
+    "title": "On the Smallest Size of Internal Collage Systems",
+    "venue": "CPM 2026, LIPIcs 369, 31:1–31:14",
+    "year": 2026,
+    "doi": "10.4230/LIPIcs.CPM.2026.31",
+    "note": "Theorem numbers cited here follow arXiv:2509.11602v2."
+  },
+  "hamai26": {
+    "authors": "Rikuya Hamai, Hiroto Fujimaru, Shunsuke Inenaga",
+    "title": "Constant Multiplicative Sensitivity on the CDAWGs",
+    "venue": "CPM 2026, LIPIcs 369, 8:1–8:17",
+    "year": 2026,
+    "doi": "10.4230/LIPIcs.CPM.2026.8",
+    "note": "Theorem numbers cited here follow arXiv:2502.05915v1, titled \"Constant sensitivity on the CDAWGs\"."
+  },
+  "kutsukake20": {
+    "authors": "Kanaru Kutsukake, Takuya Matsumoto, Yuto Nakashima, Shunsuke Inenaga, Hideo Bannai, Masayuki Takeda",
+    "title": "On Repetitiveness Measures of Thue–Morse Words",
+    "venue": "SPIRE 2020, LNCS 12303, 213–220 (preprint: arXiv:2005.09524)",
+    "year": 2020,
+    "doi": "10.48550/arXiv.2005.09524",
+    "note": "Theorem numbers cited here follow arXiv v3; the link is to the arXiv version."
+  },
+  "fici23": {
+    "authors": "Gabriele Fici, Giuseppe Romana, Marinella Sciortino, Cristian Urbina",
+    "title": "On the Impact of Morphisms on BWT-Runs",
+    "venue": "CPM 2023, LIPIcs 259, 10:1–10:18",
+    "year": 2023,
+    "doi": "10.4230/LIPIcs.CPM.2023.10"
+  },
+  "mieno22": {
+    "authors": "Takuya Mieno, Shunsuke Inenaga, Takashi Horiyama",
+    "title": "RePair Grammars Are the Smallest Grammars for Fibonacci Words",
+    "venue": "CPM 2022, LIPIcs 223, 26:1–26:17",
+    "year": 2022,
+    "doi": "10.4230/LIPIcs.CPM.2022.26",
+    "note": "The corollary number cited here follows arXiv:2202.08447v2."
+  },
+  "mantaci19": {
+    "authors": "Sabrina Mantaci, Antonio Restivo, Giuseppe Romana, Giovanna Rosone, Marinella Sciortino",
+    "title": "String Attractors and Combinatorics on Words",
+    "venue": "ICTCS 2019, CEUR Workshop Proceedings 2504, 57–71 (preprint: arXiv:1907.04660)",
+    "year": 2019,
+    "doi": "10.48550/arXiv.1907.04660",
+    "note": "The proposition number cited here follows the arXiv version, which the link points to. The journal version is A combinatorial view on string attractors, Theoretical Computer Science 850, 2021."
+  },
+  "brlek19": {
+    "authors": "Srečko Brlek, Andrea Frosini, Ilaria Mancini, Elisa Pergola, Simone Rinaldi",
+    "title": "Burrows-Wheeler Transform of Words Defined by Morphisms",
+    "venue": "IWOCA 2019, LNCS 11638, pages 393-404",
+    "year": 2019,
+    "doi": "10.1007/978-3-030-25005-8_32",
+    "note": "Not read for these pages: cited through Fici et al. (CPM 2023), who credit it with describing the BWT of Thue–Morse words."
+  },
+  "ideue21": {
+    "authors": "Takumi Ideue, Takuya Mieno, Mitsuru Funakoshi, Yuto Nakashima, Shunsuke Inenaga, Masayuki Takeda",
+    "title": "On the approximation ratio of LZ-End to LZ77",
+    "venue": "SPIRE 2021, LNCS 12944, pages 114-126",
+    "year": 2021,
+    "doi": "10.1007/978-3-030-86692-1_10",
+    "note": "Statement numbers cited here follow arXiv:2106.01173v2."
+  },
+  "navUrbina24islp": {
+    "authors": "Gonzalo Navarro, Cristian Urbina",
+    "title": "Iterated Straight-Line Programs",
+    "venue": "LATIN 2024, part I, LNCS 14578, pages 66-80 (full version: arXiv:2402.09232)",
+    "year": 2024,
+    "doi": "10.48550/arXiv.2402.09232",
+    "note": "The lemma number cited here follows arXiv:2402.09232v2, which the link points to and which includes the proofs omitted from the proceedings."
+  },
+  "gawrychowski20": {
+    "authors": "Paweł Gawrychowski, Tomasz Kociumaka, Jakub Radoszewski, Wojciech Rytter, Tomasz Waleń",
+    "title": "Universal reconstruction of a string",
+    "venue": "Theoretical Computer Science 812, 174–186",
+    "year": 2020,
+    "doi": "10.1016/j.tcs.2019.10.027"
+  }
+}

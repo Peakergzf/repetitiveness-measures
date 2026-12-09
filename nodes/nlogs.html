@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>n / logσ n — plain size (derived upper bound)</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="../math.js"></script>
+</head>
+<body>
+<article class="prose" data-generated="true">
+
+  <a class="backlink" href="../index.html">Back to visualization</a>
+
+  <h1>\(n / \log_\sigma n\) — plain size (derived upper bound)</h1>
+  <p class="subtitle">The size of the string in words; the incompressible baseline any compressor must beat.</p>
+
+  <div class="table-scroll">
+  <table class="bounds bounds--detail">
+    <caption class="sr-only">Claims about this measure, with their sources</caption>
+    <thead class="sr-only"><tr><th>Claim</th><th>Statement</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td><a class="prov prov--primary" href="../claims/introduced.html" title="Every claim of this kind">Introduced by</a></td><td>Not a compressibility measure so much as the baseline. Grammars satisfying mild conditions always have size \(O(n/\log_\sigma n)\).</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref1">[1]</a></span></td></tr>
+      <tr><td><a class="prov prov--status" href="../claims/reachable.html" title="Every claim of this kind">Reachability, access, indexed search</a></td><td>Yes, reachable and efficient access and indexed search within \(O(n / \log_\sigma n)\) space: <a href="../nodes/nHk.html">\(n H_k / \log n\)</a> has it, and \(n H_k / \log n = O(n / \log_\sigma n)\).</td><td style="min-width:11rem"><span class="muted">follows from <a href="../edges/nHk-nlogs.html">the edge</a></span></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>References</h2>
+  <ol class="refs">
+    <li id="ref1">John C. Kieffer, En-Hui Yang. <em>Grammar-Based Codes: A New Class of Universal Lossless Source Codes</em>. IEEE Transactions on Information Theory 46(3), 737–754, 2000. <a href="https://doi.org/10.1109/18.841160">doi:10.1109/18.841160</a></li>
+  </ol>
+
+  <p style="margin-top:1.6rem"><a class="backlink" href="../index.html">Back to visualization</a></p>
+
+</article>
+
+</body>
+</html>

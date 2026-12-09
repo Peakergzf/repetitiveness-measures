@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tightness: every claim of this kind</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="../math.js"></script>
+</head>
+<body>
+<article class="prose" data-generated="true">
+
+  <a class="backlink" href="../index.html">Back to visualization</a>
+
+  <h1>Tightness</h1>
+  <p class="subtitle">A matching lower bound: strings on which an upper bound is reached. 7 claims, from the detail pages; each name links to the page its claim comes from. The definitions of the measures are under <a href="definition.html">Definition</a>.</p>
+  <ul class="claim-index" aria-label="Every kind of claim">
+    <li><a class="prov prov--primary" href="definition.html">Definition</a> 18</li>
+    <li><a class="prov prov--primary" href="introduced.html">Introduced by</a> 24</li>
+    <li><a class="prov prov--status" href="reachable.html">Reachability</a> 15</li>
+    <li><a class="prov prov--status" href="access.html">Access</a> 6</li>
+    <li><a class="prov prov--status" href="search.html">Indexed search</a> 6</li>
+    <li><a class="prov prov--primary" href="bound.html">Establishes the bound</a> 30</li>
+    <li><a class="prov prov--status" href="derived.html">Follows from</a> 8</li>
+    <li><a class="prov prov--primary" href="separation.html">Separation</a> 37</li>
+    <li><a class="prov prov--open" href="none.html">No separation</a> 2</li>
+    <li><a class="prov prov--primary" href="tight.html" aria-current="page">Tightness</a> 7</li>
+    <li><a class="prov prov--primary" href="compute.html">Computing it</a> 16</li>
+    <li><a class="prov prov--open" href="open.html">Open</a> 9</li>
+    <li><a class="prov prov--status" href="sensitivity-edit.html">Sensitivity to edits</a> 14</li>
+    <li><a class="prov prov--status" href="sensitivity.html">Sensitivity to reversal</a> 18</li>
+    <li><a class="prov prov--status" href="sensitivity-op.html">Sensitivity, other operations</a> 4</li>
+  </ul>
+
+  <div class="table-scroll">
+  <table class="bounds">
+    <caption class="sr-only">Claims with the badge Tightness</caption>
+    <thead><tr><th>Measure or edge</th><th>Statement</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td><a href="../nodes/g.html" title="smallest context-free grammar">\(g\)</a></td><td>The bound \(g = O(z_{no}\log(n/z_{no}))\) is tight in the worst case: there are binary strings with \(g = \Omega(z_{no}\log n)\). Earlier constructions reached only \(\Omega(z_{no}\log n/\log\log n)\).</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref1">[1]</a> —</span> Cor. 2.3 · <span style="white-space:nowrap"><a href="#ref2">[2]</a></span> · <span style="white-space:nowrap"><a href="#ref3">[3]</a></span></td></tr>
+      <tr><td><a href="../edges/c-z.html">\(c \to z\)</a></td><td>The worst-case ratio \(z/c\) is \(\Theta(\log n)\), so this separation is as large as possible.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref4">[4]</a> —</span> Cor. 15</td></tr>
+      <tr><td><a href="../edges/z-v.html">\(z \leftrightarrow v\)</a></td><td>The worst-case ratio \(v/z\) is \(\Theta(\log n)\), so the separation on \(B_{id}\) is as large as possible.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref4">[4]</a> —</span> Thm. 18</td></tr>
+      <tr><td><a href="../edges/zno-zend.html">\(z_{no} \to z_{end}\)</a></td><td>The worst-case ratio is \(\Theta(\log n)\), since \(z_{end} \le g = O(z_{no}\log n)\) for every string, so this separation is as large as possible.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref1">[1]</a> —</span> the introduction</td></tr>
+      <tr><td><a href="../edges/r-dloglog.html">\(r \to \delta\log(n/\delta)\log\delta\)</a></td><td>Tight in the worst case, over the whole range of \(\delta\): for every \(N\) and \(\Delta \le N\) there is a string with \(n = \Theta(N)\), \(\delta = \Theta(\Delta)\) and \(r = \Theta(\min(n, \delta\log\delta\max(1, \log\frac{n}{\delta\log\delta})))\). That is the paper's exact form of the bound. The simpler \(\delta\log(n/\delta)\log\delta\) drawn here agrees with it up to a constant factor whenever \(\delta = O(n^{1-\epsilon})\) for a constant \(\epsilon &gt; 0\).</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref5">[5]</a> —</span> Thm. 4.3, from Lems. 4.1 and 4.2</td></tr>
+      <tr><td><a href="../edges/grl-dlog.html">\(g_{rl} \to \delta\log(n/\delta)\)</a></td><td>Tight in the worst case: for every \(n\) and \(\delta \in [2..n]\) there is a string with \(\gamma = \Omega(\delta\log(n/\delta))\), and \(g_{rl} = \Omega(\gamma)\) always. So no bound of the form \(g_{rl} = o(\delta\log(n/\delta))\) holds as a function of \(\delta\) and \(n\) alone.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref6">[6]</a> —</span> Thm. III.3; §V for the tightness remark</td></tr>
+      <tr><td><a href="../edges/grl-g.html">\(g_{rl} \to g\)</a></td><td>No string has a larger ratio: expanding each rule \(A \to X^t\) by repeated squaring gives \(g = O(g_{rl}\log n)\) for every string, which \(a^{n-1}\$\) reaches.</td><td style="min-width:11rem"><span style="color:#5c5852">follows from the definitions</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>References</h2>
+  <ol class="refs">
+    <li id="ref1">Philip Bille, Inge Li Gørtz, Rikke Jessen, Jingxun Li, Simon Rumle Tarnow, Renfei Zhou. <em>Logarithmic Separation between LZ77 and LZ-End and Grammar Compression</em>. arXiv preprint, 2026. <a href="https://doi.org/10.48550/arXiv.2610.32818">doi:10.48550/arXiv.2610.32818</a><span style="display:block;color:#5c5852;font-size:.88em">Theorem numbers cited here follow arXiv v2 (28 Oct 2026).</span></li>
+    <li id="ref2">Moses Charikar, Eric Lehman, Ding Liu, Rina Panigrahy, Manoj Prabhakaran, Amit Sahai, Abhi Shelat. <em>The Smallest Grammar Problem</em>. IEEE Transactions on Information Theory 51(7), 2554–2576, 2005. <a href="https://doi.org/10.1109/TIT.2005.850116">doi:10.1109/TIT.2005.850116</a></li>
+    <li id="ref3">Danny Hucke, Markus Lohrey, Carl Philipp Reh. <em>The Smallest Grammar Problem Revisited</em>. SPIRE 2016, LNCS 9954, 35–49, 2016. <a href="https://doi.org/10.1007/978-3-319-46049-9_4">doi:10.1007/978-3-319-46049-9_4</a></li>
+    <li id="ref4">Hiroki Shibata, Yuto Fujie. <em>Sensitivity and Size Relationships of the Lempel–Ziv Factorization</em>. arXiv preprint, 2026. <a href="https://doi.org/10.48550/arXiv.2608.03351">doi:10.48550/arXiv.2608.03351</a><span style="display:block;color:#5c5852;font-size:.88em">Theorem numbers cited here follow arXiv v3 (8 Oct 2026); v1 numbers them differently.</span></li>
+    <li id="ref5">Dominik Kempa, Tomasz Kociumaka. <em>Resolution of the Burrows-Wheeler Transform Conjecture</em>. FOCS 2020, 1002–1013, 2020. <a href="https://doi.org/10.1109/FOCS46700.2020.00097">doi:10.1109/FOCS46700.2020.00097</a></li>
+    <li id="ref6">Tomasz Kociumaka, Gonzalo Navarro, Nicola Prezza. <em>Toward a Definitive Compressibility Measure for Repetitive Sequences</em>. IEEE Transactions on Information Theory 69(4), 2074–2092, 2023. <a href="https://doi.org/10.1109/TIT.2022.3224382">doi:10.1109/TIT.2022.3224382</a><span style="display:block;color:#5c5852;font-size:.88em">Theorem numbers cited here follow arXiv:1910.02151v3.</span></li>
+  </ol>
+
+  <p style="margin-top:1.6rem"><a class="backlink" href="../index.html">Back to visualization</a></p>
+
+</article>
+
+</body>
+</html>

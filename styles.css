@@ -1,0 +1,625 @@
+/* =====================================================================
+   Relations Between the Repetitiveness Measures
+   Restrained academic style: black, white, gray; serif throughout.
+   ===================================================================== */
+
+:root {
+  --ink: #111;
+  --rule: #d5d2cc;
+  --paper: #ffffff;
+  --muted: #5c5852;
+  --gray-light: #c9c9c9;
+  --gray-dark: #6e6e6e;
+  --maxw: 46rem;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  padding: 2.5rem 1.25rem 4rem;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Latin Modern Roman", "Computer Modern", Georgia,
+               "Times New Roman", Times, serif;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.wrap { max-width: 76rem; margin: 0 auto; }
+.prose { max-width: var(--maxw); margin: 0 auto; }
+
+/* ---------- headings & text ---------- */
+h1 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1.25;
+  margin: 0 0 .35rem;
+  letter-spacing: -0.01em;
+}
+h2 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin: 2.4rem 0 .6rem;
+  padding-bottom: .3rem;
+  border-bottom: 1px solid var(--rule);
+}
+h3 { font-size: 1.03rem; font-weight: 600; margin: 1.6rem 0 .4rem; }
+h4 { font-size: .97rem; font-weight: 600; margin: 1.3rem 0 .35rem; }
+p  { margin: 0 0 .9rem; }
+a  { color: #1a4d80; }
+a:hover { color: #0d2b47; }
+
+.subtitle {
+  margin: 0 0 1.5rem;
+  color: var(--muted);
+  font-size: .95rem;
+  font-style: italic;
+}
+
+/* The main page's opening: what the measures are, then how to use the page. */
+/* A little wider than the other prose, so the opening sentence, which ends
+   with the survey's title, fits on one line. */
+header.prose { max-width: 52rem; }
+h1 + .lede { margin-top: .7rem; }
+.lede { margin: 0 0 .7rem; }
+.lede--how { margin-bottom: 1.5rem; color: var(--muted); font-size: .95rem; }
+
+.caption {
+  max-width: var(--maxw);
+  margin: 1.6rem auto 0;
+  font-size: .9rem;
+  line-height: 1.62;
+  color: #2c2a27;
+}
+.caption .lead { font-variant: small-caps; letter-spacing: .04em; font-style: normal; }
+
+.attribution {
+  max-width: var(--maxw);
+  margin: 1.1rem auto 0;
+  padding-top: .8rem;
+  border-top: 1px solid var(--rule);
+  font-size: .84rem;
+  color: var(--muted);
+}
+
+/* ---------- graph container ---------- */
+.figure { margin: 2rem 0 0; }
+
+/* Above the figure: on the left the boxes, one under another, and under
+   them the two kinds of arrow; beside them the key of the separating
+   families, below them where the page is too narrow for both. */
+.figure-top {
+  margin: 0 0 .7rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: .6rem 1.75rem;
+}
+.figure-side { flex: none; }
+.figure-controls {
+  margin: 0;
+  font-size: .85rem;
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .3rem;
+}
+.figure-controls label {
+  display: flex;
+  align-items: baseline;
+  gap: .45rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.figure-controls input { cursor: pointer; flex: none; }
+
+.arrow-key {
+  margin: .5rem 0 0;
+  padding: .45rem 0 0;
+  border-top: 1px solid var(--rule);
+  font-size: .85rem;
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .2rem;
+}
+/* On a phone the families key takes the whole width under them, so the
+   arrows go beside the boxes instead of under them: a shorter way down to
+   the figure. */
+@media (max-width: 560px) {
+  .figure-side { flex: 1 1 100%; display: flex; align-items: flex-start; gap: 1.5rem; }
+  .arrow-key { margin: 0; padding: 0 0 0 1.1rem; border-top: 0; border-left: 1px solid var(--rule); }
+}
+.ak-item { display: inline-flex; align-items: center; gap: .3rem; white-space: nowrap; }
+.ak-item svg { flex: none; }
+.ak-item[hidden] { display: none; }
+
+/* Hiding also takes the anchors out of the tab order, which is what we want. */
+#fig9.hide-derived .is-derived { display: none; }
+#fig9.hide-dotted .is-dotted { display: none; }
+
+/* Computability badges: hidden unless "Complexity" is ticked. */
+#fig9:not(.show-compute) .badge { display: none; }
+.badge-box { stroke: #000; stroke-width: 1.4; }
+.badge--easy .badge-box { fill: #fff; }
+.badge--hard .badge-box { fill: #000; }
+.badge-text {
+  font-family: KaTeX_Main, Georgia, serif;
+  font-size: 10px;
+  pointer-events: none;
+}
+.badge--easy .badge-text { fill: #000; }
+.badge--hard .badge-text { fill: #fff; }
+
+/* Separating families: the key beside the boxes above the figure, the
+   coloured arrows and the rate badges. Colours come from families.js
+   (families.json). */
+.family-key {
+  margin: 0;
+  flex: 1 1 22rem;
+  min-width: 0;
+  font-size: .85rem;
+  line-height: 1.5;
+  /* The rows go to two columns by the key's own width (below). */
+  container-type: inline-size;
+}
+/* The intro line, or the picked family's line in its place, in a slot as
+   tall as the picked family's line, so the buttons stay put when a family is
+   picked: one line where the key is wide enough for it (about 42rem), two
+   below. Only the note on hidden arrows, with a box above unticked, can
+   make it longer. */
+.fk-top { min-height: 3em; margin: 0 0 .3rem; }
+@container (min-width: 43rem) {
+  .fk-top { min-height: 1.5em; }
+}
+.fk-rows { display: grid; grid-template-columns: minmax(0, 1fr); }
+/* Two columns, filled top to bottom: the classical families on the left,
+   the families from single papers on the right. --fk-rows is half the rows
+   on screen (app.js). A column that does not quite fit wraps inside its
+   rows rather than overflowing. */
+@container (min-width: 40rem) {
+  .fk-rows {
+    grid-template-columns: repeat(2, minmax(0, max-content));
+    grid-template-rows: repeat(var(--fk-rows, 4), auto);
+    grid-auto-flow: column;
+    column-gap: 1.25rem;
+  }
+}
+.family-key[hidden] { display: none; }
+.fk-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .3rem .45rem;
+  margin: .2rem 0;
+}
+.fk-swatch {
+  display: inline-block;
+  width: 18px;
+  border-top: 3px solid #000;
+  flex: none;
+}
+.fk-title { color: var(--muted); }
+.fk-btn {
+  font: inherit;
+  font-size: .85rem;
+  line-height: 1.3;
+  color: #000;
+  background: #fff;
+  border: 1px solid #9a9a9a;
+  border-radius: 999px;
+  padding: .12rem .6rem;
+  cursor: pointer;
+}
+.fk-btn:hover { background: #f4f2ee; }
+/* \mathcal letters in a family's symbol (𝒮, ℱ), in the face KaTeX sets them in
+   on claims.html, rather than whatever face a system has for the Unicode ones. */
+.family-key .cal { font-family: KaTeX_Caligraphic, "Latin Modern Math", serif; }
+.family-key .tt { font-family: KaTeX_Typewriter, ui-monospace, monospace; }
+.fk-btn[aria-pressed="true"] { background: #000; border-color: #000; color: #fff; }
+.fk-btn:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
+.fk-status strong { color: #000; font-weight: 600; }
+.fk-intro { margin: 0; color: var(--muted); }
+.fk-status { margin: 0; color: var(--muted); }
+/* A button with its own author-and-year lead, kept together on one line. */
+.fk-group { display: inline-flex; align-items: center; gap: .45rem; }
+/* 𝒮ᵖₙ: superscript stacked over subscript, as TeX sets it, so neither
+   collides with the calligraphic letter's overhang. */
+.family-key .supsub {
+  position: relative;
+  display: inline-block;
+  width: .45em;
+  height: 1em;
+  margin-left: .1em;
+}
+.family-key .supsub sup, .family-key .supsub sub {
+  position: absolute;
+  left: 0;
+  font-size: .7em;
+  line-height: 1;
+  vertical-align: baseline;
+}
+.family-key .supsub sup { top: -.1em; }
+.family-key .supsub sub { bottom: -.45em; }
+/* .fk-row sets display, which would beat the hidden attribute's own rule. */
+.fk-row[hidden], .fk-btn[hidden], .fk-group[hidden],
+.fk-status[hidden], .fk-intro[hidden] { display: none; }
+
+#fig9.show-families .fam-coloured .edge-line { stroke-width: 2.1; }
+#fig9.family-focus .hit--edge:not(.fam-hit) { opacity: .14; }
+#fig9.family-focus .hit--edge.fam-hit .edge-line { stroke-width: 3; }
+.fam-badges { pointer-events: auto; }
+.fam-badge-box { fill: #fff; stroke: #000; stroke-width: 1.2; }
+.fam-badge--open .fam-badge-box { stroke: #767676; stroke-dasharray: 3 2; }
+.fam-badge-text {
+  font-family: KaTeX_Main, Georgia, serif;
+  font-size: 10.5px;
+  fill: #000;
+}
+/* A value a paper states for the family, as opposed to one derived from those. */
+.fam-badge--paper .fam-badge-text { font-weight: bold; }
+.fam-badge--open .fam-badge-text { fill: #595959; }
+
+/* claims.html, Separating families. The four kinds of entry differ by
+   weight and mark, never by colour alone: bold with a reference (stated),
+   a dagger (from the definition), plain (derived), a dash (not determined). */
+.fam-table { font-size: .93em; }
+.fam-table td .katex { white-space: nowrap; }
+.fam-refs { font-size: .8em; }
+.fam-refs a { margin-left: .1em; }
+.fam-mark { font-size: .85em; vertical-align: super; line-height: 0; margin-left: .1em; }
+.fam-none { color: #595959; }
+ul.fam-legend {
+  margin: .2rem 0 .8rem;
+  padding-left: 1.2rem;
+  font-size: .92rem;
+  line-height: 1.5;
+}
+ul.fam-legend li { margin: .2rem 0; }
+/* Fixed columns, so that the two source columns share what the first three
+   leave and a long chain cannot squeeze its neighbour. */
+table.fam-sources { table-layout: fixed; width: 100%; min-width: 40rem; }
+table.fam-sources th:nth-child(1) { width: 4.2rem; }
+table.fam-sources th:nth-child(2) { width: 8.6rem; }
+table.fam-sources th:nth-child(3) { width: 6.6rem; }
+table.fam-sources td { vertical-align: top; overflow-wrap: break-word; }
+table.fam-sources td .katex { white-space: nowrap; }
+td.fam-kind--paper { font-weight: bold; }
+td.fam-kind--open { color: #595959; font-style: italic; }
+.fam-tag { font-style: italic; }
+.fam-how { display: block; margin-top: .2em; font-size: .92em; }
+.fam-tag + .fam-how { display: inline; margin: 0; font-size: 1em; }
+p.fam-loose { margin-top: .4rem; }
+/* claims.html: the heading of a row of the key in the Every family table */
+table.bounds tr.fam-group th {
+  padding-top: 1rem;
+  font-style: italic;
+  border-bottom: 1px solid #aaa;
+}
+table.bounds .fk-swatch { vertical-align: middle; margin-right: .3rem; }
+/* claims.html: the Variants in the literature table. The name and the
+   definition share the first cell; the sources sit under what they show. */
+table.fam-variants { table-layout: fixed; min-width: 40rem; }
+table.fam-variants th:nth-child(1) { width: 34%; }
+table.fam-variants th:nth-child(2) { width: 38%; }
+table.fam-variants td { overflow-wrap: break-word; }
+.fam-vname { font-weight: 600; }
+p.fam-next { margin-top: .5rem; }
+
+#graph-scroll {
+  position: relative;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: .5rem;
+  /* Do not squeeze the labels on narrow screens — scroll instead. */
+}
+#graph-scroll svg {
+  display: block;
+  width: 100%;
+  min-width: 1040px;
+  height: auto;
+}
+
+/* ---------- SVG: nodes ---------- */
+.node-box {
+  stroke: #000;
+  stroke-width: 1.6;
+}
+/* The figure uses KaTeX's own fonts so that a symbol looks identical in the
+   diagram and in the prose around it. KaTeX_Main carries the upright parts
+   (log, parentheses, digits); KaTeX_Math carries the italic variables. Note
+   that KaTeX_Main has no lowercase Greek at all — those glyphs live only in
+   KaTeX_Math — so Greek here is italic, matching how KaTeX sets \gamma.
+   The stack falls back to a serif face if the KaTeX CSS is unavailable. */
+.node-label {
+  font-family: KaTeX_Main, "Latin Modern Roman", Georgia, "Times New Roman", Times, serif;
+  font-size: 19px;
+  pointer-events: none;
+}
+.node-label .var,
+.node-label .greek {
+  font-family: KaTeX_Math, "Latin Modern Roman", Georgia, Times, serif;
+  font-style: italic;
+}
+.node-label .sub,
+.node-label .sup {
+  font-family: KaTeX_Math, "Latin Modern Roman", Georgia, Times, serif;
+  font-size: 13px;
+  font-style: italic;
+}
+
+/* Only the anchors take pointer events; labels and layers stay inert. */
+.layer-edges, .layer-nodes { pointer-events: none; }
+.hit { pointer-events: auto; cursor: pointer; outline: none; }
+.hit .edge-hit { pointer-events: stroke; }
+
+/* ---------- SVG: edges ---------- */
+.edge-line {
+  stroke: #000;
+  stroke-width: 1.7;
+  stroke-linejoin: round;
+}
+.edge--dotted .edge-line {
+  stroke-dasharray: 1.6 5.4;
+  stroke-linecap: round;
+}
+/* Θ-equivalence, drawn as a double line: one thick stroke split down the
+   middle by a second stroke in the page colour. */
+.edge--equiv .edge-line { stroke-width: 5.2; }
+.edge-line-gap {
+  stroke: var(--paper);
+  stroke-width: 2;
+  fill: none;
+}
+.hit.is-focus .edge--equiv .edge-line,
+.edge--equiv.is-focus .edge-line { stroke-width: 6.8; }
+.edge-hit {
+  stroke: transparent;
+  /* Generous target along the whole edge. 15 user units stays >=12 CSS px
+     even at the 1040px minimum render width used on narrow screens. */
+  stroke-width: 15;
+  stroke-linecap: round;
+}
+
+/* ---------- interaction: focus only ----------
+   Every node and edge links to a page, so there is deliberately no hover
+   treatment — highlighting on hover would be constant noise. Keyboard
+   focus is still shown. SVG <a> does not match :focus reliably, so app.js
+   mirrors the state onto .is-focus; the native pseudo-class is kept as a
+   progressive enhancement for engines that do honour it. */
+.edge-focus, .node-focus {
+  stroke: #000;
+  stroke-width: 9;
+  opacity: 0;
+  stroke-linecap: round;
+}
+.node-focus { stroke-width: 2; stroke-dasharray: 4 3; }
+
+.hit.is-focus .edge-focus,
+.hit:focus-visible .edge-focus { opacity: .2; }
+.hit.is-focus .node-focus,
+.hit:focus-visible .node-focus { opacity: 1; }
+.hit.is-focus .edge-line,
+.hit:focus-visible .edge-line  { stroke-width: 3.4; }
+
+/* ---------- legend ---------- */
+.legend {
+  max-width: 62rem;
+  margin: 1.8rem auto 0;
+  padding: 1rem 1.2rem .85rem;
+  border: 1px solid var(--rule);
+  background: #fff;
+}
+.legend h2 {
+  font-size: .95rem;
+  font-weight: 600;
+  margin: 0 0 .8rem;
+  padding: 0;
+  border: 0;
+  color: var(--ink);
+}
+/* Under the legend: the other versions of the figure, and acknowledgements. */
+.credits {
+  max-width: 62rem;
+  margin: 1.8rem auto 0;
+  font-size: .92rem;
+  color: #2c2a27;
+}
+.credits h2 { font-size: 1.05rem; margin: 0 0 .6rem; }
+.credits p { margin: 0 0 .6rem; }
+.credit-list { margin: 0 0 .8rem; padding-left: 1.3rem; }
+.credit-list li { margin: 0 0 .25rem; }
+
+/* Edges in one column on the left, nodes 2×2 on the right: three equal
+   columns in all, so every entry gets the same width. */
+.legend-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 1rem 1.6rem;
+  margin: 0;
+}
+.legend-group-items {
+  display: grid;
+  gap: .5rem 1.6rem;
+}
+.legend-group-items--2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+@media (max-width: 760px) {
+  .legend-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+  .legend-group-items--2 { grid-template-columns: minmax(0, 1fr); }
+}
+.legend-item {
+  display: grid;
+  grid-template-columns: 3.1rem 1fr;
+  align-items: center;
+  gap: .6rem;
+  font-size: .845rem;
+  line-height: 1.45;
+}
+.legend-item svg { display: block; }
+
+/* ---------- detail pages ---------- */
+.backlink {
+  display: inline-block;
+  margin-bottom: 1.6rem;
+  font-size: .85rem;
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+}
+.backlink::before { content: "\2190\00a0"; }
+
+.statement {
+  margin: 1.1rem 0 1.4rem;
+  padding: .85rem 1.1rem;
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-left: 3px solid #333;
+}
+.statement p:last-child { margin-bottom: 0; }
+
+/* provenance tags: who proved what */
+.prov {
+  display: inline-block;
+  font-size: .68rem;
+  font-variant: small-caps;
+  letter-spacing: .07em;
+  padding: .05rem .45rem;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  background: #fff;
+  color: var(--muted);
+  vertical-align: .1em;
+  white-space: nowrap;
+  font-style: normal;
+}
+.prov--status  { border-color: #9aa8b5; color: #375068; }
+.prov--primary { border-color: #b0a48c; color: #6a5a3c; }
+.prov--open    { border-color: #c09a9a; color: #7d4646; }
+/* A claim worked out on this site, not stated in a paper: the tag in the
+   Source column, which leads to claims/here.html. */
+.prov--here    { border-color: #8a6fb0; color: #55397d; border-style: dashed; }
+
+/* Badges that link to their section of claims.html keep their own colours. */
+a.prov { text-decoration: none; }
+a.prov:hover, a.prov:focus-visible { background: #f4f2ee; text-decoration: underline; }
+a.prov--status:hover  { color: #375068; }
+a.prov--primary:hover { color: #6a5a3c; }
+a.prov--open:hover    { color: #7d4646; }
+a.prov--here:hover    { color: #55397d; }
+
+/* The row of every kind at the top of a kind's page in claims/, and the
+   line under each heading. The kind the page is about is filled in. */
+ul.claim-index {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem 1.1rem;
+  font-size: .85rem;
+  color: var(--muted);
+}
+.kind-desc { margin: 0; color: var(--muted); font-size: .9rem; }
+ul.claim-index a.prov[aria-current="page"] { background: #f4f2ee; font-weight: 600; text-decoration: none; }
+
+.note {
+  margin: 1.1rem 0;
+  padding: .7rem .95rem;
+  background: #f4f2ee;
+  border: 1px dashed #cfc9bf;
+  font-size: .9rem;
+}
+.note strong { font-variant: small-caps; letter-spacing: .04em; }
+
+ol.refs { padding-left: 1.3rem; font-size: .9rem; line-height: 1.55; }
+ol.refs li { margin-bottom: .6rem; }
+
+ul.tight { padding-left: 1.25rem; }
+ul.tight li { margin-bottom: .4rem; }
+
+.proof-steps { padding-left: 1.3rem; }
+.proof-steps li { margin-bottom: .55rem; }
+
+table.bounds {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .87rem;
+  margin: 1rem 0 1.3rem;
+}
+table.bounds th, table.bounds td {
+  text-align: left;
+  padding: .45rem .6rem;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+}
+table.bounds th { font-weight: 600; border-bottom: 1.5px solid #aaa; }
+/* A detail page: the badges keep to one line. */
+table.bounds--detail td:first-child { white-space: nowrap; }
+/* A node or edge page is 50rem wide, not 46rem. Its badges keep to one line
+   and its Source column to at least 11rem, which at 46rem left the statement
+   too little room for an edit table with a long value in each of three columns
+   (z_e's), so the table scrolled sideways. */
+.prose:has(table.bounds--detail) { max-width: 50rem; }
+/* The row a link from a "derived here" tag lands on. */
+table.bounds tr:target { background: #f6f1fb; }
+.muted { color: #5c5852; }
+p.muted { margin: .4rem 0 0; font-size: .95em; }
+
+/* The small table inside a row: a sensitivity by kind of bound and, where
+   the sources tell them apart, by edit operation. */
+table.sens { border-collapse: collapse; font-size: 1em; margin: .1rem 0 .35rem; }
+table.sens th, table.sens td {
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  padding: .18rem .6rem .18rem 0;
+  text-align: left;
+  vertical-align: baseline;
+}
+table.sens th { white-space: nowrap; }
+table.sens thead th { font-weight: 600; color: #5c5852; font-size: .92em; border-bottom: 1px solid #aaa; }
+table.sens tbody th { font-weight: 600; }
+table.sens tr:last-child th, table.sens tr:last-child td { border-bottom: 0; }
+/* One value for a single edit, not given per column: centred on a line
+   across the columns, with a tick at each end, so that it does not read as
+   the first column's alone. */
+.sens-all-line { display: flex; align-items: center; gap: .6em; }
+.sens-all-line::before, .sens-all-line::after {
+  content: '';
+  flex: 1 1 0;
+  min-width: .8em;
+  height: .55em;
+  background: linear-gradient(#a9a49b, #a9a49b) center / 100% 1px no-repeat;
+}
+.sens-all-line::before { border-left: 1px solid #a9a49b; }
+.sens-all-line::after { border-right: 1px solid #a9a49b; }
+
+/* position: relative makes the scroll box the containing block of KaTeX's
+   visually hidden MathML (position: absolute), which would otherwise sit
+   outside the box and widen the whole page when a table is wider than it. */
+.table-scroll { overflow-x: auto; position: relative; }
+
+/* Read by screen readers, not drawn: names the facts table on each detail page. */
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- KaTeX fallback (offline / CDN blocked) ---------- */
+.math-fallback { font-style: italic; font-family: Georgia, serif; }
+
+@media (max-width: 560px) {
+  body { padding: 1.75rem .9rem 3rem; font-size: 16px; }
+  h1 { font-size: 1.32rem; }
+  .legend { padding: .85rem .9rem .7rem; }
+}

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rB — number of equal-letter runs in the bijective BWT</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="../math.js"></script>
+</head>
+<body>
+<article class="prose" data-generated="true">
+
+  <a class="backlink" href="../index.html">Back to visualization</a>
+
+  <h1>\(r_B\) — number of equal-letter runs in the bijective BWT</h1>
+
+  <div class="table-scroll">
+  <table class="bounds bounds--detail">
+    <caption class="sr-only">Claims about this measure, with their sources</caption>
+    <thead class="sr-only"><tr><th>Claim</th><th>Statement</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td><a class="prov prov--primary" href="../claims/definition.html" title="Every claim of this kind">Definition</a></td><td>\(r_B(w) = |\mathtt{rle}(\mathtt{BBWT}(w))|\), the number of equal-letter runs of the bijective BWT of \(w\), which is the extended BWT of the factors of the Lyndon factorization of \(w\).</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref1">[1]</a> —</span> Def. 2 · <span style="white-space:nowrap"><a href="#ref2">[2]</a></span></td></tr>
+      <tr><td><a class="prov prov--primary" href="../claims/introduced.html" title="Every claim of this kind">Introduced by</a></td><td>The bijective BWT: Gil and Scott.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref3">[3]</a></span> · <span style="white-space:nowrap"><a href="#ref2">[2]</a> —</span> §1</td></tr>
+      <tr><td><a class="prov prov--status" href="../claims/reachable.html" title="Every claim of this kind">Reachability</a></td><td>Every string has a bidirectional macro scheme of size \(O(r_B)\), so \(O(r_B)\) space suffices to encode it. The construction mirrors the one that turns the RLBWT into a macro scheme, but also needs the fact that \(T\) has at most \(r_B(T)\) distinct Lyndon factors, to bound the extra references that wrap around at Lyndon-factor boundaries.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref4">[4]</a> —</span> Lem. 1 · <span style="white-space:nowrap"><a href="#ref5">[5]</a> —</span> Cor. 4 · <span style="white-space:nowrap"><a href="#ref2">[2]</a> —</span> §5.1, Thm. 13 and Cor. 12</td></tr>
+      <tr><td><a class="prov prov--status" href="../claims/search.html" title="Every claim of this kind">Indexed search</a></td><td>Counting and locating within \(O(r_B)\) words: the BBWT run-length compresses, the bit vector marking the distinct Lyndon factors is entropy-compressed, and an r-index-style adaptation samples the circular suffix array at run borders. Backward search costs \(O(m\log m)\) rank operations rather than \(O(m)\), because a Lyndon factorization of the pattern must be tracked.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref6">[6]</a> —</span> Thms. 4.19–4.21 · <span style="white-space:nowrap"><a href="#ref2">[2]</a> —</span> §4, Thm. 10</td></tr>
+      <tr><td><a class="prov prov--open" href="../claims/open.html" title="Every claim of this kind">Open</a></td><td>No method is known for accessing \(S[i]\) efficiently within \(O(r_B)\) space, just as for \(r\).</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref2">[2]</a> —</span> §4</td></tr>
+      <tr><td><a class="prov prov--open" href="../claims/open.html" title="Every claim of this kind">Open</a></td><td>No tight upper bound is known. \(r_B = O(z\log^2 n)\) carries over from the corresponding bound on \(r\), but the sharper \(\delta\)-based bounds that give \(r = O(\delta\log(n/\delta)\log\delta)\) have no \(r_B\) counterpart: “tighter bounds for \(r_B(T)\) are not yet known”. This is why \(r_B\) has no outgoing solid arrow.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref4">[4]</a> —</span> Thm. 1 · <span style="white-space:nowrap"><a href="#ref2">[2]</a> —</span> §5.2 · <span style="white-space:nowrap"><a href="#ref7">[7]</a> —</span> Thms. 3.2 and 3.7</td></tr>
+      <tr><td><a class="prov prov--primary" href="../claims/compute.html" title="Every claim of this kind">Computing it</a></td><td>Linear time, by way of a linear-time Lyndon factorization and eBWT construction. Whether \(O(n/\log_\sigma n)\) time is achievable, as it is for the BWT, is open; so is finding in \(o(n^2)\) time the rotation of \(T\) that minimises \(r_B\).</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref6">[6]</a></span> · <span style="white-space:nowrap"><a href="#ref2">[2]</a> —</span> §3 and Open problems</td></tr>
+      <tr><td><a class="prov prov--status" href="../claims/sensitivity-edit.html" title="Every claim of this kind">Sensitivity to edits</a></td><td><table class="sens"><thead><tr><th></th><th scope="col">one edit</th></tr></thead><tbody><tr><th scope="row">multiplicative</th><td>\(\Omega(\log n)\) to \(O(\log^3 n)\)</td></tr><tr><th scope="row">additive</th><td>\(\Omega(\sqrt n)\)</td></tr></tbody></table>The lower bound uses Lyndon rotations of Fibonacci words. The upper bound: \(r_B = O(z\log^2 n)\), one edit changes \(z\) by at most a constant factor, and \(z = O(b\log n)\) with \(b = O(r_B)\).</td><td style="min-width:11rem"><a class="prov prov--here" href="../claims/here.html#rB-sensitivity-edit" title="Every claim worked out on this site">derived here</a> (the upper bound) from <span style="white-space:nowrap"><a href="#ref8">[8]</a> —</span> Thm. 5; Lem. 47 and Thms. 10–13 · <span style="white-space:nowrap"><a href="#ref2">[2]</a> —</span> Thm. 16 · <span style="white-space:nowrap"><a href="#ref4">[4]</a> —</span> Thm. 1 · <span style="white-space:nowrap"><a href="#ref9">[9]</a> —</span> Table 1 · <span style="white-space:nowrap"><a href="#ref10">[10]</a> —</span> Thm. 6</td></tr>
+      <tr><td><a class="prov prov--status" href="../claims/sensitivity.html" title="Every claim of this kind">Sensitivity to reversal</a></td><td><table class="sens"><tbody><tr><th scope="row">multiplicative</th><td>\(\Omega(\log n)\) to \(O(\log^3 n)\)</td></tr><tr><th scope="row">additive</th><td>\(\Theta(n)\)</td></tr></tbody></table>The upper bound comes from \(r_B = \Omega(\delta)\), \(z = O(\delta\log n)\) and \(r_B = O(z\log^2 n)\), with \(\delta\) invariant. A family has \(r_B(w^R) - r_B(w) = n/5 - 1\).</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref1">[1]</a> —</span> Table 1 and Prop. 15 · <span style="white-space:nowrap"><a href="#ref11">[11]</a></span> · <span style="white-space:nowrap"><a href="#ref4">[4]</a></span></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>References</h2>
+  <ol class="refs">
+    <li id="ref1">Hideo Bannai, Yuto Fujie, Peaker Guo, Shunsuke Inenaga, Yuto Nakashima, Simon J. Puglisi, Cristian Urbina. <em>Sensitivity of Repetitiveness Measures to String Reversal</em>. CPM 2026, LIPIcs 369, pages 17:1-17:18, 2026. <a href="https://doi.org/10.4230/LIPIcs.CPM.2026.17">doi:10.4230/LIPIcs.CPM.2026.17</a><span style="display:block;color:#5c5852;font-size:.88em">Table 1 summarises the multiplicative and additive sensitivity of every measure below. Full version: arXiv:2602.14385.</span></li>
+    <li id="ref2">Hideo Bannai, Dominik Köppl, Zsuzsanna Lipták. <em>A Survey of the Bijective Burrows-Wheeler Transform</em>. The Expanding World of Compressed Data: A Festschrift for Giovanni Manzini's 60th Birthday, OASIcs vol. 131, article 2, 2025. <a href="https://doi.org/10.4230/OASIcs.Manzini.2">doi:10.4230/OASIcs.Manzini.2</a><span style="display:block;color:#5c5852;font-size:.88em">Section numbers cited here follow this article.</span></li>
+    <li id="ref3">Joseph Yossi Gil, David Allen Scott. <em>A bijective string sorting transform</em>. CoRR abs/1201.3077 (preprint circulated from 2009), 2012. <a href="https://doi.org/10.48550/arXiv.1201.3077">doi:10.48550/arXiv.1201.3077</a><span style="display:block;color:#5c5852;font-size:.88em">The BBWT was announced by Scott in a Usenet thread in December 2007; this is the first written account with a proof of correctness.</span></li>
+    <li id="ref4">Golnaz Badkobeh, Hideo Bannai, Dominik Köppl. <em>Bijective BWT based compression schemes</em>. SPIRE 2024, LNCS 14899, pages 16-25, 2024. <a href="https://doi.org/10.1007/978-3-031-72200-4_2">doi:10.1007/978-3-031-72200-4_2</a></li>
+    <li id="ref5">Christina Boucher, Davide Cenzato, Zsuzsanna Lipták, Massimiliano Rossi, Marinella Sciortino. <em>r-indexing the eBWT</em>. Information and Computation 298, article 105155, 2024. <a href="https://doi.org/10.1016/j.ic.2024.105155">doi:10.1016/j.ic.2024.105155</a></li>
+    <li id="ref6">Hideo Bannai, Juha Kärkkäinen, Dominik Köppl, Marcin Piatkowski. <em>Constructing and indexing the bijective and extended Burrows-Wheeler transform</em>. Information and Computation 297, article 105153, 2024. <a href="https://doi.org/10.1016/j.ic.2024.105153">doi:10.1016/j.ic.2024.105153</a></li>
+    <li id="ref7">Dominik Kempa, Tomasz Kociumaka. <em>Resolution of the Burrows-Wheeler Transform Conjecture</em>. FOCS 2020, 1002–1013, 2020. <a href="https://doi.org/10.1109/FOCS46700.2020.00097">doi:10.1109/FOCS46700.2020.00097</a></li>
+    <li id="ref8">Hyodam Jeon, Dominik Köppl. <em>Compression Sensitivity of the Burrows-Wheeler Transform and its Bijective Variant</em>. Mathematics 13(7), article 1070, 2025. <a href="https://doi.org/10.3390/math13071070">doi:10.3390/math13071070</a></li>
+    <li id="ref9">Tooru Akagi, Mitsuru Funakoshi, Shunsuke Inenaga. <em>Sensitivity of string compressors and repetitiveness measures</em>. Information and Computation 291, article 104999, 2023. <a href="https://doi.org/10.1016/j.ic.2022.104999">doi:10.1016/j.ic.2022.104999</a><span style="display:block;color:#5c5852;font-size:.88em">Introduced the term sensitivity for the asymptotic change in a measure under a string operation. Theorem numbers cited here follow arXiv:2107.08615v6.</span></li>
+    <li id="ref10">Gonzalo Navarro, Carlos Ochoa, Nicola Prezza. <em>On the Approximation Ratio of Ordered Parsings</em>. IEEE Transactions on Information Theory 67(2), 1008–1026, 2021. <a href="https://doi.org/10.1109/TIT.2020.3042746">doi:10.1109/TIT.2020.3042746</a><span style="display:block;color:#5c5852;font-size:.88em">Theorem and lemma numbers cited here follow the journal version; in the latest arXiv version, 1803.09517v2, each is two lower.</span></li>
+    <li id="ref11">Elena Biagi, Davide Cenzato, Zsuzsanna Lipták, Giuseppe Romana. <em>On the number of equal-letter runs of the Bijective Burrows-Wheeler Transform</em>. Theoretical Computer Science 1027, article 115004, 2025. <a href="https://doi.org/10.1016/j.tcs.2024.115004">doi:10.1016/j.tcs.2024.115004</a></li>
+  </ol>
+
+  <p style="margin-top:1.6rem"><a class="backlink" href="../index.html">Back to visualization</a></p>
+
+</article>
+
+</body>
+</html>

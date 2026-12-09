@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thue–Morse words</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="../math.js"></script>
+</head>
+<body>
+<article class="prose" data-generated="true">
+
+  <a class="backlink" href="../index.html">Back to visualization</a>
+
+  <h1>Thue–Morse words</h1>
+  <p class="subtitle"><span class="fk-swatch" style="border-top-color:#f2a600" aria-hidden="true"></span> One of the <a href="../families.html">separating families</a> of the figure.</p>
+
+  <h2 id="definition">Definition</h2>
+  <p>\(t_k = \mu^k(a)\) for the morphism \(\mu(a) = ab\), \(\mu(b) = ba\), of length \(n = 2^k\); equivalently \(t_0 = a\) and \(t_{k+1}\) is \(t_k\) followed by \(t_k\) with \(a\) and \(b\) swapped.</p>
+  <h2 id="separates">Separates</h2>
+  <p><a href="../edges/gamma-s.html">\(\gamma = o(s)\)</a></p>
+  <h2 id="values">Growth of each measure</h2>
+  <p class="kind-desc">How each measure grows with the length \(n\) on this family, and where each bound comes from. A chain such as \(\delta \to \gamma \to s\) runs along solid arrows of the figure, from the smaller measure to the larger. Where one source accounts for both bounds, it spans both columns. The Kind column says which of five kinds each entry is: <em>stated</em> (6); <em>derived</em> (12). They are explained on <a href="../families.html#family-values">the overview of the families</a>.</p>
+  <div class="table-scroll">
+  <table class="bounds fam-sources">
+    <caption class="sr-only">Growth of each measure on Thue–Morse words, with the source of each bound</caption>
+    <thead><tr><th>Measure</th><th>Growth</th><th>Kind</th><th>Lower bound from</th><th>Upper bound from</th></tr></thead>
+    <tbody>
+      <tr id="v-tm-delta"><td><a href="../nodes/delta.html">\(\delta\)</a></td><td class="fam-growth">\(\Theta(1)\)</td><td class="fam-kind fam-kind--paper">stated</td><td colspan="2"><span style="white-space:nowrap"><a href="#ref1">[1]</a> —</span> Thm. 3.4: \(\delta(t_k) = 10/(3 + 2^{4-k})\)</td></tr>
+      <tr id="v-tm-nu"><td><a href="../nodes/nu.html">\(\nu\)</a></td><td class="fam-growth">\(\Theta(1)\)</td><td class="fam-kind fam-kind--derived">derived</td><td colspan="2">From \(\ell\), along \(\nu \to \ell\)</td></tr>
+      <tr id="v-tm-gamma"><td><a href="../nodes/gamma.html">\(\gamma\)</a></td><td class="fam-growth">\(\Theta(1)\)</td><td class="fam-kind fam-kind--paper">stated</td><td colspan="2"><span style="white-space:nowrap"><a href="#ref1">[1]</a> —</span> Thm. 3.3: \(\gamma(t_k) = 4\) for \(k \ge 4\) · <span style="white-space:nowrap"><a href="#ref2">[2]</a> —</span> §3.11</td></tr>
+      <tr id="v-tm-s"><td><a href="../nodes/s.html">\(s\)</a></td><td class="fam-growth">\(\Theta(\log n)\)</td><td class="fam-kind fam-kind--derived">derived</td><td>From \(b\), along \(b \to s\)</td><td>From \(b\), along \(s \to b\)</td></tr>
+      <tr id="v-tm-b"><td><a href="../nodes/b.html">\(b\)</a></td><td class="fam-growth">\(\Theta(\log n)\)</td><td class="fam-kind fam-kind--paper">stated</td><td colspan="2"><span style="white-space:nowrap"><a href="#ref3">[3]</a> —</span> Thms. 1 and 2: \(b(t_k) = k + 2\) · <span style="white-space:nowrap"><a href="#ref2">[2]</a> —</span> §3.11</td></tr>
+      <tr id="v-tm-rB"><td><a href="../nodes/rB.html">\(r_B\)</a></td><td class="fam-growth">\(\Omega(\log n)\)</td><td class="fam-kind fam-kind--derived">derived</td><td>From \(b\), along \(b \to r_B\)</td><td><span class="fam-none">only \(O(n)\), which holds for every string</span></td></tr>
+      <tr id="v-tm-chi"><td><a href="../nodes/chi.html">\(\chi\)</a></td><td class="fam-growth">\(\Theta(\log n)\)</td><td class="fam-kind fam-kind--derived">derived</td><td>From \(b\), along \(b \to s \to \chi\)</td><td>From \(e\), along \(\chi \to r \to e\)</td></tr>
+      <tr id="v-tm-c"><td><a href="../nodes/c.html">\(c\)</a></td><td class="fam-growth">\(\Theta(\log n)\)</td><td class="fam-kind fam-kind--derived">derived</td><td>From \(b\), along \(b \to c\)</td><td>From \(z\), along \(c \to z\)</td></tr>
+      <tr id="v-tm-v"><td><a href="../nodes/v.html">\(v\)</a></td><td class="fam-growth">\(\Theta(\log n)\)</td><td class="fam-kind fam-kind--derived">derived</td><td>From \(b\), along \(b \to v\)</td><td>From \(e\), along \(v \to r \to e\)</td></tr>
+      <tr id="v-tm-z"><td><a href="../nodes/z.html">\(z\)</a></td><td class="fam-growth">\(\Theta(\log n)\)</td><td class="fam-kind fam-kind--paper">stated</td><td colspan="2"><span style="white-space:nowrap"><a href="#ref1">[1]</a> —</span> Thm. 3.5: \(z(t_k) = 2k\)</td></tr>
+      <tr id="v-tm-ell"><td><a href="../nodes/ell.html">\(\ell\)</a></td><td class="fam-growth">\(\Theta(1)\)</td><td class="fam-kind fam-kind--paper">stated</td><td colspan="2"><span style="white-space:nowrap"><a href="#ref2">[2]</a> —</span> §3.11</td></tr>
+      <tr id="v-tm-zno"><td><a href="../nodes/zno.html">\(z_{no}\)</a></td><td class="fam-growth">\(\Theta(\log n)\)</td><td class="fam-kind fam-kind--derived">derived</td><td>From \(z\), along \(z \to z_{no}\)</td><td>From \(g\), along \(z_{no} \to z_{end} \to g\)</td></tr>
+      <tr id="v-tm-r"><td><a href="../nodes/r.html">\(r\)</a></td><td class="fam-growth">\(\Theta(\log n)\)</td><td class="fam-kind fam-kind--derived">derived</td><td>From \(b\), along \(b \to v \to r\)</td><td>From \(e\), along \(r \to e\)</td></tr>
+      <tr id="v-tm-zend"><td><a href="../nodes/zend.html">\(z_{end}\)</a></td><td class="fam-growth">\(\Theta(\log n)\)</td><td class="fam-kind fam-kind--derived">derived</td><td>From \(z\), along \(z \to z_{no} \to z_{end}\)</td><td>From \(g\), along \(z_{end} \to g\)</td></tr>
+      <tr id="v-tm-grl"><td><a href="../nodes/grl.html">\(g_{rl}\)</a></td><td class="fam-growth">\(\Theta(\log n)\)</td><td class="fam-kind fam-kind--derived">derived</td><td>From \(z\), along \(z \to g_{rl}\)</td><td>From \(g\), along \(g_{rl} \to g\)</td></tr>
+      <tr id="v-tm-ze"><td><a href="../nodes/ze.html">\(z_e\)</a></td><td class="fam-growth">\(\Omega(\log n)\), \(O(\log^2 n)\)</td><td class="fam-kind fam-kind--derived">derived</td><td>From \(z\), along \(z \to z_{no} \to z_{end} \to z_e\)</td><td>From <a href="../edges/ze-dlog2.html">\(z_e = O(\delta\log^2(n/\delta))\)</a> with \(\delta = \Theta(1)\)</td></tr>
+      <tr id="v-tm-g"><td><a href="../nodes/g.html">\(g\)</a></td><td class="fam-growth">\(\Theta(\log n)\)</td><td class="fam-kind fam-kind--derived">derived</td><td>From \(z\), along \(z \to g_{rl} \to g\)</td><td><span style="white-space:nowrap"><a href="#ref4">[4]</a> —</span> Prop. 6: a grammar with \(2k + 1\) rules</td></tr>
+      <tr id="v-tm-e"><td><a href="../nodes/e.html">\(e\)</a></td><td class="fam-growth">\(\Theta(\log n)\)</td><td class="fam-kind fam-kind--paper">stated</td><td colspan="2"><span style="white-space:nowrap"><a href="#ref5">[5]</a> —</span> §2.1, with Lem. 4 for the lower bound</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="kind-desc fam-loose"><strong>Not pinned down.</strong> \(r_B\): No source consulted states \(r_B\) on Thue–Morse words. Computed for \(4 \le k \le 14\): \(r_B = 3k - 3\), which would be \(\Theta(\log n)\); a computation, not a proof. \(z_e\): Not stated in any source consulted. Computed for \(4 \le k \le 14\) it stays below \(3k + 1\), which would be \(\Theta(\log n)\); a computation, not a proof.</p>
+
+  <h2>References</h2>
+  <ol class="refs">
+    <li id="ref1">Kanaru Kutsukake, Takuya Matsumoto, Yuto Nakashima, Shunsuke Inenaga, Hideo Bannai, Masayuki Takeda. <em>On Repetitiveness Measures of Thue–Morse Words</em>. SPIRE 2020, LNCS 12303, 213–220 (preprint: arXiv:2005.09524), 2020. <a href="https://doi.org/10.48550/arXiv.2005.09524">doi:10.48550/arXiv.2005.09524</a><span style="display:block;color:#5c5852;font-size:.88em">Theorem numbers cited here follow arXiv v3; the link is to the arXiv version.</span></li>
+    <li id="ref2">Gonzalo Navarro. <em>Indexing Highly Repetitive String Collections, Part I: Repetitiveness Measures</em>. ACM Computing Surveys 54(2), article 29, 2022. <a href="https://doi.org/10.1145/3434399">doi:10.1145/3434399</a><span style="display:block;color:#5c5852;font-size:.88em">Section and figure numbers cited here follow the combined arXiv version, arXiv:2004.02781.</span></li>
+    <li id="ref3">Hideo Bannai, Mitsuru Funakoshi, Tomohiro I, Dominik Köppl, Takuya Mieno, Takaaki Nishimoto. <em>A Separation of γ and b via Thue–Morse Words</em>. SPIRE 2021, LNCS 12944, 167–178, 2021. <a href="https://doi.org/10.1007/978-3-030-86692-1_14">doi:10.1007/978-3-030-86692-1_14</a></li>
+    <li id="ref4">Sabrina Mantaci, Antonio Restivo, Giuseppe Romana, Giovanna Rosone, Marinella Sciortino. <em>String Attractors and Combinatorics on Words</em>. ICTCS 2019, CEUR Workshop Proceedings 2504, 57–71 (preprint: arXiv:1907.04660), 2019. <a href="https://doi.org/10.48550/arXiv.1907.04660">doi:10.48550/arXiv.1907.04660</a><span style="display:block;color:#5c5852;font-size:.88em">The proposition number cited here follows the arXiv version, which the link points to. The journal version is A combinatorial view on string attractors, Theoretical Computer Science 850, 2021.</span></li>
+    <li id="ref5">Djamal Belazzougui, Fabio Cunial, Travis Gagie, Nicola Prezza, Mathieu Raffinot. <em>Composite Repetition-Aware Data Structures</em>. CPM 2015, LNCS 9133, 26–39, 2015. <a href="https://doi.org/10.1007/978-3-319-19929-0_3">doi:10.1007/978-3-319-19929-0_3</a><span style="display:block;color:#5c5852;font-size:.88em">Theorem and section numbers cited here follow arXiv:1502.05937v2.</span></li>
+  </ol>
+
+  <p style="margin-top:1.6rem"><a class="backlink" href="../index.html">Back to visualization</a></p>
+
+</article>
+
+</body>
+</html>

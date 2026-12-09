@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The edge r -&gt; δlog(n/δ)logδ</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="../math.js"></script>
+</head>
+<body>
+<article class="prose" data-generated="true">
+
+  <a class="backlink" href="../index.html">Back to visualization</a>
+
+  <h1>The edge \(r \to \delta\log(n/\delta)\log\delta\)</h1>
+  <p class="subtitle">\(r = O(\delta\log(n/\delta)\log\delta)\).</p>
+
+  <div class="table-scroll">
+  <table class="bounds bounds--detail">
+    <caption class="sr-only">Claims about this edge, with their sources</caption>
+    <thead class="sr-only"><tr><th>Claim</th><th>Statement</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td><a class="prov prov--primary" href="../claims/bound.html" title="Every claim of this kind">Establishes the bound</a></td><td>The sharpest known upper bound on \(r\) in terms of another repetitiveness measure; the same paper first proves the simpler \(r = O(z\log^2 n)\). It also shows that \(r(S)\) and \(r(S^{rev})\) differ by at most a factor \(O(\log^2 n)\).</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref1">[1]</a> —</span> Thm. 3.7 and Cor. 3.8; Thm. 3.2 for the z bound</td></tr>
+      <tr><td><a class="prov prov--primary" href="../claims/tight.html" title="Every claim of this kind">Tightness</a></td><td>Tight in the worst case, over the whole range of \(\delta\): for every \(N\) and \(\Delta \le N\) there is a string with \(n = \Theta(N)\), \(\delta = \Theta(\Delta)\) and \(r = \Theta(\min(n, \delta\log\delta\max(1, \log\frac{n}{\delta\log\delta})))\). That is the paper's exact form of the bound. The simpler \(\delta\log(n/\delta)\log\delta\) drawn here agrees with it up to a constant factor whenever \(\delta = O(n^{1-\epsilon})\) for a constant \(\epsilon &gt; 0\).</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref1">[1]</a> —</span> Thm. 4.3, from Lems. 4.1 and 4.2</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>References</h2>
+  <ol class="refs">
+    <li id="ref1">Dominik Kempa, Tomasz Kociumaka. <em>Resolution of the Burrows-Wheeler Transform Conjecture</em>. FOCS 2020, 1002–1013, 2020. <a href="https://doi.org/10.1109/FOCS46700.2020.00097">doi:10.1109/FOCS46700.2020.00097</a></li>
+  </ol>
+
+  <p style="margin-top:1.6rem"><a class="backlink" href="../index.html">Back to visualization</a></p>
+
+</article>
+
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The edge grl -&gt; δlog(n/δ)</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="../math.js"></script>
+</head>
+<body>
+<article class="prose" data-generated="true">
+
+  <a class="backlink" href="../index.html">Back to visualization</a>
+
+  <h1>The edge \(g_{rl} \to \delta\log(n/\delta)\)</h1>
+  <p class="subtitle">\(g_{rl} = O(\delta\log(n/\delta))\).</p>
+
+  <div class="table-scroll">
+  <table class="bounds bounds--detail">
+    <caption class="sr-only">Claims about this edge, with their sources</caption>
+    <thead class="sr-only"><tr><th>Claim</th><th>Statement</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td><a class="prov prov--primary" href="../claims/bound.html" title="Every claim of this kind">Establishes the bound</a></td><td>A run-length grammar of size \(O(\delta\log(n/\delta))\) can be built for every string.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref1">[1]</a> —</span> Thm. V.18</td></tr>
+      <tr><td><a class="prov prov--primary" href="../claims/tight.html" title="Every claim of this kind">Tightness</a></td><td>Tight in the worst case: for every \(n\) and \(\delta \in [2..n]\) there is a string with \(\gamma = \Omega(\delta\log(n/\delta))\), and \(g_{rl} = \Omega(\gamma)\) always. So no bound of the form \(g_{rl} = o(\delta\log(n/\delta))\) holds as a function of \(\delta\) and \(n\) alone.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref1">[1]</a> —</span> Thm. III.3; §V for the tightness remark</td></tr>
+      <tr><td><a class="prov prov--primary" href="../claims/separation.html" title="Every claim of this kind">Separation</a></td><td>Immediate: on <a href="../families/an.html">\(a^{n-1}\$\)</a> a single run-length rule gives \(g_{rl} = O(1)\), while \(\delta = 2\), so \(\delta\log(n/\delta) = \Theta(\log n)\).</td><td style="min-width:11rem"><span style="color:#5c5852">follows from the definitions</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>References</h2>
+  <ol class="refs">
+    <li id="ref1">Tomasz Kociumaka, Gonzalo Navarro, Nicola Prezza. <em>Toward a Definitive Compressibility Measure for Repetitive Sequences</em>. IEEE Transactions on Information Theory 69(4), 2074–2092, 2023. <a href="https://doi.org/10.1109/TIT.2022.3224382">doi:10.1109/TIT.2022.3224382</a><span style="display:block;color:#5c5852;font-size:.88em">Theorem numbers cited here follow arXiv:1910.02151v3.</span></li>
+  </ol>
+
+  <p style="margin-top:1.6rem"><a class="backlink" href="../index.html">Back to visualization</a></p>
+
+</article>
+
+</body>
+</html>

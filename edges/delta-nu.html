@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The edge δ &lt;-&gt; ν</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="../math.js"></script>
+</head>
+<body>
+<article class="prose" data-generated="true">
+
+  <a class="backlink" href="../index.html">Back to visualization</a>
+
+  <h1>The edge \(\delta \leftrightarrow \nu\)</h1>
+  <p class="subtitle">\(\delta\) and \(\nu\) are incomparable.</p>
+
+  <div class="table-scroll">
+  <table class="bounds bounds--detail">
+    <caption class="sr-only">Claims about this edge, with their sources</caption>
+    <thead class="sr-only"><tr><th>Claim</th><th>Statement</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td><a class="prov prov--primary" href="../claims/separation.html" title="Every claim of this kind">Separation</a></td><td>\(\delta = o(\nu)\) on <a href="../families/knp-sp.html">\(\mathcal{S}^{\mathtt{p}}_n\)</a>: its strings have \(\delta \le 2\), but the family needs \(\Omega(\log^2 n)\) bits per string. A NU-system of size \(\nu\) takes \(O(\nu\log n)\) bits, so \(\nu = \Omega(\log n)\) on some string of each length. Cor. 3 of Navarro and Urbina states the incomparability and argues from reachability without naming the family or bounding \(\nu\); the bound on \(\nu\) is that argument spelled out here.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref1">[1]</a> —</span> Cor. 3 · <span style="white-space:nowrap"><a href="#ref2">[2]</a> —</span> Def. IV.1; Lems. IV.2 and IV.3</td></tr>
+      <tr><td><a class="prov prov--primary" href="../claims/separation.html" title="Every claim of this kind">Separation</a></td><td>The other direction, \(\nu = o(\delta)\), holds on <a href="../families/nu-sd.html">\(s_d\)</a>: there \(\nu = O(\ell) = O(1)\), while \(\delta = \Theta(\sqrt n)\).</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref1">[1]</a> —</span> Cor. 3, from Thm. 9 and Lem. 3</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>References</h2>
+  <ol class="refs">
+    <li id="ref1">Gonzalo Navarro, Cristian Urbina. <em>Repetitiveness Measures Based on String Morphisms</em>. Theoretical Computer Science 1043, article 115259, 2025. <a href="https://doi.org/10.1016/j.tcs.2025.115259">doi:10.1016/j.tcs.2025.115259</a><span style="display:block;color:#5c5852;font-size:.88em">Lemma and theorem numbers cited here follow the authors' copy of the journal version. It extends the SPIRE 2021 paper and the CPM 2023 paper (arXiv:2206.01688), which number the same results differently.</span></li>
+    <li id="ref2">Tomasz Kociumaka, Gonzalo Navarro, Nicola Prezza. <em>Toward a Definitive Compressibility Measure for Repetitive Sequences</em>. IEEE Transactions on Information Theory 69(4), 2074–2092, 2023. <a href="https://doi.org/10.1109/TIT.2022.3224382">doi:10.1109/TIT.2022.3224382</a><span style="display:block;color:#5c5852;font-size:.88em">Theorem numbers cited here follow arXiv:1910.02151v3.</span></li>
+  </ol>
+
+  <p style="margin-top:1.6rem"><a class="backlink" href="../index.html">Back to visualization</a></p>
+
+</article>
+
+</body>
+</html>

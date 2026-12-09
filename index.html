@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repetitiveness Measures</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="math.js"></script>
+<script defer src="graph.js"></script>
+<script defer src="families.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="prose">
+    <h1>Repetitiveness Measures</h1>
+    <p class="lede">An up-to-date version of Figure&nbsp;9 of Gonzalo Navarro’s survey
+      <a href="https://arxiv.org/abs/2004.02781"><em>Indexing Highly Repetitive String
+      Collections</em></a>.</p>
+    <p class="lede lede--how">Click a measure or an arrow to open its page, which lists what
+      is known about it, with sources.<br>
+      See also <a href="claims.html">all results by type</a>, the
+      <a href="families.html">separating families</a>, and the
+      <a href="claims/here.html">results derived on this site</a>.</p>
+  </header>
+
+  <div class="figure">
+    <div class="figure-top">
+      <!-- The boxes, one under another, and under them the two kinds of
+           arrow, named where the figure is read (the legend below it gives
+           them in full); beside them, the key of the separating families,
+           or below them where the page is too narrow for both. -->
+      <div class="figure-side">
+        <div class="figure-controls">
+          <label><input type="checkbox" id="toggle-derived" checked><span>Derived bounds</span></label>
+          <label><input type="checkbox" id="toggle-dotted" checked><span>Separation arrows</span></label>
+          <label><input type="checkbox" id="toggle-families"><span>Separating families</span></label>
+          <label><input type="checkbox" id="toggle-compute"><span>Complexity</span></label>
+        </div>
+        <p class="arrow-key">
+          <span class="ak-item"><svg width="34" height="12" viewBox="0 0 34 12" role="img" aria-label="Solid arrow:">
+              <defs>
+                <marker id="akArrow" viewBox="0 0 10 6" refX="10" refY="3" markerWidth="9" markerHeight="5.4"
+                        markerUnits="userSpaceOnUse" orient="auto">
+                  <path d="M0,0 L10,3 L0,6 Z" fill="#000"/>
+                </marker>
+              </defs>
+              <line x1="2" y1="6" x2="32" y2="6" stroke="#000" stroke-width="1.6" marker-end="url(#akArrow)"/>
+            </svg><span>upper bound</span></span>
+          <span class="ak-item ak-dotted"><svg width="34" height="12" viewBox="0 0 34 12" role="img" aria-label="Dotted arrow:">
+              <line x1="2" y1="6" x2="32" y2="6" stroke="#000" stroke-width="1.6" stroke-dasharray="1.6 5.4"
+                    stroke-linecap="round" marker-end="url(#akArrow)"/>
+            </svg><span>separation</span></span>
+        </p>
+      </div>
+      <div id="family-key" class="family-key" hidden></div>
+    </div>
+    <div id="graph-scroll">
+      <!-- make-pages.py writes the aria-label below from refs.json; app.js draws the rest. -->
+      <svg id="fig9" viewBox="0 0 1300 620" role="img"
+           aria-label="Directed graph of 18 repetitiveness measures and 6 derived upper bounds. Solid arrows denote asymptotic upper bounds, dotted arrows denote known separations, a double line denotes equality up to a constant factor, and a double-headed dotted arrow denotes incomparability. Node shading encodes which measures admit encoding, efficient access and indexed search; delta is left white, being provably not reachable, and gamma is drawn gray: reachable, with the proof to be announced. Every node and edge is a link to its own detail page.">
+      </svg>
+    </div>
+  </div>
+
+  <section class="legend">
+    <h2>Legend</h2>
+    <div class="legend-grid">
+
+      <div class="legend-group legend-edges">
+        <div class="legend-group-items">
+          <div class="legend-item">
+            <svg width="44" height="22" viewBox="0 0 44 22" aria-hidden="true">
+              <defs>
+                <marker id="lgArrow" viewBox="0 0 10 6" refX="10" refY="3"
+                        markerWidth="10" markerHeight="6" markerUnits="userSpaceOnUse" orient="auto">
+                  <path d="M0,0 L10,3 L0,6 Z" fill="#000"/>
+                </marker>
+              </defs>
+              <line x1="2" y1="11" x2="40" y2="11" stroke="#000" stroke-width="1.7" marker-end="url(#lgArrow)"/>
+            </svg>
+            <span>Solid arrow \(X \to Y\): \(X = O(Y)\) for every string family.</span>
+          </div>
+
+          <div class="legend-item">
+            <svg width="44" height="22" viewBox="0 0 44 22" aria-hidden="true">
+              <line x1="2" y1="11" x2="40" y2="11" stroke="#000" stroke-width="1.7"
+                    stroke-dasharray="1.6 5.4" stroke-linecap="round" marker-end="url(#lgArrow)"/>
+            </svg>
+            <span>Dotted arrow \(X \dashrightarrow Y\): \(X = o(Y)\) for some string family.
+              <!-- make-pages.py writes the sentence between the next two markers, from refs.json. -->
+              <!-- generated: legend-exceptions -->Solid arrows between two measures have such a family too, except \(z_{end} \to z_e\).<!-- /generated --></span>
+          </div>
+
+          <div class="legend-item">
+            <svg width="44" height="22" viewBox="0 0 44 22" aria-hidden="true">
+              <line x1="3" y1="8" x2="41" y2="8" stroke="#000" stroke-width="1.6"/>
+              <line x1="3" y1="14" x2="41" y2="14" stroke="#000" stroke-width="1.6"/>
+            </svg>
+            <span>Double line: \(X = \Theta(Y)\) for every string family.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="legend-group legend-nodes">
+        <div class="legend-group-items legend-group-items--2">
+          <div class="legend-item">
+            <svg width="44" height="22" viewBox="0 0 44 22" aria-hidden="true">
+              <rect x="4" y="2" width="36" height="18" rx="6" fill="#6e6e6e" stroke="#000" stroke-width="1.6"/>
+            </svg>
+            <span>Dark gray: efficient access <em>and</em> indexed search in \(O(X)\) space.</span>
+          </div>
+
+          <div class="legend-item">
+            <svg width="44" height="22" viewBox="0 0 44 22" aria-hidden="true">
+              <defs>
+                <pattern id="lgHatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <rect width="7" height="7" fill="#c9c9c9"/>
+                  <line x1="0" y1="0" x2="0" y2="7" stroke="#6e6e6e" stroke-width="3"/>
+                </pattern>
+              </defs>
+              <rect x="4" y="2" width="36" height="18" rx="6" fill="url(#lgHatch)" stroke="#000" stroke-width="1.6"/>
+            </svg>
+            <span>Hatched: only indexed search is known in \(O(X)\) space.</span>
+          </div>
+
+          <div class="legend-item">
+            <svg width="44" height="22" viewBox="0 0 44 22" aria-hidden="true">
+              <rect x="4" y="2" width="36" height="18" rx="6" fill="#c9c9c9" stroke="#000" stroke-width="1.6"/>
+            </svg>
+            <span>Gray — <em>reachable</em>: every string can be encoded in \(O(X)\) space.</span>
+          </div>
+
+          <div class="legend-item">
+            <svg width="44" height="22" viewBox="0 0 44 22" aria-hidden="true">
+              <rect x="4" y="2" width="36" height="18" rx="6" fill="#fff" stroke="#000" stroke-width="1.6"/>
+            </svg>
+            <span>White — <em>not</em> reachable.</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="credits">
+    <h2>Acknowledgments</h2>
+    <ul class="credit-list">
+      <li>The separating-family colors and the complexity labels were partly inspired by a
+        talk by Yuto Fujie.</li>
+      <!-- make-pages.py writes the links between the next two markers, from bib.json. -->
+      <li>Besides Navarro’s survey, specialized versions of the figure appear in
+        <!-- generated: related-figures --><a href="https://doi.org/10.1109/TIT.2022.3224382" title="Tomasz Kociumaka, Gonzalo Navarro, Nicola Prezza. Toward a Definitive Compressibility Measure for Repetitive Sequences. IEEE Transactions on Information Theory 69(4), 2074–2092, 2023.">[1]</a>, <a href="https://doi.org/10.1016/j.tcs.2025.115259" title="Gonzalo Navarro, Cristian Urbina. Repetitiveness Measures Based on String Morphisms. Theoretical Computer Science 1043, article 115259, 2025.">[2]</a> and <a href="https://doi.org/10.1016/j.tcs.2026.116184" title="Hiroto Fujimaru, Gonzalo Navarro, Giuseppe Romana, Cristian Urbina. Smallest Suffixient Sets: Effectiveness, Resilience, and Calculation. Theoretical Computer Science 1085, article 116184 (preprint: arXiv:2506.05638), 2026.">[3]</a><!-- /generated -->.</li>
+      <li>For further resources, see also Hideo Bannai’s
+        <a href="https://hdbn.github.io/slides/2025-cpm-school-dictionary-compression.pdf">slides</a>
+        for the lecture <em>Dictionary Compression and Repetitiveness Measures</em>.</li>
+    </ul>
+  </section>
+</div>
+
+</body>
+</html>

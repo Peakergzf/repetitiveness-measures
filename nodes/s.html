@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>s — smallest substring equation system</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="../math.js"></script>
+</head>
+<body>
+<article class="prose" data-generated="true">
+
+  <a class="backlink" href="../index.html">Back to visualization</a>
+
+  <h1>\(s\) — smallest substring equation system</h1>
+
+  <div class="table-scroll">
+  <table class="bounds bounds--detail">
+    <caption class="sr-only">Claims about this measure, with their sources</caption>
+    <thead class="sr-only"><tr><th>Claim</th><th>Statement</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td><a class="prov prov--primary" href="../claims/definition.html" title="Every claim of this kind">Definition</a></td><td>A substring equation system (SES) for a string \(w \in \Sigma^n\) is a triple \((n, \mathsf{Eq}, \mathsf{Ch})\). Each element of \(\mathsf{Eq}\) is a pair \((\{i,j\},\ell)\) with \(1 \le i &lt; j \le n\) and \(1 \le \ell \le n-j+1\), representing the equation \(w[i..i+\ell-1] = w[j..j+\ell-1]\). Each element of \(\mathsf{Ch}\) is a pair \((k,c)\) with \(1 \le k \le n\) and \(c \in \Sigma\), representing the equation \(w[k] = c\). The system represents \(w\) if \(w\) satisfies all constraints and is the unique string in \(\Sigma^n\) satisfying them. Its size is \(|\mathsf{Eq}| + |\mathsf{Ch}|\), and \(s(w)\) is the minimum size of an SES that represents \(w\).</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref1">[1]</a> —</span> Def. 2 and §3</td></tr>
+      <tr><td><a class="prov prov--primary" href="../claims/introduced.html" title="Every claim of this kind">Introduced by</a></td><td>Systems of substring equations: Gawrychowski et al. As a compressed representation, with the measure \(s\): Shibata and Bannai.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref2">[2]</a></span> · <span style="white-space:nowrap"><a href="#ref1">[1]</a> —</span> §1 and Def. 2</td></tr>
+      <tr><td><a class="prov prov--status" href="../claims/reachable.html" title="Every claim of this kind">Reachability</a></td><td>Reachable: \(s \le b \le 4s\), and a bidirectional macro scheme of \(b\) phrases is an \(O(b)\)-space encoding.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref1">[1]</a> —</span> Thms. 3 and 14</td></tr>
+      <tr><td><a class="prov prov--primary" href="../claims/compute.html" title="Every claim of this kind">Computing it</a></td><td>NP-hard, and NP-hard to approximate within \(2757/2756\).</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref1">[1]</a> —</span> Thm. 13</td></tr>
+      <tr><td><a class="prov prov--status" href="../claims/sensitivity-edit.html" title="Every claim of this kind">Sensitivity to edits</a></td><td><table class="sens"><thead><tr><th></th><th scope="col">substitution</th><th scope="col">insertion</th><th scope="col">deletion</th></tr></thead><tbody><tr><th scope="row">multiplicative</th><td>\(\le 8 + 2/s\)</td><td>\(\le 8\)</td><td>\(\le 8 + 1/s\)</td></tr><tr><th scope="row">additive, in \(s\)</th><td>\(\le 7s + 2\)</td><td>\(\le 7s\)</td><td>\(\le 7s + 1\)</td></tr></tbody></table>From \(s(T') \le b(T')\), \(b(T) \le 4s(T)\), and \(b(T') \le 2b(T) + 2\), \(2b(T)\) and \(2b(T) + 1\) after a substitution, an insertion and a deletion. No lower bound.</td><td style="min-width:11rem"><a class="prov prov--here" href="../claims/here.html#s-sensitivity-edit" title="Every claim worked out on this site">derived here</a> from <span style="white-space:nowrap"><a href="#ref1">[1]</a> —</span> Thms. 3 and 14 · <span style="white-space:nowrap"><a href="#ref3">[3]</a> —</span> Thm. 11</td></tr>
+      <tr><td><a class="prov prov--status" href="../claims/sensitivity.html" title="Every claim of this kind">Sensitivity to reversal</a></td><td>Invariant: \(s(w^R) = s(w)\). Mirroring every constraint of an SES for \(w\), \((\{i,j\},\ell) \mapsto (\{n+2-i-\ell,\ n+2-j-\ell\},\ell)\) and \((k,c) \mapsto (n+1-k,c)\), gives an SES of the same size that represents \(w^R\).</td><td style="min-width:11rem"><a class="prov prov--here" href="../claims/here.html#s-sensitivity" title="Every claim worked out on this site">derived here</a> from <span style="white-space:nowrap"><a href="#ref1">[1]</a> —</span> Def. 2</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>References</h2>
+  <ol class="refs">
+    <li id="ref1">Hiroki Shibata, Hideo Bannai. <em>String Representation Based on Substring Equation Systems</em>. arXiv preprint, 2026. <a href="https://doi.org/10.48550/arXiv.2604.04377">doi:10.48550/arXiv.2604.04377</a><span style="display:block;color:#5c5852;font-size:.88em">Theorem numbers cited here follow arXiv v5 (10 Oct 2026).</span></li>
+    <li id="ref2">Paweł Gawrychowski, Tomasz Kociumaka, Jakub Radoszewski, Wojciech Rytter, Tomasz Waleń. <em>Universal reconstruction of a string</em>. Theoretical Computer Science 812, 174–186, 2020. <a href="https://doi.org/10.1016/j.tcs.2019.10.027">doi:10.1016/j.tcs.2019.10.027</a></li>
+    <li id="ref3">Tooru Akagi, Mitsuru Funakoshi, Shunsuke Inenaga. <em>Sensitivity of string compressors and repetitiveness measures</em>. Information and Computation 291, article 104999, 2023. <a href="https://doi.org/10.1016/j.ic.2022.104999">doi:10.1016/j.ic.2022.104999</a><span style="display:block;color:#5c5852;font-size:.88em">Introduced the term sensitivity for the asymptotic change in a measure under a string operation. Theorem numbers cited here follow arXiv:2107.08615v6.</span></li>
+  </ol>
+
+  <p style="margin-top:1.6rem"><a class="backlink" href="../index.html">Back to visualization</a></p>
+
+</article>
+
+</body>
+</html>

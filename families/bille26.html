@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The strings T_k of Bille et al.</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="../math.js"></script>
+</head>
+<body>
+<article class="prose" data-generated="true">
+
+  <a class="backlink" href="../index.html">Back to visualization</a>
+
+  <h1>The strings \(T_k\) of Bille et al.</h1>
+  <p class="subtitle"><span class="fk-swatch" style="border-top-color:#ec4647" aria-hidden="true"></span> Bille et al. 2026 · One of the <a href="../families.html">separating families</a> of the figure.</p>
+
+  <h2 id="definition">Definition</h2>
+  <p>Start from \(k\) distinct symbols and change one position at a time to a fresh symbol, choosing the positions in bit-reversal order; join the versions with fresh separators and encode the result in binary. The string \(T_k\) has length \(\Theta(k^2\log k)\) and \(z_{no} = O(k)\), while every LZ-End parse has \(\Omega(k\log k)\) phrases (Thm. 2.1). The authors call this the snapshot string construction: \(\mathcal{S}\) is the string over a growing alphabet (§3), and \(T_k\) is its binary encoding \(\mathcal{S}_B = E(\mathcal{S})\) (§4.3). They note that the construction is closely related to the bit-reversal block strings of Shibata and Fujie.</p>
+  <h2 id="separates">Separates</h2>
+  <p><a href="../edges/zno-zend.html">\(z_{no} = o(z_{end})\)</a></p>
+  <h2 id="values">Growth of each measure</h2>
+  <p class="kind-desc">How each measure grows with the length \(n\) on this family, and where each bound comes from. A chain such as \(\delta \to \gamma \to s\) runs along solid arrows of the figure, from the smaller measure to the larger. Where one source accounts for both bounds, it spans both columns. The Kind column says which of five kinds each entry is: <em>stated</em> (3); <em>derived</em> (9); <em>not determined</em> (6). They are explained on <a href="../families.html#family-values">the overview of the families</a>.</p>
+  <div class="table-scroll">
+  <table class="bounds fam-sources">
+    <caption class="sr-only">Growth of each measure on The strings T_k of Bille et al., with the source of each bound</caption>
+    <thead><tr><th>Measure</th><th>Growth</th><th>Kind</th><th>Lower bound from</th><th>Upper bound from</th></tr></thead>
+    <tbody>
+      <tr id="v-bille26-delta"><td><a href="../nodes/delta.html">\(\delta\)</a></td><td class="fam-growth">\(O(\sqrt{n/\log n})\)</td><td class="fam-kind fam-kind--derived">derived</td><td><span class="fam-none">—</span></td><td>From \(z_{no}\), along \(\delta \to \gamma \to s \to b \to c \to z \to z_{no}\)</td></tr>
+      <tr id="v-bille26-nu"><td><a href="../nodes/nu.html">\(\nu\)</a></td><td class="fam-growth">\(O(\sqrt{n/\log n})\)</td><td class="fam-kind fam-kind--derived">derived</td><td><span class="fam-none">—</span></td><td>From \(z_{no}\), along \(\nu \to b \to c \to z \to z_{no}\)</td></tr>
+      <tr id="v-bille26-gamma"><td><a href="../nodes/gamma.html">\(\gamma\)</a></td><td class="fam-growth">\(O(\sqrt{n/\log n})\)</td><td class="fam-kind fam-kind--derived">derived</td><td><span class="fam-none">—</span></td><td>From \(z_{no}\), along \(\gamma \to s \to b \to c \to z \to z_{no}\)</td></tr>
+      <tr id="v-bille26-s"><td><a href="../nodes/s.html">\(s\)</a></td><td class="fam-growth">\(O(\sqrt{n/\log n})\)</td><td class="fam-kind fam-kind--derived">derived</td><td><span class="fam-none">—</span></td><td>From \(z_{no}\), along \(s \to b \to c \to z \to z_{no}\)</td></tr>
+      <tr id="v-bille26-b"><td><a href="../nodes/b.html">\(b\)</a></td><td class="fam-growth">\(O(\sqrt{n/\log n})\)</td><td class="fam-kind fam-kind--derived">derived</td><td><span class="fam-none">—</span></td><td>From \(z_{no}\), along \(b \to c \to z \to z_{no}\)</td></tr>
+      <tr id="v-bille26-rB"><td><a href="../nodes/rB.html">\(r_B\)</a></td><td class="fam-growth"><span class="fam-none">—</span></td><td class="fam-kind fam-kind--open">not determined</td><td colspan="2"><span class="fam-none">nothing beyond \(O(n)\)</span></td></tr>
+      <tr id="v-bille26-chi"><td><a href="../nodes/chi.html">\(\chi\)</a></td><td class="fam-growth"><span class="fam-none">—</span></td><td class="fam-kind fam-kind--open">not determined</td><td colspan="2"><span class="fam-none">nothing beyond \(O(n)\)</span></td></tr>
+      <tr id="v-bille26-c"><td><a href="../nodes/c.html">\(c\)</a></td><td class="fam-growth">\(O(\sqrt{n/\log n})\)</td><td class="fam-kind fam-kind--derived">derived</td><td><span class="fam-none">—</span></td><td>From \(z_{no}\), along \(c \to z \to z_{no}\)</td></tr>
+      <tr id="v-bille26-v"><td><a href="../nodes/v.html">\(v\)</a></td><td class="fam-growth"><span class="fam-none">—</span></td><td class="fam-kind fam-kind--open">not determined</td><td colspan="2"><span class="fam-none">nothing beyond \(O(n)\)</span></td></tr>
+      <tr id="v-bille26-z"><td><a href="../nodes/z.html">\(z\)</a></td><td class="fam-growth">\(O(\sqrt{n/\log n})\)</td><td class="fam-kind fam-kind--derived">derived</td><td><span class="fam-none">—</span></td><td>From \(z_{no}\), along \(z \to z_{no}\)</td></tr>
+      <tr id="v-bille26-ell"><td><a href="../nodes/ell.html">\(\ell\)</a></td><td class="fam-growth"><span class="fam-none">—</span></td><td class="fam-kind fam-kind--open">not determined</td><td colspan="2"><span class="fam-none">nothing beyond \(O(n)\)</span></td></tr>
+      <tr id="v-bille26-zno"><td><a href="../nodes/zno.html">\(z_{no}\)</a></td><td class="fam-growth">\(O(\sqrt{n/\log n})\)</td><td class="fam-kind fam-kind--paper">stated</td><td><span class="fam-none">—</span></td><td><span style="white-space:nowrap"><a href="#ref1">[1]</a> —</span> Thm. 2.1: \(z_{no} = O(k)\) on a string of length \(\Theta(k^2\log k)\)</td></tr>
+      <tr id="v-bille26-r"><td><a href="../nodes/r.html">\(r\)</a></td><td class="fam-growth"><span class="fam-none">—</span></td><td class="fam-kind fam-kind--open">not determined</td><td colspan="2"><span class="fam-none">nothing beyond \(O(n)\)</span></td></tr>
+      <tr id="v-bille26-zend"><td><a href="../nodes/zend.html">\(z_{end}\)</a></td><td class="fam-growth">\(\Omega(\sqrt{n\log n})\)</td><td class="fam-kind fam-kind--paper">stated</td><td><span style="white-space:nowrap"><a href="#ref1">[1]</a> —</span> Thm. 2.1: every LZ-End parse has at least \((k\log_2 k)/2\) phrases</td><td><span class="fam-none">only \(O(n)\), which holds for every string</span></td></tr>
+      <tr id="v-bille26-grl"><td><a href="../nodes/grl.html">\(g_{rl}\)</a></td><td class="fam-growth"><span class="fam-none">—</span></td><td class="fam-kind fam-kind--open">not determined</td><td colspan="2"><span class="fam-none">nothing beyond \(O(n)\)</span></td></tr>
+      <tr id="v-bille26-ze"><td><a href="../nodes/ze.html">\(z_e\)</a></td><td class="fam-growth">\(\Omega(\sqrt{n\log n})\)</td><td class="fam-kind fam-kind--derived">derived</td><td>From \(z_{end}\), along \(z_{end} \to z_e\)</td><td><span class="fam-none">only \(O(n)\), which holds for every string</span></td></tr>
+      <tr id="v-bille26-g"><td><a href="../nodes/g.html">\(g\)</a></td><td class="fam-growth">\(\Omega(\sqrt{n\log n})\)</td><td class="fam-kind fam-kind--paper">stated</td><td><span style="white-space:nowrap"><a href="#ref1">[1]</a> —</span> Cor. 2.3</td><td><span class="fam-none">only \(O(n)\), which holds for every string</span></td></tr>
+      <tr id="v-bille26-e"><td><a href="../nodes/e.html">\(e\)</a></td><td class="fam-growth">\(\Omega(\sqrt{n\log n})\)</td><td class="fam-kind fam-kind--derived">derived</td><td>From \(g\), along \(g \to e\)</td><td><span class="fam-none">only \(O(n)\), which holds for every string</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>References</h2>
+  <ol class="refs">
+    <li id="ref1">Philip Bille, Inge Li Gørtz, Rikke Jessen, Jingxun Li, Simon Rumle Tarnow, Renfei Zhou. <em>Logarithmic Separation between LZ77 and LZ-End and Grammar Compression</em>. arXiv preprint, 2026. <a href="https://doi.org/10.48550/arXiv.2610.32818">doi:10.48550/arXiv.2610.32818</a><span style="display:block;color:#5c5852;font-size:.88em">Theorem numbers cited here follow arXiv v2 (28 Oct 2026).</span></li>
+  </ol>
+
+  <p style="margin-top:1.6rem"><a class="backlink" href="../index.html">Back to visualization</a></p>
+
+</article>
+
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The edge g -&gt; e</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="../math.js"></script>
+</head>
+<body>
+<article class="prose" data-generated="true">
+
+  <a class="backlink" href="../index.html">Back to visualization</a>
+
+  <h1>The edge \(g \to e\)</h1>
+  <p class="subtitle">\(g = O(e)\).</p>
+
+  <div class="table-scroll">
+  <table class="bounds bounds--detail">
+    <caption class="sr-only">Claims about this edge, with their sources</caption>
+    <thead class="sr-only"><tr><th>Claim</th><th>Statement</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td><a class="prov prov--primary" href="../claims/bound.html" title="Every claim of this kind">Establishes the bound</a></td><td>\(e = \Omega(g)\).</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref1">[1]</a></span></td></tr>
+      <tr><td><a class="prov prov--primary" href="../claims/separation.html" title="Every claim of this kind">Separation</a></td><td>On <a href="../families/an.html">\(a^{n-1}\$\)</a> the CDAWG has \(e = \Theta(n)\) edges while \(g = \Theta(\log n)\), so \(e\) is \(\Theta(n/\log n)\) times larger than \(g\); the survey states this for \(a^{n-1}\$\). No string does worse, since \(e = O(n)\) and \(g = \Omega(\log n)\) always. Belazzougui and Cunial give the ratio without naming a family and point to the earlier paper, whose example is \(0^{n-1}\#\).</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref2">[2]</a> —</span> §3.8 · <span style="white-space:nowrap"><a href="#ref1">[1]</a> —</span> §2.3 · <span style="white-space:nowrap"><a href="#ref3">[3]</a> —</span> §2.1</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>References</h2>
+  <ol class="refs">
+    <li id="ref1">Djamal Belazzougui, Fabio Cunial. <em>Representing the Suffix Tree with the CDAWG</em>. CPM 2017, LIPIcs 78, 7:1–7:13, 2017. <a href="https://doi.org/10.4230/LIPIcs.CPM.2017.7">doi:10.4230/LIPIcs.CPM.2017.7</a></li>
+    <li id="ref2">Gonzalo Navarro. <em>Indexing Highly Repetitive String Collections, Part I: Repetitiveness Measures</em>. ACM Computing Surveys 54(2), article 29, 2022. <a href="https://doi.org/10.1145/3434399">doi:10.1145/3434399</a><span style="display:block;color:#5c5852;font-size:.88em">Section and figure numbers cited here follow the combined arXiv version, arXiv:2004.02781.</span></li>
+    <li id="ref3">Djamal Belazzougui, Fabio Cunial, Travis Gagie, Nicola Prezza, Mathieu Raffinot. <em>Composite Repetition-Aware Data Structures</em>. CPM 2015, LNCS 9133, 26–39, 2015. <a href="https://doi.org/10.1007/978-3-319-19929-0_3">doi:10.1007/978-3-319-19929-0_3</a><span style="display:block;color:#5c5852;font-size:.88em">Theorem and section numbers cited here follow arXiv:1502.05937v2.</span></li>
+  </ol>
+
+  <p style="margin-top:1.6rem"><a class="backlink" href="../index.html">Back to visualization</a></p>
+
+</article>
+
+</body>
+</html>

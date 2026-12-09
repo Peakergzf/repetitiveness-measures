@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>c — smallest collage system</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="../math.js"></script>
+</head>
+<body>
+<article class="prose" data-generated="true">
+
+  <a class="backlink" href="../index.html">Back to visualization</a>
+
+  <h1>\(c\) — smallest collage system</h1>
+
+  <div class="table-scroll">
+  <table class="bounds bounds--detail">
+    <caption class="sr-only">Claims about this measure, with their sources</caption>
+    <thead class="sr-only"><tr><th>Claim</th><th>Statement</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td><a class="prov prov--primary" href="../claims/definition.html" title="Every claim of this kind">Definition</a></td><td>A collage system is a run-length grammar extended with truncation rules \(A \to B^{[t]}\) and \(A \to {}^{[t]}B\), each of size 2. \(c = c(S)\) is the size of the smallest collage system generating \(S\).</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref1">[1]</a> —</span> §3.5 · <span style="white-space:nowrap"><a href="#ref2">[2]</a></span></td></tr>
+      <tr><td><a class="prov prov--primary" href="../claims/introduced.html" title="Every claim of this kind">Introduced by</a></td><td>Kida et al., as a unifying framework for compressed pattern matching.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref2">[2]</a></span></td></tr>
+      <tr><td><a class="prov prov--status" href="../claims/reachable.html" title="Every claim of this kind">Reachability</a></td><td>Reachable — the collage system is itself an \(O(c)\)-space encoding.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref2">[2]</a></span></td></tr>
+      <tr><td><a class="prov prov--primary" href="../claims/compute.html" title="Every claim of this kind">Computing it</a></td><td>NP-hard to find the smallest collage system.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref3">[3]</a></span></td></tr>
+      <tr><td><a class="prov prov--status" href="../claims/sensitivity.html" title="Every claim of this kind">Sensitivity to reversal</a></td><td>Invariant: \(c(w^R) = c(w)\).</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref4">[4]</a> —</span> §1 and Table 1</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>References</h2>
+  <ol class="refs">
+    <li id="ref1">Gonzalo Navarro. <em>Indexing Highly Repetitive String Collections, Part I: Repetitiveness Measures</em>. ACM Computing Surveys 54(2), article 29, 2022. <a href="https://doi.org/10.1145/3434399">doi:10.1145/3434399</a><span style="display:block;color:#5c5852;font-size:.88em">Section and figure numbers cited here follow the combined arXiv version, arXiv:2004.02781.</span></li>
+    <li id="ref2">Takuya Kida, Tetsuya Matsumoto, Yusuke Shibata, Masayuki Takeda, Ayumi Shinohara, Setsuo Arikawa. <em>Collage System: A Unifying Framework for Compressed Pattern Matching</em>. Theoretical Computer Science 298(1), 253–272, 2003. <a href="https://doi.org/10.1016/S0304-3975(02)00426-7">doi:10.1016/S0304-3975(02)00426-7</a></li>
+    <li id="ref3">Akiyoshi Kawamoto, Tomohiro I, Dominik Köppl, Hideo Bannai. <em>On the Hardness of Smallest RLSLPs and Collage Systems</em>. DCC 2024, 243–252, 2024. <a href="https://doi.org/10.1109/DCC58796.2024.00032">doi:10.1109/DCC58796.2024.00032</a></li>
+    <li id="ref4">Hideo Bannai, Yuto Fujie, Peaker Guo, Shunsuke Inenaga, Yuto Nakashima, Simon J. Puglisi, Cristian Urbina. <em>Sensitivity of Repetitiveness Measures to String Reversal</em>. CPM 2026, LIPIcs 369, pages 17:1-17:18, 2026. <a href="https://doi.org/10.4230/LIPIcs.CPM.2026.17">doi:10.4230/LIPIcs.CPM.2026.17</a><span style="display:block;color:#5c5852;font-size:.88em">Table 1 summarises the multiplicative and additive sensitivity of every measure below. Full version: arXiv:2602.14385.</span></li>
+  </ol>
+
+  <p style="margin-top:1.6rem"><a class="backlink" href="../index.html">Back to visualization</a></p>
+
+</article>
+
+</body>
+</html>

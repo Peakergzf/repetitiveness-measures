@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The edge zend -&gt; g</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="../math.js"></script>
+</head>
+<body>
+<article class="prose" data-generated="true">
+
+  <a class="backlink" href="../index.html">Back to visualization</a>
+
+  <h1>The edge \(z_{end} \to g\)</h1>
+  <p class="subtitle">\(z_{end} = O(g)\).</p>
+
+  <div class="table-scroll">
+  <table class="bounds bounds--detail">
+    <caption class="sr-only">Claims about this edge, with their sources</caption>
+    <thead class="sr-only"><tr><th>Claim</th><th>Statement</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td><a class="prov prov--primary" href="../claims/bound.html" title="Every claim of this kind">Establishes the bound</a></td><td>The grammar tree of a smallest grammar induces a left-to-right parse of at most \(g\) phrases; the conversion is Charikar et al.'s. The survey observes that its sources also end at phrase boundaries, which makes it an LZ-End parse, and Bille et al. prove this explicitly.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref1">[1]</a> —</span> Lem. 9 · <span style="white-space:nowrap"><a href="#ref2">[2]</a> —</span> §3.4 · <span style="white-space:nowrap"><a href="#ref3">[3]</a> —</span> Lem. 2.2</td></tr>
+      <tr><td><a class="prov prov--primary" href="../claims/separation.html" title="Every claim of this kind">Separation</a></td><td>On <a href="../families/bille18.html">\(\hat{s}\)</a>, the original LZ-End, in which every phrase ends with an explicit character, has \(O(z_{no})\) phrases, as the survey observes without proof. Any such parse converts into one of this figure's kind with at most twice as many phrases, so \(z_{end} = O(z_{no})\) there, while \(g \ge g_{rl} = \Omega(z_{no}\log n/\log\log n)\). Hence \(g = \Omega(z_{end}\log n/\log\log n)\). The bound \(g = \Omega(z_{no}\log n/\log\log n)\), since sharpened to \(g = \Omega(z_{no}\log n)\), does not give this on its own: \(z_{no} \le z_{end}\), and on the strings of the sharper bound \(z_{end}\) is just as large.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref2">[2]</a> —</span> §3.4.1 · <span style="white-space:nowrap"><a href="#ref4">[4]</a> —</span> Thm. 1 · <span style="white-space:nowrap"><a href="#ref3">[3]</a> —</span> Lem. 5.1 and Cor. 2.3 · <span style="white-space:nowrap"><a href="#ref1">[1]</a></span> · <span style="white-space:nowrap"><a href="#ref5">[5]</a></span></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>References</h2>
+  <ol class="refs">
+    <li id="ref1">Moses Charikar, Eric Lehman, Ding Liu, Rina Panigrahy, Manoj Prabhakaran, Amit Sahai, Abhi Shelat. <em>The Smallest Grammar Problem</em>. IEEE Transactions on Information Theory 51(7), 2554–2576, 2005. <a href="https://doi.org/10.1109/TIT.2005.850116">doi:10.1109/TIT.2005.850116</a></li>
+    <li id="ref2">Gonzalo Navarro. <em>Indexing Highly Repetitive String Collections, Part I: Repetitiveness Measures</em>. ACM Computing Surveys 54(2), article 29, 2022. <a href="https://doi.org/10.1145/3434399">doi:10.1145/3434399</a><span style="display:block;color:#5c5852;font-size:.88em">Section and figure numbers cited here follow the combined arXiv version, arXiv:2004.02781.</span></li>
+    <li id="ref3">Philip Bille, Inge Li Gørtz, Rikke Jessen, Jingxun Li, Simon Rumle Tarnow, Renfei Zhou. <em>Logarithmic Separation between LZ77 and LZ-End and Grammar Compression</em>. arXiv preprint, 2026. <a href="https://doi.org/10.48550/arXiv.2610.32818">doi:10.48550/arXiv.2610.32818</a><span style="display:block;color:#5c5852;font-size:.88em">Theorem numbers cited here follow arXiv v2 (28 Oct 2026).</span></li>
+    <li id="ref4">Philip Bille, Travis Gagie, Inge Li Gørtz, Nicola Prezza. <em>A Separation Between RLSLPs and LZ77</em>. Journal of Discrete Algorithms 50, 36–39, 2018. <a href="https://doi.org/10.1016/j.jda.2018.09.002">doi:10.1016/j.jda.2018.09.002</a></li>
+    <li id="ref5">Danny Hucke, Markus Lohrey, Carl Philipp Reh. <em>The Smallest Grammar Problem Revisited</em>. SPIRE 2016, LNCS 9954, 35–49, 2016. <a href="https://doi.org/10.1007/978-3-319-46049-9_4">doi:10.1007/978-3-319-46049-9_4</a></li>
+  </ol>
+
+  <p style="margin-top:1.6rem"><a class="backlink" href="../index.html">Back to visualization</a></p>
+
+</article>
+
+</body>
+</html>

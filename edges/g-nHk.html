@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The edge g -&gt; n Hk / log n</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="../math.js"></script>
+</head>
+<body>
+<article class="prose" data-generated="true">
+
+  <a class="backlink" href="../index.html">Back to visualization</a>
+
+  <h1>The edge \(g \to n H_k / \log n\)</h1>
+  <p class="subtitle">\(g = O(n H_k/\log n)\).</p>
+
+  <div class="table-scroll">
+  <table class="bounds bounds--detail">
+    <caption class="sr-only">Claims about this edge, with their sources</caption>
+    <thead class="sr-only"><tr><th>Claim</th><th>Statement</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td><a class="prov prov--primary" href="../claims/bound.html" title="Every claim of this kind">Establishes the bound</a></td><td>Grammars satisfying mild conditions reach the \(k\)th order entropy of a source, and the same holds for the empirical entropy of individual strings: \(g\log n \le nH_k + o(n\log\sigma)\) for every \(k = o(\log_\sigma n)\). So the arrow holds up to an additive \(o(n\log\sigma/\log n)\); on \(a^n\), \(H_k = 0\) while \(g = \Theta(\log n)\).</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref1">[1]</a></span> · <span style="white-space:nowrap"><a href="#ref2">[2]</a> —</span> Thm. 1 · <span style="white-space:nowrap"><a href="#ref3">[3]</a> —</span> Lem. 12</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>References</h2>
+  <ol class="refs">
+    <li id="ref1">John C. Kieffer, En-Hui Yang. <em>Grammar-Based Codes: A New Class of Universal Lossless Source Codes</em>. IEEE Transactions on Information Theory 46(3), 737–754, 2000. <a href="https://doi.org/10.1109/18.841160">doi:10.1109/18.841160</a></li>
+    <li id="ref2">Carlos Ochoa, Gonzalo Navarro. <em>RePair and All Irreducible Grammars Are Upper Bounded by High-Order Empirical Entropy</em>. IEEE Transactions on Information Theory 65(5), 3160–3164, 2019. <a href="https://doi.org/10.1109/TIT.2018.2871452">doi:10.1109/TIT.2018.2871452</a></li>
+    <li id="ref3">Gonzalo Navarro, Carlos Ochoa, Nicola Prezza. <em>On the Approximation Ratio of Ordered Parsings</em>. IEEE Transactions on Information Theory 67(2), 1008–1026, 2021. <a href="https://doi.org/10.1109/TIT.2020.3042746">doi:10.1109/TIT.2020.3042746</a><span style="display:block;color:#5c5852;font-size:.88em">Theorem and lemma numbers cited here follow the journal version; in the latest arXiv version, 1803.09517v2, each is two lower.</span></li>
+  </ol>
+
+  <p style="margin-top:1.6rem"><a class="backlink" href="../index.html">Back to visualization</a></p>
+
+</article>
+
+</body>
+</html>

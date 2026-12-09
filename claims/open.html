@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open: every claim of this kind</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="../math.js"></script>
+</head>
+<body>
+<article class="prose" data-generated="true">
+
+  <a class="backlink" href="../index.html">Back to visualization</a>
+
+  <h1>Open</h1>
+  <p class="subtitle">What is not known yet, including one bound the figure draws that has no published proof. 9 claims, from the detail pages; each name links to the page its claim comes from. The definitions of the measures are under <a href="definition.html">Definition</a>.</p>
+  <ul class="claim-index" aria-label="Every kind of claim">
+    <li><a class="prov prov--primary" href="definition.html">Definition</a> 18</li>
+    <li><a class="prov prov--primary" href="introduced.html">Introduced by</a> 24</li>
+    <li><a class="prov prov--status" href="reachable.html">Reachability</a> 15</li>
+    <li><a class="prov prov--status" href="access.html">Access</a> 6</li>
+    <li><a class="prov prov--status" href="search.html">Indexed search</a> 6</li>
+    <li><a class="prov prov--primary" href="bound.html">Establishes the bound</a> 30</li>
+    <li><a class="prov prov--status" href="derived.html">Follows from</a> 8</li>
+    <li><a class="prov prov--primary" href="separation.html">Separation</a> 37</li>
+    <li><a class="prov prov--open" href="none.html">No separation</a> 2</li>
+    <li><a class="prov prov--primary" href="tight.html">Tightness</a> 7</li>
+    <li><a class="prov prov--primary" href="compute.html">Computing it</a> 16</li>
+    <li><a class="prov prov--open" href="open.html" aria-current="page">Open</a> 9</li>
+    <li><a class="prov prov--status" href="sensitivity-edit.html">Sensitivity to edits</a> 14</li>
+    <li><a class="prov prov--status" href="sensitivity.html">Sensitivity to reversal</a> 18</li>
+    <li><a class="prov prov--status" href="sensitivity-op.html">Sensitivity, other operations</a> 4</li>
+  </ul>
+
+  <div class="table-scroll">
+  <table class="bounds">
+    <caption class="sr-only">Claims with the badge Open</caption>
+    <thead><tr><th>Measure or edge</th><th>Statement</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td><a href="../nodes/b.html" title="smallest bidirectional macro scheme">\(b\)</a></td><td>No efficient access or indexed search is known within \(O(b)\) space.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref1">[1]</a> —</span> Fig. 9</td></tr>
+      <tr><td><a href="../nodes/rB.html" title="number of equal-letter runs in the bijective BWT">\(r_B\)</a></td><td>No method is known for accessing \(S[i]\) efficiently within \(O(r_B)\) space, just as for \(r\).</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref2">[2]</a> —</span> §4</td></tr>
+      <tr><td><a href="../nodes/rB.html" title="number of equal-letter runs in the bijective BWT">\(r_B\)</a></td><td>No tight upper bound is known. \(r_B = O(z\log^2 n)\) carries over from the corresponding bound on \(r\), but the sharper \(\delta\)-based bounds that give \(r = O(\delta\log(n/\delta)\log\delta)\) have no \(r_B\) counterpart: “tighter bounds for \(r_B(T)\) are not yet known”. This is why \(r_B\) has no outgoing solid arrow.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref3">[3]</a> —</span> Thm. 1 · <span style="white-space:nowrap"><a href="#ref2">[2]</a> —</span> §5.2 · <span style="white-space:nowrap"><a href="#ref4">[4]</a> —</span> Thms. 3.2 and 3.7</td></tr>
+      <tr><td><a href="../nodes/chi.html" title="size of the smallest suffixient set">\(\chi\)</a></td><td>Accessibility is open: with a random-access mechanism, \(O(\chi)\) space supports some pattern matching, but efficient access within \(O(\chi)\) space is not established.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref5">[5]</a></span></td></tr>
+      <tr><td><a href="../nodes/z.html" title="size of the Lempel–Ziv parse">\(z\)</a></td><td>No efficient access or indexed search is known within \(O(z)\) space.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref1">[1]</a> —</span> Fig. 9</td></tr>
+      <tr><td><a href="../nodes/r.html" title="number of equal-letter runs in the BWT">\(r\)</a></td><td>Whether \(S[i]\) can be accessed efficiently within \(O(r)\) space is open.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref1">[1]</a> —</span> §3.12</td></tr>
+      <tr><td><a href="../edges/r-rB.html">\(r \dashrightarrow r_B\)</a></td><td>The reverse direction, \(r_B = o(r)\), is known only for \(r\) of the BWT without an end marker: prepending \(b\) to the Lyndon rotation of a Fibonacci word gives \(r = \Theta(\log n)\) in that sense, while \(r_B = 3\). It fails for this figure's \(r\), which is taken on \(T\$\): prepending a character changes that \(r\) by at most 2, and the Lyndon rotation has \(r = O(1)\), so the same strings have \(r = O(1)\) (\(r = 4\) by direct computation for every order checked here). No family with \(r_B = o(r)\) is known for this \(r\), which is why the arrow has one head.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref6">[6]</a> —</span> Thm. 2 · <span style="white-space:nowrap"><a href="#ref2">[2]</a> —</span> §5.4, Thm. 18 · <span style="white-space:nowrap"><a href="#ref7">[7]</a> —</span> footnote 1 · <span style="white-space:nowrap"><a href="#ref8">[8]</a> —</span> Props. 33 and 35</td></tr>
+      <tr><td><a href="../edges/ze-nHk.html">\(z_e \to n H_k / \log n\)</a></td><td>Whether this bound holds for the variant of \(z_e\) in this figure, whose phrases do not end with an explicit character, is open. Kreft and Navarro analysed the original LZ-End only, and Fujimaru et al. note that it is not obvious that even \(z_e = O(n/\log n)\) on binary strings carries over to this variant; that is why they prove \(z_e = o(\chi)\) directly (Lemma 18). Their proof rests on all phrases being distinct, and that lemma uses the explicit trailing character. Bille et al. 2026 relate the two conventions within a factor of 2 only for optimal parses, not for greedy ones.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref9">[9]</a> —</span> Lem. 3.8 · <span style="white-space:nowrap"><a href="#ref10">[10]</a></span> · <span style="white-space:nowrap"><a href="#ref5">[5]</a> —</span> §6.3, before Lem. 18 · <span style="white-space:nowrap"><a href="#ref11">[11]</a> —</span> Lem. 5.1</td></tr>
+      <tr><td><a href="../edges/g-glog.html">\(g \to \gamma\log(n/\gamma)\)</a></td><td>The survey attributes this bound to a personal communication from T. Kociumaka and cites no paper for it; no published proof was found in the sources consulted. The best published bounds are \(g_{rl} = O(\gamma\log(n/\gamma))\), from a run-length grammar of that size, and \(g = O(\gamma\log^2(n/\gamma))\) for ordinary grammars.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref1">[1]</a> —</span> footnote 21 · <span style="white-space:nowrap"><a href="#ref12">[12]</a> —</span> Thm. 5.4 · <span style="white-space:nowrap"><a href="#ref13">[13]</a> —</span> Thm. 3.14 and Cor. 3.15</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>References</h2>
+  <ol class="refs">
+    <li id="ref1">Gonzalo Navarro. <em>Indexing Highly Repetitive String Collections, Part I: Repetitiveness Measures</em>. ACM Computing Surveys 54(2), article 29, 2022. <a href="https://doi.org/10.1145/3434399">doi:10.1145/3434399</a><span style="display:block;color:#5c5852;font-size:.88em">Section and figure numbers cited here follow the combined arXiv version, arXiv:2004.02781.</span></li>
+    <li id="ref2">Hideo Bannai, Dominik Köppl, Zsuzsanna Lipták. <em>A Survey of the Bijective Burrows-Wheeler Transform</em>. The Expanding World of Compressed Data: A Festschrift for Giovanni Manzini's 60th Birthday, OASIcs vol. 131, article 2, 2025. <a href="https://doi.org/10.4230/OASIcs.Manzini.2">doi:10.4230/OASIcs.Manzini.2</a><span style="display:block;color:#5c5852;font-size:.88em">Section numbers cited here follow this article.</span></li>
+    <li id="ref3">Golnaz Badkobeh, Hideo Bannai, Dominik Köppl. <em>Bijective BWT based compression schemes</em>. SPIRE 2024, LNCS 14899, pages 16-25, 2024. <a href="https://doi.org/10.1007/978-3-031-72200-4_2">doi:10.1007/978-3-031-72200-4_2</a></li>
+    <li id="ref4">Dominik Kempa, Tomasz Kociumaka. <em>Resolution of the Burrows-Wheeler Transform Conjecture</em>. FOCS 2020, 1002–1013, 2020. <a href="https://doi.org/10.1109/FOCS46700.2020.00097">doi:10.1109/FOCS46700.2020.00097</a></li>
+    <li id="ref5">Hiroto Fujimaru, Gonzalo Navarro, Giuseppe Romana, Cristian Urbina. <em>Smallest Suffixient Sets: Effectiveness, Resilience, and Calculation</em>. Theoretical Computer Science 1085, article 116184 (preprint: arXiv:2506.05638), 2026. <a href="https://doi.org/10.1016/j.tcs.2026.116184">doi:10.1016/j.tcs.2026.116184</a><span style="display:block;color:#5c5852;font-size:.88em">Lemma and corollary numbers cited here follow arXiv v7; they match v5 and v6.</span></li>
+    <li id="ref6">Hideo Bannai, Tomohiro I, Yuto Nakashima. <em>On the compressiveness of the Burrows-Wheeler transform</em>. CPM 2025, LIPIcs 331, pages 17:1-17:15, 2025. <a href="https://doi.org/10.4230/LIPIcs.CPM.2025.17">doi:10.4230/LIPIcs.CPM.2025.17</a></li>
+    <li id="ref7">Tooru Akagi, Mitsuru Funakoshi, Shunsuke Inenaga. <em>Sensitivity of string compressors and repetitiveness measures</em>. Information and Computation 291, article 104999, 2023. <a href="https://doi.org/10.1016/j.ic.2022.104999">doi:10.1016/j.ic.2022.104999</a><span style="display:block;color:#5c5852;font-size:.88em">Introduced the term sensitivity for the asymptotic change in a measure under a string operation. Theorem numbers cited here follow arXiv:2107.08615v6.</span></li>
+    <li id="ref8">Sara Giuliani, Shunsuke Inenaga, Zsuzsanna Lipták, Giuseppe Romana, Marinella Sciortino, Cristian Urbina. <em>Bit Catastrophes for the Burrows-Wheeler Transform</em>. Theory of Computing Systems 69(2), article 19, 2025. <a href="https://doi.org/10.1007/s00224-024-10212-9">doi:10.1007/s00224-024-10212-9</a><span style="display:block;color:#5c5852;font-size:.88em">Proposition numbers cited here follow arXiv:2404.10426v2.</span></li>
+    <li id="ref9">Sebastian Kreft, Gonzalo Navarro. <em>On Compressing and Indexing Repetitive Sequences</em>. Theoretical Computer Science 483, 115–133, 2013. <a href="https://doi.org/10.1016/j.tcs.2012.02.006">doi:10.1016/j.tcs.2012.02.006</a></li>
+    <li id="ref10">Dominik Kempa, Barna Saha. <em>An Upper Bound and Linear-Space Queries on the LZ-End Parsing</em>. SODA 2022, 2847–2866, 2022. <a href="https://doi.org/10.1137/1.9781611977073.111">doi:10.1137/1.9781611977073.111</a></li>
+    <li id="ref11">Philip Bille, Inge Li Gørtz, Rikke Jessen, Jingxun Li, Simon Rumle Tarnow, Renfei Zhou. <em>Logarithmic Separation between LZ77 and LZ-End and Grammar Compression</em>. arXiv preprint, 2026. <a href="https://doi.org/10.48550/arXiv.2610.32818">doi:10.48550/arXiv.2610.32818</a><span style="display:block;color:#5c5852;font-size:.88em">Theorem numbers cited here follow arXiv v2 (28 Oct 2026).</span></li>
+    <li id="ref12">Anders Roy Christiansen, Mikko Berggren Ettienne, Tomasz Kociumaka, Gonzalo Navarro, Nicola Prezza. <em>Optimal-Time Dictionary-Compressed Indexes</em>. ACM Transactions on Algorithms 17(1), article 8, 2021. <a href="https://doi.org/10.1145/3426473">doi:10.1145/3426473</a></li>
+    <li id="ref13">Dominik Kempa, Nicola Prezza. <em>At the Roots of Dictionary Compression: String Attractors</em>. STOC 2018, 827–840, 2018. <a href="https://doi.org/10.1145/3188745.3188814">doi:10.1145/3188745.3188814</a><span style="display:block;color:#5c5852;font-size:.88em">Theorem numbers cited here follow arXiv:1710.10964v4 (28 May 2019).</span></li>
+  </ol>
+
+  <p style="margin-top:1.6rem"><a class="backlink" href="../index.html">Back to visualization</a></p>
+
+</article>
+
+</body>
+</html>

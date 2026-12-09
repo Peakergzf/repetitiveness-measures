@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>grl — smallest run-length grammar</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="../math.js"></script>
+</head>
+<body>
+<article class="prose" data-generated="true">
+
+  <a class="backlink" href="../index.html">Back to visualization</a>
+
+  <h1>\(g_{rl}\) — smallest run-length grammar</h1>
+
+  <div class="table-scroll">
+  <table class="bounds bounds--detail">
+    <caption class="sr-only">Claims about this measure, with their sources</caption>
+    <thead class="sr-only"><tr><th>Claim</th><th>Statement</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td><a class="prov prov--primary" href="../claims/definition.html" title="Every claim of this kind">Definition</a></td><td>A run-length grammar is a context-free grammar that may also have run-length rules \(A \to X^t\), each of size 2. \(g_{rl} = g_{rl}(S)\) is the size of the smallest run-length grammar that generates \(S\).</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref1">[1]</a> —</span> §3.4.1 · <span style="white-space:nowrap"><a href="#ref2">[2]</a></span></td></tr>
+      <tr><td><a class="prov prov--primary" href="../claims/introduced.html" title="Every claim of this kind">Introduced by</a></td><td>Nishimoto et al.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref2">[2]</a></span></td></tr>
+      <tr><td><a class="prov prov--status" href="../claims/reachable.html" title="Every claim of this kind">Reachability</a></td><td>Reachable — the grammar is an \(O(g_{rl})\)-space encoding.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref2">[2]</a></span></td></tr>
+      <tr><td><a class="prov prov--status" href="../claims/access.html" title="Every claim of this kind">Access</a></td><td>\(O(\log n)\)-time access within \(O(g_{rl})\) space, via the grammar machinery of the context-free case adapted to run-length rules.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref3">[3]</a></span> · <span style="white-space:nowrap"><a href="#ref4">[4]</a></span> · <span style="white-space:nowrap"><a href="#ref5">[5]</a></span></td></tr>
+      <tr><td><a class="prov prov--status" href="../claims/search.html" title="Every claim of this kind">Indexed search</a></td><td>Indexed search in \(O(m\log n + occ\log^\epsilon n)\) time, for any constant \(\epsilon &gt; 0\), within \(O(g_{rl})\) space.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref4">[4]</a> —</span> Thm. A.4</td></tr>
+      <tr><td><a class="prov prov--primary" href="../claims/compute.html" title="Every claim of this kind">Computing it</a></td><td>NP-hard.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref6">[6]</a></span></td></tr>
+      <tr><td><a class="prov prov--status" href="../claims/sensitivity.html" title="Every claim of this kind">Sensitivity to reversal</a></td><td>Invariant: \(g_{rl}(w^R) = g_{rl}(w)\).</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref7">[7]</a> —</span> §1 and Table 1</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>References</h2>
+  <ol class="refs">
+    <li id="ref1">Gonzalo Navarro. <em>Indexing Highly Repetitive String Collections, Part I: Repetitiveness Measures</em>. ACM Computing Surveys 54(2), article 29, 2022. <a href="https://doi.org/10.1145/3434399">doi:10.1145/3434399</a><span style="display:block;color:#5c5852;font-size:.88em">Section and figure numbers cited here follow the combined arXiv version, arXiv:2004.02781.</span></li>
+    <li id="ref2">Takaaki Nishimoto, Tomohiro I, Shunsuke Inenaga, Hideo Bannai, Masayuki Takeda. <em>Fully Dynamic Data Structure for LCE Queries in Compressed Space</em>. MFCS 2016, LIPIcs 58, 72:1–72:15, 2016. <a href="https://doi.org/10.4230/LIPIcs.MFCS.2016.72">doi:10.4230/LIPIcs.MFCS.2016.72</a></li>
+    <li id="ref3">Philip Bille, Gad M. Landau, Rajeev Raman, Kunihiko Sadakane, Srinivasa Rao Satti, Oren Weimann. <em>Random Access to Grammar-Compressed Strings and Trees</em>. SIAM Journal on Computing 44(3), 513–539, 2015. <a href="https://doi.org/10.1137/130936889">doi:10.1137/130936889</a></li>
+    <li id="ref4">Anders Roy Christiansen, Mikko Berggren Ettienne, Tomasz Kociumaka, Gonzalo Navarro, Nicola Prezza. <em>Optimal-Time Dictionary-Compressed Indexes</em>. ACM Transactions on Algorithms 17(1), article 8, 2021. <a href="https://doi.org/10.1145/3426473">doi:10.1145/3426473</a></li>
+    <li id="ref5">Djamal Belazzougui, Gonzalo Navarro. <em>Optimal Lower and Upper Bounds for Representing Sequences</em>. ACM Transactions on Algorithms 11(4), article 31, 2015. <a href="https://doi.org/10.1145/2629339">doi:10.1145/2629339</a></li>
+    <li id="ref6">Akiyoshi Kawamoto, Tomohiro I, Dominik Köppl, Hideo Bannai. <em>On the Hardness of Smallest RLSLPs and Collage Systems</em>. DCC 2024, 243–252, 2024. <a href="https://doi.org/10.1109/DCC58796.2024.00032">doi:10.1109/DCC58796.2024.00032</a></li>
+    <li id="ref7">Hideo Bannai, Yuto Fujie, Peaker Guo, Shunsuke Inenaga, Yuto Nakashima, Simon J. Puglisi, Cristian Urbina. <em>Sensitivity of Repetitiveness Measures to String Reversal</em>. CPM 2026, LIPIcs 369, pages 17:1-17:18, 2026. <a href="https://doi.org/10.4230/LIPIcs.CPM.2026.17">doi:10.4230/LIPIcs.CPM.2026.17</a><span style="display:block;color:#5c5852;font-size:.88em">Table 1 summarises the multiplicative and additive sensitivity of every measure below. Full version: arXiv:2602.14385.</span></li>
+  </ol>
+
+  <p style="margin-top:1.6rem"><a class="backlink" href="../index.html">Back to visualization</a></p>
+
+</article>
+
+</body>
+</html>

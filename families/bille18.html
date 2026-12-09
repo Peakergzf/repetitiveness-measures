@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The strings ŝ of Bille et al., built from the Diff-Thue-Morse sequence</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="../math.js"></script>
+</head>
+<body>
+<article class="prose" data-generated="true">
+
+  <a class="backlink" href="../index.html">Back to visualization</a>
+
+  <h1>The strings \(\hat{s}\) of Bille et al.</h1>
+  <p class="subtitle"><span class="fk-swatch" style="border-top-color:#f2a600" aria-hidden="true"></span> One of the <a href="../families.html">separating families</a> of the figure.</p>
+
+  <h2 id="definition">Definition</h2>
+  <p>Prefixes \(t(k_1), \dots, t(k_p)\) of what Bille, Gagie, Gørtz and Prezza call the Diff-Thue-Morse sequence, a square-free ternary sequence read off the Thue–Morse sequence, joined by \(p - 1\) distinct separators; the lengths are chosen as in Charikar et al.'s grammar lower bound, with \(p = \Theta(\log k_1)\) and \(k_1\) the largest (Lem. 3). On these strings \(g_{rl} = \Omega(z_{no}\log n/\log\log n)\) (Thm. 1). The authors write each string as \(\hat{s} = t(k_1)\,|_1\, t(k_2)\,|_2 \cdots |_{p-1}\, t(k_p)\) but give the family no name; Navarro's survey calls it the string family used by Bille et al., and adds without proof that the original LZ-End, which ends every phrase with an explicit character, parses it into \(O(z_{no})\) phrases.</p>
+  <h2 id="separates">Separates</h2>
+  <p><a href="../edges/z-grl.html">\(z = o(g_{rl})\)</a>, <a href="../edges/zend-g.html">\(z_{end} = o(g)\)</a>, <a href="../edges/ze-grl.html">\(z_e = o(g_{rl})\)</a></p>
+  <h2 id="values">Growth of each measure</h2>
+  <p class="kind-desc">How each measure grows with the length \(n\) on this family, and where each bound comes from. A chain such as \(\delta \to \gamma \to s\) runs along solid arrows of the figure, from the smaller measure to the larger. Where one source accounts for both bounds, it spans both columns. The Kind column says which of five kinds each entry is: <em>stated</em> (1); <em>derived</em> (16); <em>not determined</em> (1). They are explained on <a href="../families.html#family-values">the overview of the families</a>.</p>
+  <div class="table-scroll">
+  <table class="bounds fam-sources">
+    <caption class="sr-only">Growth of each measure on The strings ŝ of Bille et al., built from the Diff-Thue-Morse sequence, with the source of each bound</caption>
+    <thead><tr><th>Measure</th><th>Growth</th><th>Kind</th><th>Lower bound from</th><th>Upper bound from</th></tr></thead>
+    <tbody>
+      <tr id="v-bille18-delta"><td><a href="../nodes/delta.html">\(\delta\)</a></td><td class="fam-growth">\(\Theta(\log n)\)</td><td class="fam-kind fam-kind--derived">derived</td><td><span class="fam-tag">From the definition, not from a paper.</span> <span class="fam-how">Immediate: the \(p - 1\) separators are distinct symbols, \(\delta\) is at least the number of distinct symbols, and \(p = \Theta(\log k_1) = \Theta(\log n)\).</span></td><td>From \(z_{no}\), along \(\delta \to \gamma \to s \to b \to c \to z \to z_{no}\)</td></tr>
+      <tr id="v-bille18-nu"><td><a href="../nodes/nu.html">\(\nu\)</a></td><td class="fam-growth">\(O(\log n)\)</td><td class="fam-kind fam-kind--derived">derived</td><td><span class="fam-none">—</span></td><td>From \(z_{no}\), along \(\nu \to b \to c \to z \to z_{no}\)</td></tr>
+      <tr id="v-bille18-gamma"><td><a href="../nodes/gamma.html">\(\gamma\)</a></td><td class="fam-growth">\(\Theta(\log n)\)</td><td class="fam-kind fam-kind--derived">derived</td><td>From \(\delta\), along \(\delta \to \gamma\)</td><td>From \(z_{no}\), along \(\gamma \to s \to b \to c \to z \to z_{no}\)</td></tr>
+      <tr id="v-bille18-s"><td><a href="../nodes/s.html">\(s\)</a></td><td class="fam-growth">\(\Theta(\log n)\)</td><td class="fam-kind fam-kind--derived">derived</td><td>From \(\delta\), along \(\delta \to \gamma \to s\)</td><td>From \(z_{no}\), along \(s \to b \to c \to z \to z_{no}\)</td></tr>
+      <tr id="v-bille18-b"><td><a href="../nodes/b.html">\(b\)</a></td><td class="fam-growth">\(\Theta(\log n)\)</td><td class="fam-kind fam-kind--derived">derived</td><td>From \(\delta\), along \(\delta \to \gamma \to s \to b\)</td><td>From \(z_{no}\), along \(b \to c \to z \to z_{no}\)</td></tr>
+      <tr id="v-bille18-rB"><td><a href="../nodes/rB.html">\(r_B\)</a></td><td class="fam-growth">\(\Omega(\log n)\)</td><td class="fam-kind fam-kind--derived">derived</td><td>From \(\delta\), along \(\delta \to \gamma \to s \to b \to r_B\)</td><td><span class="fam-none">only \(O(n)\), which holds for every string</span></td></tr>
+      <tr id="v-bille18-chi"><td><a href="../nodes/chi.html">\(\chi\)</a></td><td class="fam-growth">\(\Omega(\log n)\)</td><td class="fam-kind fam-kind--derived">derived</td><td>From \(\delta\), along \(\delta \to \gamma \to s \to \chi\)</td><td><span class="fam-none">only \(O(n)\), which holds for every string</span></td></tr>
+      <tr id="v-bille18-c"><td><a href="../nodes/c.html">\(c\)</a></td><td class="fam-growth">\(\Theta(\log n)\)</td><td class="fam-kind fam-kind--derived">derived</td><td>From \(\delta\), along \(\delta \to \gamma \to s \to b \to c\)</td><td>From \(z_{no}\), along \(c \to z \to z_{no}\)</td></tr>
+      <tr id="v-bille18-v"><td><a href="../nodes/v.html">\(v\)</a></td><td class="fam-growth">\(\Omega(\log n)\)</td><td class="fam-kind fam-kind--derived">derived</td><td>From \(\delta\), along \(\delta \to \gamma \to s \to b \to v\)</td><td><span class="fam-none">only \(O(n)\), which holds for every string</span></td></tr>
+      <tr id="v-bille18-z"><td><a href="../nodes/z.html">\(z\)</a></td><td class="fam-growth">\(\Theta(\log n)\)</td><td class="fam-kind fam-kind--derived">derived</td><td>From \(\delta\), along \(\delta \to \gamma \to s \to b \to c \to z\)</td><td>From \(z_{no}\), along \(z \to z_{no}\)</td></tr>
+      <tr id="v-bille18-ell"><td><a href="../nodes/ell.html">\(\ell\)</a></td><td class="fam-growth"><span class="fam-none">—</span></td><td class="fam-kind fam-kind--open">not determined</td><td colspan="2"><span class="fam-none">nothing beyond \(O(n)\)</span></td></tr>
+      <tr id="v-bille18-zno"><td><a href="../nodes/zno.html">\(z_{no}\)</a></td><td class="fam-growth">\(\Theta(\log n)\)</td><td class="fam-kind fam-kind--derived">derived</td><td>From \(\delta\), along \(\delta \to \gamma \to s \to b \to c \to z \to z_{no}\)</td><td><span style="white-space:nowrap"><a href="#ref1">[1]</a> —</span> §3, size of the LZ77 parse: \(O(\log k_1)\), where \(\log n = \Theta(\log k_1)\)</td></tr>
+      <tr id="v-bille18-r"><td><a href="../nodes/r.html">\(r\)</a></td><td class="fam-growth">\(\Omega(\log n)\)</td><td class="fam-kind fam-kind--derived">derived</td><td>From \(\delta\), along \(\delta \to \gamma \to s \to \chi \to r\)</td><td><span class="fam-none">only \(O(n)\), which holds for every string</span></td></tr>
+      <tr id="v-bille18-zend"><td><a href="../nodes/zend.html">\(z_{end}\)</a></td><td class="fam-growth">\(\Omega(\log n)\)</td><td class="fam-kind fam-kind--derived">derived</td><td>From \(\delta\), along \(\delta \to \gamma \to s \to b \to c \to z \to z_{no} \to z_{end}\)</td><td><span class="fam-none">only \(O(n)\), which holds for every string</span></td></tr>
+      <tr id="v-bille18-grl"><td><a href="../nodes/grl.html">\(g_{rl}\)</a></td><td class="fam-growth">\(\Omega(\log^2 n/\log\log n)\)</td><td class="fam-kind fam-kind--paper">stated</td><td><span style="white-space:nowrap"><a href="#ref1">[1]</a> —</span> §3, size of the smallest RLSLP, from Charikar et al.'s lower bound (Lem. 3)</td><td><span class="fam-none">only \(O(n)\), which holds for every string</span></td></tr>
+      <tr id="v-bille18-ze"><td><a href="../nodes/ze.html">\(z_e\)</a></td><td class="fam-growth">\(\Omega(\log n)\)</td><td class="fam-kind fam-kind--derived">derived</td><td>From \(\delta\), along \(\delta \to \gamma \to s \to b \to c \to z \to z_{no} \to z_{end} \to z_e\)</td><td><span class="fam-none">only \(O(n)\), which holds for every string</span></td></tr>
+      <tr id="v-bille18-g"><td><a href="../nodes/g.html">\(g\)</a></td><td class="fam-growth">\(\Omega(\log^2 n/\log\log n)\)</td><td class="fam-kind fam-kind--derived">derived</td><td>From \(g_{rl}\), along \(g_{rl} \to g\)</td><td><span class="fam-none">only \(O(n)\), which holds for every string</span></td></tr>
+      <tr id="v-bille18-e"><td><a href="../nodes/e.html">\(e\)</a></td><td class="fam-growth">\(\Omega(\log^2 n/\log\log n)\)</td><td class="fam-kind fam-kind--derived">derived</td><td>From \(g_{rl}\), along \(g_{rl} \to g \to e\)</td><td><span class="fam-none">only \(O(n)\), which holds for every string</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="kind-desc fam-loose"><strong>Not pinned down.</strong> \(z_{end}\): No upper bound is proved for this family. Navarro's survey (§3.4.1) remarks, without proof, that the original LZ-End, whose phrases end with an explicit character, parses it into \(O(z_{no}) = O(\log n)\) phrases. With Lem. 5.1 of Bille et al. 2026, \(z_{end} \le 2z^+_{end}\), that would give \(z_{end} = O(\log n)\), which the dotted arrow \(z_{end} \dashrightarrow g\) on this family relies on. \(z_e\): No upper bound is proved for this family. The survey's remark (§3.4.1) is about the original greedy LZ-End, and for the greedy variant drawn here no transfer is proved: Bille et al. 2026 relate the two conventions only for optimal parses. The dotted arrow \(z_e \dashrightarrow g_{rl}\) on this family rests on that remark, for the original variant.</p>
+
+  <h2>References</h2>
+  <ol class="refs">
+    <li id="ref1">Philip Bille, Travis Gagie, Inge Li Gørtz, Nicola Prezza. <em>A Separation Between RLSLPs and LZ77</em>. Journal of Discrete Algorithms 50, 36–39, 2018. <a href="https://doi.org/10.1016/j.jda.2018.09.002">doi:10.1016/j.jda.2018.09.002</a></li>
+  </ol>
+
+  <p style="margin-top:1.6rem"><a class="backlink" href="../index.html">Back to visualization</a></p>
+
+</article>
+
+</body>
+</html>

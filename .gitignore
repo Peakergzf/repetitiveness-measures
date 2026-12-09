@@ -1,0 +1,5 @@
+# Local preview settings (not part of the website)
+.claude/
+
+# macOS Finder files
+.DS_Store

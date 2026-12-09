@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The edge ze --&gt; χ</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="../math.js"></script>
+</head>
+<body>
+<article class="prose" data-generated="true">
+
+  <a class="backlink" href="../index.html">Back to visualization</a>
+
+  <h1>The edge \(z_e \dashrightarrow \chi\)</h1>
+  <p class="subtitle">a family with \(z_e = o(\chi)\).</p>
+
+  <div class="table-scroll">
+  <table class="bounds bounds--detail">
+    <caption class="sr-only">Claims about this edge, with their sources</caption>
+    <thead class="sr-only"><tr><th>Claim</th><th>Statement</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td><a class="prov prov--primary" href="../claims/separation.html" title="Every claim of this kind">Separation</a></td><td>\(z_e = o(\chi)\) on <a href="../families/dbj.html">binary de Bruijn sequences</a>. Since \(z_{no} = O(z_{end}) = O(z_e)\), the same family also gives \(z_{end} = o(\chi)\) and \(z_{no} = o(\chi)\).</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref1">[1]</a> —</span> Lem. 18</td></tr>
+      <tr><td><a class="prov prov--status" href="../claims/derived.html" title="Every claim of this kind">Follows from</a></td><td>Two of Corollary 8's sixteen separations need arrows of their own: this one and \(\chi \dashrightarrow v\). The others follow from drawn arrows: \(g = O(n/\log_\sigma n)\) with the drawn \(n/\log_\sigma n \dashrightarrow \chi\) gives \(g = o(\chi)\), and thence \(c\), \(z\), \(z_{no}\), \(z_{end}\), \(g_{rl}\), \(v = o(\chi)\); while \(\chi = O(r)\) with the drawn \(r \dashrightarrow c\) gives \(\chi = o(c)\), and thence \(\chi = o(\mu)\) for every \(\mu\) with \(c = O(\mu)\). The figure does draw a solid path \(z_e \to nH_k/\log n \to n/\log_\sigma n\), which would carry \(z_e = o(\chi)\) too, but its first arrow is proved only for the original LZ-End (see that edge's page), so this separation keeps its own arrow.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref1">[1]</a> —</span> Cor. 8; §6.3, before Lem. 18</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>References</h2>
+  <ol class="refs">
+    <li id="ref1">Hiroto Fujimaru, Gonzalo Navarro, Giuseppe Romana, Cristian Urbina. <em>Smallest Suffixient Sets: Effectiveness, Resilience, and Calculation</em>. Theoretical Computer Science 1085, article 116184 (preprint: arXiv:2506.05638), 2026. <a href="https://doi.org/10.1016/j.tcs.2026.116184">doi:10.1016/j.tcs.2026.116184</a><span style="display:block;color:#5c5852;font-size:.88em">Lemma and corollary numbers cited here follow arXiv v7; they match v5 and v6.</span></li>
+  </ol>
+
+  <p style="margin-top:1.6rem"><a class="backlink" href="../index.html">Back to visualization</a></p>
+
+</article>
+
+</body>
+</html>

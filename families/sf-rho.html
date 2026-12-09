@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The strings B_ρ of Shibata and Fujie</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="../math.js"></script>
+</head>
+<body>
+<article class="prose" data-generated="true">
+
+  <a class="backlink" href="../index.html">Back to visualization</a>
+
+  <h1>The strings \(B_\rho\) of Shibata and Fujie</h1>
+  <p class="subtitle"><span class="fk-swatch" style="border-top-color:#ee7fac" aria-hidden="true"></span> Shibata and Fujie 2026 · One of the <a href="../families.html">separating families</a> of the figure.</p>
+
+  <h2 id="definition">Definition</h2>
+  <p>Fix \(m = 2^\alpha\). For \(0 &lt; x &lt; m\) the block \(B_x\) has length \(m\), and its \(i\)-th symbol is \(a_i\), \(b_i\) or \(c_i\) as the bit reversal of \(i\) is below, equal to or above \(x\). \(B_\rho\) joins the blocks, each followed by its own delimiter \(\$_x\), in the order the authors call the LSB-decreasing permutation; on it \(z/c = \Omega(\log n)\) (§3.1 and Cor. 15). The authors give the family no name; Bille et al. 2026 refer to it as the bit-reversal block family.</p>
+  <h2 id="separates">Separates</h2>
+  <p><a href="../edges/c-z.html">\(c = o(z)\)</a></p>
+  <h2 id="values">Growth of each measure</h2>
+  <p class="kind-desc">How each measure grows with the length \(n\) on this family, and where each bound comes from. A chain such as \(\delta \to \gamma \to s\) runs along solid arrows of the figure, from the smaller measure to the larger. Where one source accounts for both bounds, it spans both columns. The Kind column says which of five kinds each entry is: <em>stated</em> (1); <em>derived</em> (16); <em>not determined</em> (1). They are explained on <a href="../families.html#family-values">the overview of the families</a>.</p>
+  <div class="table-scroll">
+  <table class="bounds fam-sources">
+    <caption class="sr-only">Growth of each measure on The strings B_ρ of Shibata and Fujie, with the source of each bound</caption>
+    <thead><tr><th>Measure</th><th>Growth</th><th>Kind</th><th>Lower bound from</th><th>Upper bound from</th></tr></thead>
+    <tbody>
+      <tr id="v-sf-rho-delta"><td><a href="../nodes/delta.html">\(\delta\)</a></td><td class="fam-growth">\(\Theta(\sqrt n)\)</td><td class="fam-kind fam-kind--derived">derived</td><td><span class="fam-tag">From the definition, not from a paper.</span> <span class="fam-how">Immediate: the \(m-1\) separators \(\$_x\) are distinct symbols, and \(\delta\) is at least the number of distinct symbols; \(n = m^2 - 1\).</span></td><td>From \(c\), along \(\delta \to \gamma \to s \to b \to c\)</td></tr>
+      <tr id="v-sf-rho-nu"><td><a href="../nodes/nu.html">\(\nu\)</a></td><td class="fam-growth">\(O(\sqrt n)\)</td><td class="fam-kind fam-kind--derived">derived</td><td><span class="fam-none">—</span></td><td>From \(c\), along \(\nu \to b \to c\)</td></tr>
+      <tr id="v-sf-rho-gamma"><td><a href="../nodes/gamma.html">\(\gamma\)</a></td><td class="fam-growth">\(\Theta(\sqrt n)\)</td><td class="fam-kind fam-kind--derived">derived</td><td>From \(\delta\), along \(\delta \to \gamma\)</td><td>From \(c\), along \(\gamma \to s \to b \to c\)</td></tr>
+      <tr id="v-sf-rho-s"><td><a href="../nodes/s.html">\(s\)</a></td><td class="fam-growth">\(\Theta(\sqrt n)\)</td><td class="fam-kind fam-kind--derived">derived</td><td>From \(\delta\), along \(\delta \to \gamma \to s\)</td><td>From \(c\), along \(s \to b \to c\)</td></tr>
+      <tr id="v-sf-rho-b"><td><a href="../nodes/b.html">\(b\)</a></td><td class="fam-growth">\(\Theta(\sqrt n)\)</td><td class="fam-kind fam-kind--derived">derived</td><td>From \(\delta\), along \(\delta \to \gamma \to s \to b\)</td><td>From \(c\), along \(b \to c\)</td></tr>
+      <tr id="v-sf-rho-rB"><td><a href="../nodes/rB.html">\(r_B\)</a></td><td class="fam-growth">\(\Omega(\sqrt n)\)</td><td class="fam-kind fam-kind--derived">derived</td><td>From \(\delta\), along \(\delta \to \gamma \to s \to b \to r_B\)</td><td><span class="fam-none">only \(O(n)\), which holds for every string</span></td></tr>
+      <tr id="v-sf-rho-chi"><td><a href="../nodes/chi.html">\(\chi\)</a></td><td class="fam-growth">\(\Omega(\sqrt n)\)</td><td class="fam-kind fam-kind--derived">derived</td><td>From \(\delta\), along \(\delta \to \gamma \to s \to \chi\)</td><td><span class="fam-none">only \(O(n)\), which holds for every string</span></td></tr>
+      <tr id="v-sf-rho-c"><td><a href="../nodes/c.html">\(c\)</a></td><td class="fam-growth">\(\Theta(\sqrt n)\)</td><td class="fam-kind fam-kind--derived">derived</td><td>From \(\delta\), along \(\delta \to \gamma \to s \to b \to c\)</td><td><span class="fam-tag">Assembled here; no paper states it. From</span> <span style="white-space:nowrap"><a href="#ref1">[1]</a> —</span> Thm. 13: the reverse of \(B_\rho\) has \(z = O(m)\) <span class="fam-how">Reversing a collage system costs nothing and \(c = O(z)\), so \(c(B_\rho) = O(m) = O(\sqrt n)\). Table 1 of the paper relies on this in pairing \(z(B_\rho)\) with \(c(B_\rho)\) for Cor. 15.</span></td></tr>
+      <tr id="v-sf-rho-v"><td><a href="../nodes/v.html">\(v\)</a></td><td class="fam-growth">\(\Omega(\sqrt n)\)</td><td class="fam-kind fam-kind--derived">derived</td><td>From \(\delta\), along \(\delta \to \gamma \to s \to b \to v\)</td><td><span class="fam-none">only \(O(n)\), which holds for every string</span></td></tr>
+      <tr id="v-sf-rho-z"><td><a href="../nodes/z.html">\(z\)</a></td><td class="fam-growth">\(\Omega(\sqrt n\log n)\)</td><td class="fam-kind fam-kind--paper">stated</td><td><span style="white-space:nowrap"><a href="#ref1">[1]</a> —</span> Thm. 9: \(z(B_\rho) \ge m\alpha/8\), where \(n = m^2-1\) and \(\alpha = \log_2 m\)</td><td><span class="fam-none">only \(O(n)\), which holds for every string</span></td></tr>
+      <tr id="v-sf-rho-ell"><td><a href="../nodes/ell.html">\(\ell\)</a></td><td class="fam-growth"><span class="fam-none">—</span></td><td class="fam-kind fam-kind--open">not determined</td><td colspan="2"><span class="fam-none">nothing beyond \(O(n)\)</span></td></tr>
+      <tr id="v-sf-rho-zno"><td><a href="../nodes/zno.html">\(z_{no}\)</a></td><td class="fam-growth">\(\Omega(\sqrt n\log n)\)</td><td class="fam-kind fam-kind--derived">derived</td><td>From \(z\), along \(z \to z_{no}\)</td><td><span class="fam-none">only \(O(n)\), which holds for every string</span></td></tr>
+      <tr id="v-sf-rho-r"><td><a href="../nodes/r.html">\(r\)</a></td><td class="fam-growth">\(\Omega(\sqrt n)\)</td><td class="fam-kind fam-kind--derived">derived</td><td>From \(\delta\), along \(\delta \to \gamma \to s \to \chi \to r\)</td><td><span class="fam-none">only \(O(n)\), which holds for every string</span></td></tr>
+      <tr id="v-sf-rho-zend"><td><a href="../nodes/zend.html">\(z_{end}\)</a></td><td class="fam-growth">\(\Omega(\sqrt n\log n)\)</td><td class="fam-kind fam-kind--derived">derived</td><td>From \(z\), along \(z \to z_{no} \to z_{end}\)</td><td><span class="fam-none">only \(O(n)\), which holds for every string</span></td></tr>
+      <tr id="v-sf-rho-grl"><td><a href="../nodes/grl.html">\(g_{rl}\)</a></td><td class="fam-growth">\(\Omega(\sqrt n\log n)\)</td><td class="fam-kind fam-kind--derived">derived</td><td>From \(z\), along \(z \to g_{rl}\)</td><td><span class="fam-none">only \(O(n)\), which holds for every string</span></td></tr>
+      <tr id="v-sf-rho-ze"><td><a href="../nodes/ze.html">\(z_e\)</a></td><td class="fam-growth">\(\Omega(\sqrt n\log n)\)</td><td class="fam-kind fam-kind--derived">derived</td><td>From \(z\), along \(z \to z_{no} \to z_{end} \to z_e\)</td><td><span class="fam-none">only \(O(n)\), which holds for every string</span></td></tr>
+      <tr id="v-sf-rho-g"><td><a href="../nodes/g.html">\(g\)</a></td><td class="fam-growth">\(\Omega(\sqrt n\log n)\)</td><td class="fam-kind fam-kind--derived">derived</td><td>From \(z\), along \(z \to g_{rl} \to g\)</td><td><span class="fam-none">only \(O(n)\), which holds for every string</span></td></tr>
+      <tr id="v-sf-rho-e"><td><a href="../nodes/e.html">\(e\)</a></td><td class="fam-growth">\(\Omega(\sqrt n\log n)\)</td><td class="fam-kind fam-kind--derived">derived</td><td>From \(z\), along \(z \to g_{rl} \to g \to e\)</td><td><span class="fam-none">only \(O(n)\), which holds for every string</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>References</h2>
+  <ol class="refs">
+    <li id="ref1">Hiroki Shibata, Yuto Fujie. <em>Sensitivity and Size Relationships of the Lempel–Ziv Factorization</em>. arXiv preprint, 2026. <a href="https://doi.org/10.48550/arXiv.2608.03351">doi:10.48550/arXiv.2608.03351</a><span style="display:block;color:#5c5852;font-size:.88em">Theorem numbers cited here follow arXiv v3 (8 Oct 2026); v1 numbers them differently.</span></li>
+  </ol>
+
+  <p style="margin-top:1.6rem"><a class="backlink" href="../index.html">Back to visualization</a></p>
+
+</article>
+
+</body>
+</html>

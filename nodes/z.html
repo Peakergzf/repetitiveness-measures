@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>z — size of the Lempel–Ziv parse</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="../math.js"></script>
+</head>
+<body>
+<article class="prose" data-generated="true">
+
+  <a class="backlink" href="../index.html">Back to visualization</a>
+
+  <h1>\(z\) — size of the Lempel–Ziv parse</h1>
+
+  <div class="table-scroll">
+  <table class="bounds bounds--detail">
+    <caption class="sr-only">Claims about this measure, with their sources</caption>
+    <thead class="sr-only"><tr><th>Claim</th><th>Statement</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td><a class="prov prov--primary" href="../claims/definition.html" title="Every claim of this kind">Definition</a></td><td>\(S[1..n]\) is parsed left to right: the phrase that starts at position \(i\) is the longest prefix \(S[i..j]\) of \(S[i..n]\) that appears starting to the left of \(i\), or the explicit symbol \(S[i]\) if there is none. \(z = z(S)\) is the number of phrases into which \(S\) is parsed.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref1">[1]</a> —</span> §3.2.2 · <span style="white-space:nowrap"><a href="#ref2">[2]</a></span></td></tr>
+      <tr><td><a class="prov prov--primary" href="../claims/introduced.html" title="Every claim of this kind">Introduced by</a></td><td>Lempel and Ziv.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref2">[2]</a></span> · <span style="white-space:nowrap"><a href="#ref3">[3]</a></span></td></tr>
+      <tr><td><a class="prov prov--status" href="../claims/reachable.html" title="Every claim of this kind">Reachability</a></td><td>Reachable: the triplet encoding stores the string in \(O(z\log n)\) bits, i.e. \(O(z)\) words.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref3">[3]</a></span></td></tr>
+      <tr><td><a class="prov prov--open" href="../claims/open.html" title="Every claim of this kind">Open</a></td><td>No efficient access or indexed search is known within \(O(z)\) space.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref1">[1]</a> —</span> Fig. 9</td></tr>
+      <tr><td><a class="prov prov--primary" href="../claims/compute.html" title="Every claim of this kind">Computing it</a></td><td>The parse can be built in \(O(n)\) time.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref4">[4]</a></span> · <span style="white-space:nowrap"><a href="#ref5">[5]</a></span></td></tr>
+      <tr><td><a class="prov prov--status" href="../claims/sensitivity-edit.html" title="Every claim of this kind">Sensitivity to edits</a></td><td><table class="sens"><thead><tr><th></th><th scope="col">substitution</th><th scope="col">insertion</th><th scope="col">deletion</th></tr></thead><tbody><tr><th scope="row">multiplicative</th><td>3</td><td>2</td><td>3</td></tr><tr><th scope="row">additive, in \(n\)</th><td>\(\Theta(n^{2/3})\)</td><td>\(\Theta(n^{2/3})\)</td><td>\(\Theta(n^{2/3})\)</td></tr></tbody></table>Multiplicative bounds are tight. If every phrase ends with an explicit character, the multiplicative sensitivity is 2 for all three.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref6">[6]</a> —</span> Thms. 20 and 21; Thms. 15 and 17 for the other variant · <span style="white-space:nowrap"><a href="#ref7">[7]</a> —</span> Thms. 5.1 and 5.2</td></tr>
+      <tr><td><a class="prov prov--status" href="../claims/sensitivity.html" title="Every claim of this kind">Sensitivity to reversal</a></td><td><table class="sens"><tbody><tr><th scope="row">multiplicative</th><td>\(\Theta(\log n)\)</td></tr><tr><th scope="row">additive</th><td>\(\Theta(n)\)</td></tr></tbody></table>The upper bound follows from \(\gamma \le z = O(\gamma\log n)\) with \(\gamma\) invariant; the lower bound supersedes an earlier \(3 - o(1)\). A family has \(z(w^R) - z(w) = (n+2)/6 - 1\).</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref8">[8]</a> —</span> Thms. 9, 13 and 14 · <span style="white-space:nowrap"><a href="#ref9">[9]</a> —</span> Table 1 and Props. 21 and 25 · <span style="white-space:nowrap"><a href="#ref10">[10]</a></span></td></tr>
+      <tr><td><a class="prov prov--status" href="../claims/sensitivity-op.html" title="Every claim of this kind">Sensitivity, other operations</a></td><td>Under morphisms: the Lempel-Ziv complexity of fixed points of morphisms was characterised well before sensitivity was named as such.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref11">[11]</a></span></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>References</h2>
+  <ol class="refs">
+    <li id="ref1">Gonzalo Navarro. <em>Indexing Highly Repetitive String Collections, Part I: Repetitiveness Measures</em>. ACM Computing Surveys 54(2), article 29, 2022. <a href="https://doi.org/10.1145/3434399">doi:10.1145/3434399</a><span style="display:block;color:#5c5852;font-size:.88em">Section and figure numbers cited here follow the combined arXiv version, arXiv:2004.02781.</span></li>
+    <li id="ref2">Abraham Lempel, Jacob Ziv. <em>On the Complexity of Finite Sequences</em>. IEEE Transactions on Information Theory 22(1), 75–81, 1976. <a href="https://doi.org/10.1109/TIT.1976.1055501">doi:10.1109/TIT.1976.1055501</a></li>
+    <li id="ref3">Jacob Ziv, Abraham Lempel. <em>A Universal Algorithm for Sequential Data Compression</em>. IEEE Transactions on Information Theory 23(3), 337–343, 1977. <a href="https://doi.org/10.1109/TIT.1977.1055714">doi:10.1109/TIT.1977.1055714</a></li>
+    <li id="ref4">Michael Rodeh, Vaughan R. Pratt, Shimon Even. <em>Linear Algorithm for Data Compression via String Matching</em>. Journal of the ACM 28(1), 16–24, 1981. <a href="https://doi.org/10.1145/322234.322237">doi:10.1145/322234.322237</a></li>
+    <li id="ref5">James A. Storer, Thomas G. Szymanski. <em>Data Compression via Textual Substitution</em>. Journal of the ACM 29(4), 928–951, 1982. <a href="https://doi.org/10.1145/322344.322346">doi:10.1145/322344.322346</a></li>
+    <li id="ref6">Tooru Akagi, Mitsuru Funakoshi, Shunsuke Inenaga. <em>Sensitivity of string compressors and repetitiveness measures</em>. Information and Computation 291, article 104999, 2023. <a href="https://doi.org/10.1016/j.ic.2022.104999">doi:10.1016/j.ic.2022.104999</a><span style="display:block;color:#5c5852;font-size:.88em">Introduced the term sensitivity for the asymptotic change in a measure under a string operation. Theorem numbers cited here follow arXiv:2107.08615v6.</span></li>
+    <li id="ref7">Yuto Fujie, Hiroki Shibata, Yuto Nakashima, Shunsuke Inenaga. <em>Tight Additive Sensitivity on LZ-Style Compressors and String Attractors</em>. SPIRE 2025, LNCS, 109–123, 2025. <a href="https://doi.org/10.1007/978-3-032-05228-5_10">doi:10.1007/978-3-032-05228-5_10</a><span style="display:block;color:#5c5852;font-size:.88em">Theorem numbers cited here follow arXiv:2506.22778v1.</span></li>
+    <li id="ref8">Hiroki Shibata, Yuto Fujie. <em>Sensitivity and Size Relationships of the Lempel–Ziv Factorization</em>. arXiv preprint, 2026. <a href="https://doi.org/10.48550/arXiv.2608.03351">doi:10.48550/arXiv.2608.03351</a><span style="display:block;color:#5c5852;font-size:.88em">Theorem numbers cited here follow arXiv v3 (8 Oct 2026); v1 numbers them differently.</span></li>
+    <li id="ref9">Hideo Bannai, Yuto Fujie, Peaker Guo, Shunsuke Inenaga, Yuto Nakashima, Simon J. Puglisi, Cristian Urbina. <em>Sensitivity of Repetitiveness Measures to String Reversal</em>. CPM 2026, LIPIcs 369, pages 17:1-17:18, 2026. <a href="https://doi.org/10.4230/LIPIcs.CPM.2026.17">doi:10.4230/LIPIcs.CPM.2026.17</a><span style="display:block;color:#5c5852;font-size:.88em">Table 1 summarises the multiplicative and additive sensitivity of every measure below. Full version: arXiv:2602.14385.</span></li>
+    <li id="ref10">Sorin Constantinescu. <em>On the complexity of strings</em>. PhD thesis, University of Western Ontario, 2008. no DOI</li>
+    <li id="ref11">Sorin Constantinescu, Lucian Ilie. <em>The Lempel-Ziv Complexity of Fixed Points of Morphisms</em>. MFCS 2006, LNCS 4162, pages 280-291, 2006. <a href="https://doi.org/10.1007/11821069_25">doi:10.1007/11821069_25</a></li>
+  </ol>
+
+  <p style="margin-top:1.6rem"><a class="backlink" href="../index.html">Back to visualization</a></p>
+
+</article>
+
+</body>
+</html>

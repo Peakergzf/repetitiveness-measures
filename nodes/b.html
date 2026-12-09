@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>b — smallest bidirectional macro scheme</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="../math.js"></script>
+</head>
+<body>
+<article class="prose" data-generated="true">
+
+  <a class="backlink" href="../index.html">Back to visualization</a>
+
+  <h1>\(b\) — smallest bidirectional macro scheme</h1>
+
+  <div class="table-scroll">
+  <table class="bounds bounds--detail">
+    <caption class="sr-only">Claims about this measure, with their sources</caption>
+    <thead class="sr-only"><tr><th>Claim</th><th>Statement</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td><a class="prov prov--primary" href="../claims/definition.html" title="Every claim of this kind">Definition</a></td><td>A bidirectional macro scheme is a parse of \(S[1..n]\) in which a phrase is either a substring that appears elsewhere or an explicit symbol, and sources may be to the left or to the right of their phrases, as long as every symbol can eventually be decoded by following the dependencies between phrases and sources. \(b = b(S)\) is the minimum number of phrases of a bidirectional macro scheme for \(S[1..n]\).</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref1">[1]</a> —</span> §3.3 · <span style="white-space:nowrap"><a href="#ref2">[2]</a></span></td></tr>
+      <tr><td><a class="prov prov--primary" href="../claims/introduced.html" title="Every claim of this kind">Introduced by</a></td><td>Storer and Szymanski.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref2">[2]</a></span></td></tr>
+      <tr><td><a class="prov prov--status" href="../claims/reachable.html" title="Every claim of this kind">Reachability</a></td><td>Reachable by definition — the scheme itself is an \(O(b)\)-space encoding of the string.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref2">[2]</a></span></td></tr>
+      <tr><td><a class="prov prov--open" href="../claims/open.html" title="Every claim of this kind">Open</a></td><td>No efficient access or indexed search is known within \(O(b)\) space.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref1">[1]</a> —</span> Fig. 9</td></tr>
+      <tr><td><a class="prov prov--primary" href="../claims/compute.html" title="Every claim of this kind">Computing it</a></td><td>NP-hard to find the smallest bidirectional macro scheme.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref3">[3]</a></span></td></tr>
+      <tr><td><a class="prov prov--status" href="../claims/sensitivity-edit.html" title="Every claim of this kind">Sensitivity to edits</a></td><td><table class="sens"><thead><tr><th></th><th scope="col">substitution</th><th scope="col">insertion</th><th scope="col">deletion</th></tr></thead><tbody><tr><th scope="row">multiplicative</th><td>2</td><td>2</td><td>1.5 to 2</td></tr><tr><th scope="row">additive, in \(b\)</th><td>\(b/2 - 1\) to \(b + 2\)</td><td>\(b/2 - 1\) to \(b\)</td><td>\(b/2 - 3\) to \(b + 1\)</td></tr><tr><th scope="row">additive, in \(n\)</th><td>\(\Theta(\sqrt n)\)</td><td>\(\Theta(\sqrt n)\)</td><td>\(\Theta(\sqrt n)\)</td></tr></tbody></table></td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref4">[4]</a> —</span> Thms. 9–11 · <span style="white-space:nowrap"><a href="#ref5">[5]</a> —</span> Thms. 4.1 and 4.2</td></tr>
+      <tr><td><a class="prov prov--status" href="../claims/sensitivity.html" title="Every claim of this kind">Sensitivity to reversal</a></td><td>Invariant: \(b(w^R) = b(w)\).</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref6">[6]</a> —</span> §1 and Table 1</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>References</h2>
+  <ol class="refs">
+    <li id="ref1">Gonzalo Navarro. <em>Indexing Highly Repetitive String Collections, Part I: Repetitiveness Measures</em>. ACM Computing Surveys 54(2), article 29, 2022. <a href="https://doi.org/10.1145/3434399">doi:10.1145/3434399</a><span style="display:block;color:#5c5852;font-size:.88em">Section and figure numbers cited here follow the combined arXiv version, arXiv:2004.02781.</span></li>
+    <li id="ref2">James A. Storer, Thomas G. Szymanski. <em>Data Compression via Textual Substitution</em>. Journal of the ACM 29(4), 928–951, 1982. <a href="https://doi.org/10.1145/322344.322346">doi:10.1145/322344.322346</a></li>
+    <li id="ref3">John K. Gallant. <em>String Compression Algorithms</em>. Ph.D. thesis, Princeton University, 1982. no DOI</li>
+    <li id="ref4">Tooru Akagi, Mitsuru Funakoshi, Shunsuke Inenaga. <em>Sensitivity of string compressors and repetitiveness measures</em>. Information and Computation 291, article 104999, 2023. <a href="https://doi.org/10.1016/j.ic.2022.104999">doi:10.1016/j.ic.2022.104999</a><span style="display:block;color:#5c5852;font-size:.88em">Introduced the term sensitivity for the asymptotic change in a measure under a string operation. Theorem numbers cited here follow arXiv:2107.08615v6.</span></li>
+    <li id="ref5">Yuto Fujie, Hiroki Shibata, Yuto Nakashima, Shunsuke Inenaga. <em>Tight Additive Sensitivity on LZ-Style Compressors and String Attractors</em>. SPIRE 2025, LNCS, 109–123, 2025. <a href="https://doi.org/10.1007/978-3-032-05228-5_10">doi:10.1007/978-3-032-05228-5_10</a><span style="display:block;color:#5c5852;font-size:.88em">Theorem numbers cited here follow arXiv:2506.22778v1.</span></li>
+    <li id="ref6">Hideo Bannai, Yuto Fujie, Peaker Guo, Shunsuke Inenaga, Yuto Nakashima, Simon J. Puglisi, Cristian Urbina. <em>Sensitivity of Repetitiveness Measures to String Reversal</em>. CPM 2026, LIPIcs 369, pages 17:1-17:18, 2026. <a href="https://doi.org/10.4230/LIPIcs.CPM.2026.17">doi:10.4230/LIPIcs.CPM.2026.17</a><span style="display:block;color:#5c5852;font-size:.88em">Table 1 summarises the multiplicative and additive sensitivity of every measure below. Full version: arXiv:2602.14385.</span></li>
+  </ol>
+
+  <p style="margin-top:1.6rem"><a class="backlink" href="../index.html">Back to visualization</a></p>
+
+</article>
+
+</body>
+</html>

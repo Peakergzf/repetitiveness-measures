@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The edge b -&gt; v</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="../math.js"></script>
+</head>
+<body>
+<article class="prose" data-generated="true">
+
+  <a class="backlink" href="../index.html">Back to visualization</a>
+
+  <h1>The edge \(b \to v\)</h1>
+  <p class="subtitle">\(b = O(v)\).</p>
+
+  <div class="table-scroll">
+  <table class="bounds bounds--detail">
+    <caption class="sr-only">Claims about this edge, with their sources</caption>
+    <thead class="sr-only"><tr><th>Claim</th><th>Statement</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td><a class="prov prov--primary" href="../claims/bound.html" title="Every claim of this kind">Establishes the bound</a></td><td>Immediate: the lex-parse is itself a bidirectional macro scheme, so \(b\) never exceeds \(v\).</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref1">[1]</a> —</span> Lems. 14 and 25</td></tr>
+      <tr><td><a class="prov prov--primary" href="../claims/separation.html" title="Every claim of this kind">Separation</a></td><td>\(v = \Theta(\log n)\) on the <a href="../families/fib-odd.html">odd Fibonacci words</a>, where \(b = O(1)\); hence \(v = \Omega(b\log n)\).</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref1">[1]</a> —</span> Thm. 28, with Lem. 35 for the bound on b · <span style="white-space:nowrap"><a href="#ref2">[2]</a> —</span> Thm. 19</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>References</h2>
+  <ol class="refs">
+    <li id="ref1">Gonzalo Navarro, Carlos Ochoa, Nicola Prezza. <em>On the Approximation Ratio of Ordered Parsings</em>. IEEE Transactions on Information Theory 67(2), 1008–1026, 2021. <a href="https://doi.org/10.1109/TIT.2020.3042746">doi:10.1109/TIT.2020.3042746</a><span style="display:block;color:#5c5852;font-size:.88em">Theorem and lemma numbers cited here follow the journal version; in the latest arXiv version, 1803.09517v2, each is two lower.</span></li>
+    <li id="ref2">Yuto Nakashima, Dominik Köppl, Mitsuru Funakoshi, Shunsuke Inenaga, Hideo Bannai. <em>Edit and alphabet-ordering sensitivity of lex-parse</em>. MFCS 2024, LIPIcs 306, pages 75:1-75:15, 2024. <a href="https://doi.org/10.4230/LIPIcs.MFCS.2024.75">doi:10.4230/LIPIcs.MFCS.2024.75</a></li>
+  </ol>
+
+  <p style="margin-top:1.6rem"><a class="backlink" href="../index.html">Back to visualization</a></p>
+
+</article>
+
+</body>
+</html>

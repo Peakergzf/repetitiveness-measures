@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>n Hk / log n — kth order empirical entropy (derived upper bound)</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="../math.js"></script>
+</head>
+<body>
+<article class="prose" data-generated="true">
+
+  <a class="backlink" href="../index.html">Back to visualization</a>
+
+  <h1>\(n H_k / \log n\) — kth order empirical entropy (derived upper bound)</h1>
+  <p class="subtitle">The classical statistical compressibility bound, expressed in words of \(\log n\) bits.</p>
+
+  <div class="table-scroll">
+  <table class="bounds bounds--detail">
+    <caption class="sr-only">Claims about this measure, with their sources</caption>
+    <thead class="sr-only"><tr><th>Claim</th><th>Statement</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td><a class="prov prov--primary" href="../claims/introduced.html" title="Every claim of this kind">Introduced by</a></td><td>Empirical entropy of individual strings, in the form used to analyse the BWT. Empirical entropy was already in use before, in analyses of Lempel–Ziv.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref1">[1]</a></span> · <span style="white-space:nowrap"><a href="#ref2">[2]</a> —</span> §3.2.4</td></tr>
+      <tr><td><a class="prov prov--status" href="../claims/reachable.html" title="Every claim of this kind">Reachability</a></td><td>Reached by grammar compression: an irreducible grammar is encoded in \(nH_k + o(n\log\sigma)\) bits for every \(k = o(\log_\sigma n)\).</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref3">[3]</a></span> · <span style="white-space:nowrap"><a href="#ref4">[4]</a> —</span> Thm. 1</td></tr>
+      <tr><td><a class="prov prov--status" href="../claims/access.html" title="Every claim of this kind">Access, indexed search</a></td><td>Yes, efficient access and indexed search within \(O(n H_k / \log n)\) space: <a href="../nodes/g.html">\(g\)</a> has it, and \(g = O(n H_k / \log n)\).</td><td style="min-width:11rem"><span class="muted">follows from <a href="../edges/g-nHk.html">the edge</a></span></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>References</h2>
+  <ol class="refs">
+    <li id="ref1">Giovanni Manzini. <em>An Analysis of the Burrows—Wheeler Transform</em>. Journal of the ACM 48(3), 407–430, 2001. <a href="https://doi.org/10.1145/382780.382782">doi:10.1145/382780.382782</a></li>
+    <li id="ref2">Gonzalo Navarro. <em>Indexing Highly Repetitive String Collections, Part I: Repetitiveness Measures</em>. ACM Computing Surveys 54(2), article 29, 2022. <a href="https://doi.org/10.1145/3434399">doi:10.1145/3434399</a><span style="display:block;color:#5c5852;font-size:.88em">Section and figure numbers cited here follow the combined arXiv version, arXiv:2004.02781.</span></li>
+    <li id="ref3">John C. Kieffer, En-Hui Yang. <em>Grammar-Based Codes: A New Class of Universal Lossless Source Codes</em>. IEEE Transactions on Information Theory 46(3), 737–754, 2000. <a href="https://doi.org/10.1109/18.841160">doi:10.1109/18.841160</a></li>
+    <li id="ref4">Carlos Ochoa, Gonzalo Navarro. <em>RePair and All Irreducible Grammars Are Upper Bounded by High-Order Empirical Entropy</em>. IEEE Transactions on Information Theory 65(5), 3160–3164, 2019. <a href="https://doi.org/10.1109/TIT.2018.2871452">doi:10.1109/TIT.2018.2871452</a></li>
+  </ol>
+
+  <p style="margin-top:1.6rem"><a class="backlink" href="../index.html">Back to visualization</a></p>
+
+</article>
+
+</body>
+</html>

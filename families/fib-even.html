@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Even Fibonacci words</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="../math.js"></script>
+</head>
+<body>
+<article class="prose" data-generated="true">
+
+  <a class="backlink" href="../index.html">Back to visualization</a>
+
+  <h1>Even Fibonacci words</h1>
+  <p class="subtitle"><span class="fk-swatch" style="border-top-color:#008a17" aria-hidden="true"></span> Fibonacci words · One of the <a href="../families.html">separating families</a> of the figure.</p>
+
+  <h2 id="definition">Definition</h2>
+  <p>The Fibonacci words \(F_k\) with \(k\) even, where \(F_1 = b\), \(F_2 = a\), \(F_k = F_{k-1}F_{k-2}\) and \(a &lt; b\), the indexing of Navarro, Ochoa and Prezza and of Navarro's survey; both call these the even Fibonacci words. \(r\), \(v\) and \(\chi\) are taken on \(F_k\$\). Badkobeh et al. and the BBWT survey start from \(F_0 = b\), \(F_1 = a\) and call these the Fibonacci words of odd order.</p>
+  <h2 id="separates">Separates</h2>
+  <p><a href="../edges/b-c.html">\(b = o(c)\)</a>, <a href="../edges/b-rB.html">\(b = o(r_B)\)</a>, <a href="../edges/r-rB.html">\(r = o(r_B)\)</a>, <a href="../edges/v-grl.html">\(v = o(g_{rl})\)</a>, <a href="../edges/z-v.html">\(v = o(z)\)</a>, <a href="../edges/r-c.html">\(r = o(c)\)</a></p>
+  <h2 id="values">Growth of each measure</h2>
+  <p class="kind-desc">How each measure grows with the length \(n\) on this family, and where each bound comes from. A chain such as \(\delta \to \gamma \to s\) runs along solid arrows of the figure, from the smaller measure to the larger. Where one source accounts for both bounds, it spans both columns. The Kind column says which of five kinds each entry is: <em>stated</em> (9); <em>from the definition</em> (1); <em>derived</em> (8). They are explained on <a href="../families.html#family-values">the overview of the families</a>.</p>
+  <div class="table-scroll">
+  <table class="bounds fam-sources">
+    <caption class="sr-only">Growth of each measure on Even Fibonacci words, with the source of each bound</caption>
+    <thead><tr><th>Measure</th><th>Growth</th><th>Kind</th><th>Lower bound from</th><th>Upper bound from</th></tr></thead>
+    <tbody>
+      <tr id="v-fib-even-delta"><td><a href="../nodes/delta.html">\(\delta\)</a></td><td class="fam-growth">\(\Theta(1)\)</td><td class="fam-kind fam-kind--derived">derived</td><td colspan="2">From \(b\), along \(\delta \to \gamma \to s \to b\)</td></tr>
+      <tr id="v-fib-even-nu"><td><a href="../nodes/nu.html">\(\nu\)</a></td><td class="fam-growth">\(\Theta(1)\)</td><td class="fam-kind fam-kind--derived">derived</td><td colspan="2">From \(b\), along \(\nu \to b\)</td></tr>
+      <tr id="v-fib-even-gamma"><td><a href="../nodes/gamma.html">\(\gamma\)</a></td><td class="fam-growth">\(\Theta(1)\)</td><td class="fam-kind fam-kind--derived">derived</td><td colspan="2">From \(b\), along \(\gamma \to s \to b\)</td></tr>
+      <tr id="v-fib-even-s"><td><a href="../nodes/s.html">\(s\)</a></td><td class="fam-growth">\(\Theta(1)\)</td><td class="fam-kind fam-kind--derived">derived</td><td colspan="2">From \(b\), along \(s \to b\)</td></tr>
+      <tr id="v-fib-even-b"><td><a href="../nodes/b.html">\(b\)</a></td><td class="fam-growth">\(\Theta(1)\)</td><td class="fam-kind fam-kind--paper">stated</td><td colspan="2"><span style="white-space:nowrap"><a href="#ref1">[1]</a> —</span> Lem. 35: \(b \le 4\) on every Fibonacci word · <span style="white-space:nowrap"><a href="#ref2">[2]</a> —</span> §3.3</td></tr>
+      <tr id="v-fib-even-rB"><td><a href="../nodes/rB.html">\(r_B\)</a></td><td class="fam-growth">\(\Theta(\log n)\)</td><td class="fam-kind fam-kind--paper">stated</td><td colspan="2"><span style="white-space:nowrap"><a href="#ref3">[3]</a> —</span> §5.4, Thm. 17, which states \(\Theta(\log n)\) · <span style="white-space:nowrap"><a href="#ref4">[4]</a> —</span> Thm. 2, which proves \(\Omega(\log n)\) <span class="fam-how">Both index from \(F_0 = b\), \(F_1 = a\) and call these the Fibonacci words of odd order.</span></td></tr>
+      <tr id="v-fib-even-chi"><td><a href="../nodes/chi.html">\(\chi\)</a></td><td class="fam-growth">\(\Theta(1)\)</td><td class="fam-kind fam-kind--paper">stated</td><td colspan="2"><span style="white-space:nowrap"><a href="#ref5">[5]</a> —</span> Lem. 16: a suffixient set of size at most 4 for \(F_k\$\)</td></tr>
+      <tr id="v-fib-even-c"><td><a href="../nodes/c.html">\(c\)</a></td><td class="fam-growth">\(\Theta(\log n)\)</td><td class="fam-kind fam-kind--paper">stated</td><td colspan="2"><span style="white-space:nowrap"><a href="#ref2">[2]</a> —</span> §3.5, for internal collage systems · <span style="white-space:nowrap"><a href="#ref1">[1]</a> —</span> proof of Thm. 32 for \(\Omega(\log n)\); Thm. 30, \(c \le 4z\), for \(O(\log n)\)</td></tr>
+      <tr id="v-fib-even-v"><td><a href="../nodes/v.html">\(v\)</a></td><td class="fam-growth">\(\Theta(1)\)</td><td class="fam-kind fam-kind--paper">stated</td><td colspan="2"><span style="white-space:nowrap"><a href="#ref1">[1]</a> —</span> proof of Thm. 28, from Thm. 11 and \(v \le 2r\) (Thm. 26)</td></tr>
+      <tr id="v-fib-even-z"><td><a href="../nodes/z.html">\(z\)</a></td><td class="fam-growth">\(\Theta(\log n)\)</td><td class="fam-kind fam-kind--paper">stated</td><td colspan="2"><span style="white-space:nowrap"><a href="#ref1">[1]</a> —</span> proof of Thm. 11, for every Fibonacci word · <span style="white-space:nowrap"><a href="#ref2">[2]</a> —</span> §3.3</td></tr>
+      <tr id="v-fib-even-ell"><td><a href="../nodes/ell.html">\(\ell\)</a></td><td class="fam-growth">\(\Theta(1)\)</td><td class="fam-kind fam-kind--direct">from the definition</td><td colspan="2"><span class="fam-tag">From the definition, not from a paper.</span> <span class="fam-how">Immediate: \(F_k = \varphi^{k-2}(a)\) for the morphism \(\varphi(a) = ab\), \(\varphi(b) = a\), which is an L-system of constant size.</span></td></tr>
+      <tr id="v-fib-even-zno"><td><a href="../nodes/zno.html">\(z_{no}\)</a></td><td class="fam-growth">\(\Theta(\log n)\)</td><td class="fam-kind fam-kind--derived">derived</td><td>From \(z\), along \(z \to z_{no}\)</td><td>From \(g\), along \(z_{no} \to z_{end} \to g\)</td></tr>
+      <tr id="v-fib-even-r"><td><a href="../nodes/r.html">\(r\)</a></td><td class="fam-growth">\(\Theta(1)\)</td><td class="fam-kind fam-kind--paper">stated</td><td colspan="2"><span style="white-space:nowrap"><a href="#ref1">[1]</a> —</span> Thm. 11, with Lem. 10 for the end marker · <span style="white-space:nowrap"><a href="#ref2">[2]</a> —</span> §3.6</td></tr>
+      <tr id="v-fib-even-zend"><td><a href="../nodes/zend.html">\(z_{end}\)</a></td><td class="fam-growth">\(\Theta(\log n)\)</td><td class="fam-kind fam-kind--derived">derived</td><td>From \(z\), along \(z \to z_{no} \to z_{end}\)</td><td>From \(g\), along \(z_{end} \to g\)</td></tr>
+      <tr id="v-fib-even-grl"><td><a href="../nodes/grl.html">\(g_{rl}\)</a></td><td class="fam-growth">\(\Theta(\log n)\)</td><td class="fam-kind fam-kind--derived">derived</td><td>From \(z\), along \(z \to g_{rl}\)</td><td>From \(g\), along \(g_{rl} \to g\)</td></tr>
+      <tr id="v-fib-even-ze"><td><a href="../nodes/ze.html">\(z_e\)</a></td><td class="fam-growth">\(\Omega(\log n)\), \(O(\log^2 n)\)</td><td class="fam-kind fam-kind--derived">derived</td><td>From \(z\), along \(z \to z_{no} \to z_{end} \to z_e\)</td><td>From <a href="../edges/ze-dlog2.html">\(z_e = O(\delta\log^2(n/\delta))\)</a> with \(\delta = \Theta(1)\)</td></tr>
+      <tr id="v-fib-even-g"><td><a href="../nodes/g.html">\(g\)</a></td><td class="fam-growth">\(\Theta(\log n)\)</td><td class="fam-kind fam-kind--paper">stated</td><td colspan="2"><span style="white-space:nowrap"><a href="#ref6">[6]</a> —</span> Cor. 1: the smallest grammar of \(F_k\) has \(k\) rules <span class="fam-how">The rules \(X_k \to X_{k-1}X_{k-2}\) already give \(O(k) = O(\log n)\).</span></td></tr>
+      <tr id="v-fib-even-e"><td><a href="../nodes/e.html">\(e\)</a></td><td class="fam-growth">\(\Theta(\log n)\)</td><td class="fam-kind fam-kind--paper">stated</td><td colspan="2"><span style="white-space:nowrap"><a href="#ref7">[7]</a> —</span> §2.1, with Lem. 4 for the lower bound</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="kind-desc fam-loose"><strong>Not pinned down.</strong> \(z_e\): Not stated in any source consulted. A direct computation for \(8 \le k \le 23\) gives exactly \(k\) phrases, which would be \(\Theta(\log n)\); that is a computation, not a proof.</p>
+
+  <h2>References</h2>
+  <ol class="refs">
+    <li id="ref1">Gonzalo Navarro, Carlos Ochoa, Nicola Prezza. <em>On the Approximation Ratio of Ordered Parsings</em>. IEEE Transactions on Information Theory 67(2), 1008–1026, 2021. <a href="https://doi.org/10.1109/TIT.2020.3042746">doi:10.1109/TIT.2020.3042746</a><span style="display:block;color:#5c5852;font-size:.88em">Theorem and lemma numbers cited here follow the journal version; in the latest arXiv version, 1803.09517v2, each is two lower.</span></li>
+    <li id="ref2">Gonzalo Navarro. <em>Indexing Highly Repetitive String Collections, Part I: Repetitiveness Measures</em>. ACM Computing Surveys 54(2), article 29, 2022. <a href="https://doi.org/10.1145/3434399">doi:10.1145/3434399</a><span style="display:block;color:#5c5852;font-size:.88em">Section and figure numbers cited here follow the combined arXiv version, arXiv:2004.02781.</span></li>
+    <li id="ref3">Hideo Bannai, Dominik Köppl, Zsuzsanna Lipták. <em>A Survey of the Bijective Burrows-Wheeler Transform</em>. The Expanding World of Compressed Data: A Festschrift for Giovanni Manzini's 60th Birthday, OASIcs vol. 131, article 2, 2025. <a href="https://doi.org/10.4230/OASIcs.Manzini.2">doi:10.4230/OASIcs.Manzini.2</a><span style="display:block;color:#5c5852;font-size:.88em">Section numbers cited here follow this article.</span></li>
+    <li id="ref4">Golnaz Badkobeh, Hideo Bannai, Dominik Köppl. <em>Bijective BWT based compression schemes</em>. SPIRE 2024, LNCS 14899, pages 16-25, 2024. <a href="https://doi.org/10.1007/978-3-031-72200-4_2">doi:10.1007/978-3-031-72200-4_2</a></li>
+    <li id="ref5">Hiroto Fujimaru, Gonzalo Navarro, Giuseppe Romana, Cristian Urbina. <em>Smallest Suffixient Sets: Effectiveness, Resilience, and Calculation</em>. Theoretical Computer Science 1085, article 116184 (preprint: arXiv:2506.05638), 2026. <a href="https://doi.org/10.1016/j.tcs.2026.116184">doi:10.1016/j.tcs.2026.116184</a><span style="display:block;color:#5c5852;font-size:.88em">Lemma and corollary numbers cited here follow arXiv v7; they match v5 and v6.</span></li>
+    <li id="ref6">Takuya Mieno, Shunsuke Inenaga, Takashi Horiyama. <em>RePair Grammars Are the Smallest Grammars for Fibonacci Words</em>. CPM 2022, LIPIcs 223, 26:1–26:17, 2022. <a href="https://doi.org/10.4230/LIPIcs.CPM.2022.26">doi:10.4230/LIPIcs.CPM.2022.26</a><span style="display:block;color:#5c5852;font-size:.88em">The corollary number cited here follows arXiv:2202.08447v2.</span></li>
+    <li id="ref7">Djamal Belazzougui, Fabio Cunial, Travis Gagie, Nicola Prezza, Mathieu Raffinot. <em>Composite Repetition-Aware Data Structures</em>. CPM 2015, LNCS 9133, 26–39, 2015. <a href="https://doi.org/10.1007/978-3-319-19929-0_3">doi:10.1007/978-3-319-19929-0_3</a><span style="display:block;color:#5c5852;font-size:.88em">Theorem and section numbers cited here follow arXiv:1502.05937v2.</span></li>
+  </ol>
+
+  <p style="margin-top:1.6rem"><a class="backlink" href="../index.html">Back to visualization</a></p>
+
+</article>
+
+</body>
+</html>

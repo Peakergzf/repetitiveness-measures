@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The edge ze -&gt; n Hk / log n</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="../math.js"></script>
+</head>
+<body>
+<article class="prose" data-generated="true">
+
+  <a class="backlink" href="../index.html">Back to visualization</a>
+
+  <h1>The edge \(z_e \to n H_k / \log n\)</h1>
+  <p class="subtitle">\(z_e = O(n H_k/\log n)\).</p>
+
+  <div class="table-scroll">
+  <table class="bounds bounds--detail">
+    <caption class="sr-only">Claims about this edge, with their sources</caption>
+    <thead class="sr-only"><tr><th>Claim</th><th>Statement</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td><a class="prov prov--primary" href="../claims/bound.html" title="Every claim of this kind">Establishes the bound</a></td><td>For the original LZ-End only, in which every phrase ends with an explicit character: its output takes at most \(nH_k + o(n\log\sigma)\) bits for every \(k = o(\log_\sigma n)\). The survey states this as \(z_e\log n = O(nH_k)\).</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref1">[1]</a> —</span> Cor. 3.12 · <span style="white-space:nowrap"><a href="#ref2">[2]</a> —</span> §3.2.4</td></tr>
+      <tr><td><a class="prov prov--open" href="../claims/open.html" title="Every claim of this kind">Open</a></td><td>Whether this bound holds for the variant of \(z_e\) in this figure, whose phrases do not end with an explicit character, is open. Kreft and Navarro analysed the original LZ-End only, and Fujimaru et al. note that it is not obvious that even \(z_e = O(n/\log n)\) on binary strings carries over to this variant; that is why they prove \(z_e = o(\chi)\) directly (Lemma 18). Their proof rests on all phrases being distinct, and that lemma uses the explicit trailing character. Bille et al. 2026 relate the two conventions within a factor of 2 only for optimal parses, not for greedy ones.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref1">[1]</a> —</span> Lem. 3.8 · <span style="white-space:nowrap"><a href="#ref3">[3]</a></span> · <span style="white-space:nowrap"><a href="#ref4">[4]</a> —</span> §6.3, before Lem. 18 · <span style="white-space:nowrap"><a href="#ref5">[5]</a> —</span> Lem. 5.1</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>References</h2>
+  <ol class="refs">
+    <li id="ref1">Sebastian Kreft, Gonzalo Navarro. <em>On Compressing and Indexing Repetitive Sequences</em>. Theoretical Computer Science 483, 115–133, 2013. <a href="https://doi.org/10.1016/j.tcs.2012.02.006">doi:10.1016/j.tcs.2012.02.006</a></li>
+    <li id="ref2">Gonzalo Navarro. <em>Indexing Highly Repetitive String Collections, Part I: Repetitiveness Measures</em>. ACM Computing Surveys 54(2), article 29, 2022. <a href="https://doi.org/10.1145/3434399">doi:10.1145/3434399</a><span style="display:block;color:#5c5852;font-size:.88em">Section and figure numbers cited here follow the combined arXiv version, arXiv:2004.02781.</span></li>
+    <li id="ref3">Dominik Kempa, Barna Saha. <em>An Upper Bound and Linear-Space Queries on the LZ-End Parsing</em>. SODA 2022, 2847–2866, 2022. <a href="https://doi.org/10.1137/1.9781611977073.111">doi:10.1137/1.9781611977073.111</a></li>
+    <li id="ref4">Hiroto Fujimaru, Gonzalo Navarro, Giuseppe Romana, Cristian Urbina. <em>Smallest Suffixient Sets: Effectiveness, Resilience, and Calculation</em>. Theoretical Computer Science 1085, article 116184 (preprint: arXiv:2506.05638), 2026. <a href="https://doi.org/10.1016/j.tcs.2026.116184">doi:10.1016/j.tcs.2026.116184</a><span style="display:block;color:#5c5852;font-size:.88em">Lemma and corollary numbers cited here follow arXiv v7; they match v5 and v6.</span></li>
+    <li id="ref5">Philip Bille, Inge Li Gørtz, Rikke Jessen, Jingxun Li, Simon Rumle Tarnow, Renfei Zhou. <em>Logarithmic Separation between LZ77 and LZ-End and Grammar Compression</em>. arXiv preprint, 2026. <a href="https://doi.org/10.48550/arXiv.2610.32818">doi:10.48550/arXiv.2610.32818</a><span style="display:block;color:#5c5852;font-size:.88em">Theorem numbers cited here follow arXiv v2 (28 Oct 2026).</span></li>
+  </ol>
+
+  <p style="margin-top:1.6rem"><a class="backlink" href="../index.html">Back to visualization</a></p>
+
+</article>
+
+</body>
+</html>

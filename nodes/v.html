@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>v — size of the lexicographic parse</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="../math.js"></script>
+</head>
+<body>
+<article class="prose" data-generated="true">
+
+  <a class="backlink" href="../index.html">Back to visualization</a>
+
+  <h1>\(v\) — size of the lexicographic parse</h1>
+
+  <div class="table-scroll">
+  <table class="bounds bounds--detail">
+    <caption class="sr-only">Claims about this measure, with their sources</caption>
+    <thead class="sr-only"><tr><th>Claim</th><th>Statement</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td><a class="prov prov--primary" href="../claims/definition.html" title="Every claim of this kind">Definition</a></td><td>The lex-parse of \(T[1..n]\), with arrays \(\mathit{SA}\), \(\mathit{ISA}\) and \(\mathit{LCP}\), is the partition \(T = L_1, \ldots, L_v\) such that \(L_i = T[t_i..t_i+\ell_i-1]\), with \(t_1 = 1\), \(t_{i+1} = t_i + \ell_i\) and \(\ell_i = \mathit{LCP}[\mathit{ISA}[t_i]]\), except that if \(\ell_i = 0\) then \(\ell_i = 1\) and \(L_i\) is an explicit symbol. The other phrases are copied from \(T[s_i..s_i+\ell_i-1]\), where \(s_i = \mathit{SA}[\mathit{ISA}[t_i]-1]\).</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref1">[1]</a> —</span> Def. 11 in arXiv:1803.09517v2</td></tr>
+      <tr><td><a class="prov prov--primary" href="../claims/introduced.html" title="Every claim of this kind">Introduced by</a></td><td>Navarro, Ochoa and Prezza, among their ordered parsings.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref1">[1]</a></span></td></tr>
+      <tr><td><a class="prov prov--status" href="../claims/reachable.html" title="Every claim of this kind">Reachability</a></td><td>Reachable — the lex-parse is a bidirectional macro scheme, so it encodes the string in \(O(v)\) space.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref1">[1]</a></span></td></tr>
+      <tr><td><a class="prov prov--primary" href="../claims/compute.html" title="Every claim of this kind">Computing it</a></td><td>Computable in linear time from the longest-common-prefix array.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref1">[1]</a></span></td></tr>
+      <tr><td><a class="prov prov--status" href="../claims/sensitivity-edit.html" title="Every claim of this kind">Sensitivity to edits</a></td><td><table class="sens"><thead><tr><th></th><th scope="col">substitution</th><th scope="col">insertion</th><th scope="col">deletion</th></tr></thead><tbody><tr><th scope="row">multiplicative</th><td>\(\Theta(\log n)\)</td><td>\(\Theta(\log n)\)</td><td>\(\Theta(\log n)\)</td></tr></tbody></table>The upper bound composes \(v \ge b\) with the sensitivity of \(b\); the lower bound uses Fibonacci words.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref2">[2]</a> —</span> Thms. 4 and 5</td></tr>
+      <tr><td><a class="prov prov--status" href="../claims/sensitivity.html" title="Every claim of this kind">Sensitivity to reversal</a></td><td><table class="sens"><tbody><tr><th scope="row">multiplicative</th><td>\(\Theta(\log n)\)</td></tr><tr><th scope="row">additive</th><td>\(\Theta(n)\)</td></tr></tbody></table>The upper bound follows from \(\delta \le v = O(\delta\log n)\) with \(\delta\) invariant. A family has \(v(w^R) - v(w) = (n+2)/6 - 1\).</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref3">[3]</a> —</span> Table 1 and Props. 29 and 34 · <span style="white-space:nowrap"><a href="#ref4">[4]</a></span> · <span style="white-space:nowrap"><a href="#ref1">[1]</a></span></td></tr>
+      <tr><td><a class="prov prov--status" href="../claims/sensitivity-op.html" title="Every claim of this kind">Sensitivity, other operations</a></td><td>Alphabet ordering: changing the order of the alphabet also moves \(v\) by \(\Theta(\log n)\), tight, again witnessed by Fibonacci words. \(v\) is one of the few measures here that depends on the alphabet order at all — \(r\) and \(r_B\) are the others.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref2">[2]</a> —</span> Thms. 4 and 19</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>References</h2>
+  <ol class="refs">
+    <li id="ref1">Gonzalo Navarro, Carlos Ochoa, Nicola Prezza. <em>On the Approximation Ratio of Ordered Parsings</em>. IEEE Transactions on Information Theory 67(2), 1008–1026, 2021. <a href="https://doi.org/10.1109/TIT.2020.3042746">doi:10.1109/TIT.2020.3042746</a><span style="display:block;color:#5c5852;font-size:.88em">Theorem and lemma numbers cited here follow the journal version; in the latest arXiv version, 1803.09517v2, each is two lower.</span></li>
+    <li id="ref2">Yuto Nakashima, Dominik Köppl, Mitsuru Funakoshi, Shunsuke Inenaga, Hideo Bannai. <em>Edit and alphabet-ordering sensitivity of lex-parse</em>. MFCS 2024, LIPIcs 306, pages 75:1-75:15, 2024. <a href="https://doi.org/10.4230/LIPIcs.MFCS.2024.75">doi:10.4230/LIPIcs.MFCS.2024.75</a></li>
+    <li id="ref3">Hideo Bannai, Yuto Fujie, Peaker Guo, Shunsuke Inenaga, Yuto Nakashima, Simon J. Puglisi, Cristian Urbina. <em>Sensitivity of Repetitiveness Measures to String Reversal</em>. CPM 2026, LIPIcs 369, pages 17:1-17:18, 2026. <a href="https://doi.org/10.4230/LIPIcs.CPM.2026.17">doi:10.4230/LIPIcs.CPM.2026.17</a><span style="display:block;color:#5c5852;font-size:.88em">Table 1 summarises the multiplicative and additive sensitivity of every measure below. Full version: arXiv:2602.14385.</span></li>
+    <li id="ref4">Tomasz Kociumaka, Gonzalo Navarro, Nicola Prezza. <em>Toward a Definitive Compressibility Measure for Repetitive Sequences</em>. IEEE Transactions on Information Theory 69(4), 2074–2092, 2023. <a href="https://doi.org/10.1109/TIT.2022.3224382">doi:10.1109/TIT.2022.3224382</a><span style="display:block;color:#5c5852;font-size:.88em">Theorem numbers cited here follow arXiv:1910.02151v3.</span></li>
+  </ol>
+
+  <p style="margin-top:1.6rem"><a class="backlink" href="../index.html">Back to visualization</a></p>
+
+</article>
+
+</body>
+</html>

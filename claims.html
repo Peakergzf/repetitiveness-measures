@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All results, by type</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="math.js"></script>
+</head>
+<body>
+<article class="prose" data-generated="true">
+
+  <a class="backlink" href="index.html">Back to visualization</a>
+
+  <h1>All results, by type</h1>
+  <p class="subtitle">The claims from the detail pages, on one page for each badge in their Claim column. The separating families, with how each measure grows on them, have <a href="families.html">a page of their own</a>.</p>
+
+  <div class="table-scroll">
+  <table class="bounds">
+    <caption class="sr-only">The kinds of claim</caption>
+    <thead><tr><th>Kind</th><th>What it records</th></tr></thead>
+    <tbody>
+      <tr><td><a class="prov prov--primary" href="claims/definition.html">Definition</a></td><td>What the measure is, in the words and notation of the source cited.</td></tr>
+      <tr><td><a class="prov prov--primary" href="claims/introduced.html">Introduced by</a></td><td>Who defined the measure, or first studied it as a measure of repetitiveness.</td></tr>
+      <tr><td><a class="prov prov--status" href="claims/reachable.html">Reachability</a></td><td>Whether every string can be encoded in \(O(X)\) space.</td></tr>
+      <tr><td><a class="prov prov--status" href="claims/access.html">Access</a></td><td>Whether any symbol of the string can be read efficiently within \(O(X)\) space.</td></tr>
+      <tr><td><a class="prov prov--status" href="claims/search.html">Indexed search</a></td><td>Whether pattern occurrences can be found efficiently within \(O(X)\) space.</td></tr>
+      <tr><td><a class="prov prov--primary" href="claims/bound.html">Establishes the bound</a></td><td>The result that proves an upper bound for every string.</td></tr>
+      <tr><td><a class="prov prov--status" href="claims/derived.html">Follows from</a></td><td>A bound with no proof of its own, obtained by combining other results or by arithmetic.</td></tr>
+      <tr><td><a class="prov prov--primary" href="claims/separation.html">Separation</a></td><td>A family of strings on which one side is asymptotically smaller than the other.</td></tr>
+      <tr><td><a class="prov prov--open" href="claims/none.html">No separation</a></td><td>Edges for which no separating family is known, or none can exist.</td></tr>
+      <tr><td><a class="prov prov--primary" href="claims/tight.html">Tightness</a></td><td>A matching lower bound: strings on which an upper bound is reached.</td></tr>
+      <tr><td><a class="prov prov--primary" href="claims/compute.html">Computing it</a></td><td>How hard the measure is to compute.</td></tr>
+      <tr><td><a class="prov prov--open" href="claims/open.html">Open</a></td><td>What is not known yet, including one bound the figure draws that has no published proof.</td></tr>
+      <tr><td><a class="prov prov--status" href="claims/sensitivity-edit.html">Sensitivity to edits</a></td><td>How much the measure can change after a single insertion, deletion or substitution.</td></tr>
+      <tr><td><a class="prov prov--status" href="claims/sensitivity.html">Sensitivity to reversal</a></td><td>How much the measure can change when the string is reversed.</td></tr>
+      <tr><td><a class="prov prov--status" href="claims/sensitivity-op.html">Sensitivity, other operations</a></td><td>How the measure behaves under other operations, such as morphisms, reordering the alphabet, or appending a character.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="kind-desc">Some of these claims are not from a paper: they were worked out on this site, are tagged <span class="prov prov--here">derived here</span> where they appear, and are listed together on <a href="claims/here.html">Derived here</a>.</p>
+
+
+  <p style="margin-top:1.6rem"><a class="backlink" href="index.html">Back to visualization</a></p>
+
+</article>
+
+<script>
+/* Each kind moved to claims/<kind>.html; the separating families to
+   families.html and families/<id>.html. */
+(function () {
+  var kinds = ["definition", "introduced", "reachable", "access", "search", "bound", "derived", "separation", "none", "tight", "compute", "open", "sensitivity-edit", "sensitivity", "sensitivity-op"];
+  var fams = ["an", "dbj", "fib-odd", "fib-even", "tm", "bille18", "knp-s", "nu-sd", "knp-sp", "nu-an", "nu-f", "sf-rho", "sf-id", "bille26"];
+  var h = location.hash.slice(1), to = null;
+  if (kinds.indexOf(h) >= 0) to = 'claims/' + h + '.html';
+  if (h === 'definitions') to = 'claims/definition.html';
+  fams.forEach(function (f) {
+    if (h === 'values-' + f || h === 'family-' + f) to = 'families/' + f + '.html';
+    else if (h.indexOf('v-' + f + '-') === 0) to = 'families/' + f + '.html#' + h;
+  });
+  if (!to && (h === 'families' || h === 'family-values' || h === 'family-sources'))
+    to = 'families.html' + (h === 'family-values' ? '#family-values' : '');
+  if (!to && (h === 'family-list' || h === 'family-variants' || h.indexOf('variant-') === 0))
+    to = 'families.html#' + h;
+  if (to) location.replace(to);
+})();
+</script>
+</body>
+</html>

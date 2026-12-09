@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>e — size of the CDAWG</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="../math.js"></script>
+</head>
+<body>
+<article class="prose" data-generated="true">
+
+  <a class="backlink" href="../index.html">Back to visualization</a>
+
+  <h1>\(e\) — size of the CDAWG</h1>
+
+  <div class="table-scroll">
+  <table class="bounds bounds--detail">
+    <caption class="sr-only">Claims about this measure, with their sources</caption>
+    <thead class="sr-only"><tr><th>Claim</th><th>Statement</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td><a class="prov prov--primary" href="../claims/definition.html" title="Every claim of this kind">Definition</a></td><td>The CDAWG of \(S\) is obtained by merging all the identical subtrees of the suffix tree of \(S\). \(e\) is its number of nodes plus edges.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref1">[1]</a> —</span> §3.8 · <span style="white-space:nowrap"><a href="#ref2">[2]</a></span></td></tr>
+      <tr><td><a class="prov prov--primary" href="../claims/introduced.html" title="Every claim of this kind">Introduced by</a></td><td>Blumer et al.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref2">[2]</a></span></td></tr>
+      <tr><td><a class="prov prov--status" href="../claims/reachable.html" title="Every claim of this kind">Reachability</a></td><td>Reachable: the access structure takes \(O(e)\) space and encodes the string.</td><td style="min-width:11rem"><span class="muted">follows from the <em>Access</em> row</span></td></tr>
+      <tr><td><a class="prov prov--status" href="../claims/access.html" title="Every claim of this kind">Access</a></td><td>Access and label extraction within \(O(e)\) space.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref3">[3]</a></span></td></tr>
+      <tr><td><a class="prov prov--status" href="../claims/search.html" title="Every claim of this kind">Indexed search</a></td><td>Indexed search within \(O(e)\) space. All suffix-tree operations except following implicit Weiner links also fit in \(O(e)\); the full set takes \(O(e(S) + e(S^{rev}))\).</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref4">[4]</a> —</span> Thm. 4 · <span style="white-space:nowrap"><a href="#ref5">[5]</a> —</span> abstract and §2.4</td></tr>
+      <tr><td><a class="prov prov--primary" href="../claims/compute.html" title="Every claim of this kind">Computing it</a></td><td>The CDAWG is built in linear time.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref2">[2]</a></span></td></tr>
+      <tr><td><a class="prov prov--status" href="../claims/sensitivity-edit.html" title="Every claim of this kind">Sensitivity to edits</a></td><td><table class="sens"><thead><tr><th></th><th scope="col">substitution</th><th scope="col">insertion</th><th scope="col">deletion</th></tr></thead><tbody><tr><th scope="row">multiplicative</th><td>2 to 8</td><td>2 to 8</td><td>2 to 8</td></tr></tbody></table>After one edit the CDAWG has at most \(8e + 4\) edges.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref6">[6]</a> —</span> Thm. 1 · <span style="white-space:nowrap"><a href="#ref7">[7]</a> —</span> Thm. 31</td></tr>
+      <tr><td><a class="prov prov--status" href="../claims/sensitivity.html" title="Every claim of this kind">Sensitivity to reversal</a></td><td><table class="sens"><tbody><tr><th scope="row">multiplicative</th><td>\(\Theta(\sqrt n)\)</td></tr><tr><th scope="row">additive</th><td>\(\Omega(n)\)</td></tr></tbody></table></td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref8">[8]</a></span> · <span style="white-space:nowrap"><a href="#ref9">[9]</a> —</span> Table 1; Prop. 36 in the full version</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>References</h2>
+  <ol class="refs">
+    <li id="ref1">Gonzalo Navarro. <em>Indexing Highly Repetitive String Collections, Part I: Repetitiveness Measures</em>. ACM Computing Surveys 54(2), article 29, 2022. <a href="https://doi.org/10.1145/3434399">doi:10.1145/3434399</a><span style="display:block;color:#5c5852;font-size:.88em">Section and figure numbers cited here follow the combined arXiv version, arXiv:2004.02781.</span></li>
+    <li id="ref2">Anselm Blumer, Janet Blumer, David Haussler, Ross M. McConnell, Andrzej Ehrenfeucht. <em>Complete Inverted Files for Efficient Text Retrieval and Analysis</em>. Journal of the ACM 34(3), 578–595, 1987. <a href="https://doi.org/10.1145/28869.28873">doi:10.1145/28869.28873</a></li>
+    <li id="ref3">Djamal Belazzougui, Fabio Cunial. <em>Fast Label Extraction in the CDAWG</em>. SPIRE 2017, LNCS 10508, 161–175, 2017. <a href="https://doi.org/10.1007/978-3-319-67428-5_14">doi:10.1007/978-3-319-67428-5_14</a></li>
+    <li id="ref4">Djamal Belazzougui, Fabio Cunial, Travis Gagie, Nicola Prezza, Mathieu Raffinot. <em>Composite Repetition-Aware Data Structures</em>. CPM 2015, LNCS 9133, 26–39, 2015. <a href="https://doi.org/10.1007/978-3-319-19929-0_3">doi:10.1007/978-3-319-19929-0_3</a><span style="display:block;color:#5c5852;font-size:.88em">Theorem and section numbers cited here follow arXiv:1502.05937v2.</span></li>
+    <li id="ref5">Djamal Belazzougui, Fabio Cunial. <em>Representing the Suffix Tree with the CDAWG</em>. CPM 2017, LIPIcs 78, 7:1–7:13, 2017. <a href="https://doi.org/10.4230/LIPIcs.CPM.2017.7">doi:10.4230/LIPIcs.CPM.2017.7</a></li>
+    <li id="ref6">Rikuya Hamai, Hiroto Fujimaru, Shunsuke Inenaga. <em>Constant Multiplicative Sensitivity on the CDAWGs</em>. CPM 2026, LIPIcs 369, 8:1–8:17, 2026. <a href="https://doi.org/10.4230/LIPIcs.CPM.2026.8">doi:10.4230/LIPIcs.CPM.2026.8</a><span style="display:block;color:#5c5852;font-size:.88em">Theorem numbers cited here follow arXiv:2502.05915v1, titled "Constant sensitivity on the CDAWGs".</span></li>
+    <li id="ref7">Tooru Akagi, Mitsuru Funakoshi, Shunsuke Inenaga. <em>Sensitivity of string compressors and repetitiveness measures</em>. Information and Computation 291, article 104999, 2023. <a href="https://doi.org/10.1016/j.ic.2022.104999">doi:10.1016/j.ic.2022.104999</a><span style="display:block;color:#5c5852;font-size:.88em">Introduced the term sensitivity for the asymptotic change in a measure under a string operation. Theorem numbers cited here follow arXiv:2107.08615v6.</span></li>
+    <li id="ref8">Shunsuke Inenaga, Dmitry Kosolobov. <em>Relating left and right extensions of maximal repeats</em>. arXiv preprint, 2024. <a href="https://doi.org/10.48550/arXiv.2410.15958">doi:10.48550/arXiv.2410.15958</a></li>
+    <li id="ref9">Hideo Bannai, Yuto Fujie, Peaker Guo, Shunsuke Inenaga, Yuto Nakashima, Simon J. Puglisi, Cristian Urbina. <em>Sensitivity of Repetitiveness Measures to String Reversal</em>. CPM 2026, LIPIcs 369, pages 17:1-17:18, 2026. <a href="https://doi.org/10.4230/LIPIcs.CPM.2026.17">doi:10.4230/LIPIcs.CPM.2026.17</a><span style="display:block;color:#5c5852;font-size:.88em">Table 1 summarises the multiplicative and additive sensitivity of every measure below. Full version: arXiv:2602.14385.</span></li>
+  </ol>
+
+  <p style="margin-top:1.6rem"><a class="backlink" href="../index.html">Back to visualization</a></p>
+
+</article>
+
+</body>
+</html>

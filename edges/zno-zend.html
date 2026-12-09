@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The edge zno -&gt; zend</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="../math.js"></script>
+</head>
+<body>
+<article class="prose" data-generated="true">
+
+  <a class="backlink" href="../index.html">Back to visualization</a>
+
+  <h1>The edge \(z_{no} \to z_{end}\)</h1>
+  <p class="subtitle">\(z_{no} = O(z_{end})\).</p>
+
+  <div class="table-scroll">
+  <table class="bounds bounds--detail">
+    <caption class="sr-only">Claims about this edge, with their sources</caption>
+    <thead class="sr-only"><tr><th>Claim</th><th>Statement</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td><a class="prov prov--primary" href="../claims/bound.html" title="Every claim of this kind">Establishes the bound</a></td><td>\(z_{end}\) is the smallest parse whose sources end at phrase boundaries. Every such parse is a legal non-overlapping parse, and greedy non-overlapping LZ77 is optimal among those, so \(z_{no} \le z_{end}\).</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref1">[1]</a> —</span> §1</td></tr>
+      <tr><td><a class="prov prov--primary" href="../claims/separation.html" title="Every claim of this kind">Separation</a></td><td>On <a href="../families/bille26.html">\(T_k\)</a>, of length \(\Theta(k^2\log k)\), \(z_{no} = O(k)\), while every LZ-End parse, not only the greedy one, has at least \((k\log_2 k)/2\) phrases. So \(z_{end}/z_{no} = \Omega(\log n)\). The separation also holds under the convention of the original LZ-End, in which every phrase ends with an explicit character: writing \(z^{+}_{no}\) and \(z^{+}_{end}\) for the phrase counts under that convention, the same strings have \(z^{+}_{no} = O(k)\) and \(z^{+}_{end} \ge (k\log_2 k)/4\), so \(z^{+}_{end}/z^{+}_{no} = \Omega(\log n)\).</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref1">[1]</a> —</span> Thm. 2.1; Cor. 5.2 for the explicit-character convention</td></tr>
+      <tr><td><a class="prov prov--primary" href="../claims/tight.html" title="Every claim of this kind">Tightness</a></td><td>The worst-case ratio is \(\Theta(\log n)\), since \(z_{end} \le g = O(z_{no}\log n)\) for every string, so this separation is as large as possible.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref1">[1]</a> —</span> the introduction</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>References</h2>
+  <ol class="refs">
+    <li id="ref1">Philip Bille, Inge Li Gørtz, Rikke Jessen, Jingxun Li, Simon Rumle Tarnow, Renfei Zhou. <em>Logarithmic Separation between LZ77 and LZ-End and Grammar Compression</em>. arXiv preprint, 2026. <a href="https://doi.org/10.48550/arXiv.2610.32818">doi:10.48550/arXiv.2610.32818</a><span style="display:block;color:#5c5852;font-size:.88em">Theorem numbers cited here follow arXiv v2 (28 Oct 2026).</span></li>
+  </ol>
+
+  <p style="margin-top:1.6rem"><a class="backlink" href="../index.html">Back to visualization</a></p>
+
+</article>
+
+</body>
+</html>

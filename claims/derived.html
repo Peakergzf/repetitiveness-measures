@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Follows from: every claim of this kind</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="../math.js"></script>
+</head>
+<body>
+<article class="prose" data-generated="true">
+
+  <a class="backlink" href="../index.html">Back to visualization</a>
+
+  <h1>Follows from</h1>
+  <p class="subtitle">A bound with no proof of its own, obtained by combining other results or by arithmetic. 8 claims, from the detail pages; each name links to the page its claim comes from. The definitions of the measures are under <a href="definition.html">Definition</a>.</p>
+  <ul class="claim-index" aria-label="Every kind of claim">
+    <li><a class="prov prov--primary" href="definition.html">Definition</a> 18</li>
+    <li><a class="prov prov--primary" href="introduced.html">Introduced by</a> 24</li>
+    <li><a class="prov prov--status" href="reachable.html">Reachability</a> 15</li>
+    <li><a class="prov prov--status" href="access.html">Access</a> 6</li>
+    <li><a class="prov prov--status" href="search.html">Indexed search</a> 6</li>
+    <li><a class="prov prov--primary" href="bound.html">Establishes the bound</a> 30</li>
+    <li><a class="prov prov--status" href="derived.html" aria-current="page">Follows from</a> 8</li>
+    <li><a class="prov prov--primary" href="separation.html">Separation</a> 37</li>
+    <li><a class="prov prov--open" href="none.html">No separation</a> 2</li>
+    <li><a class="prov prov--primary" href="tight.html">Tightness</a> 7</li>
+    <li><a class="prov prov--primary" href="compute.html">Computing it</a> 16</li>
+    <li><a class="prov prov--open" href="open.html">Open</a> 9</li>
+    <li><a class="prov prov--status" href="sensitivity-edit.html">Sensitivity to edits</a> 14</li>
+    <li><a class="prov prov--status" href="sensitivity.html">Sensitivity to reversal</a> 18</li>
+    <li><a class="prov prov--status" href="sensitivity-op.html">Sensitivity, other operations</a> 4</li>
+  </ul>
+
+  <div class="table-scroll">
+  <table class="bounds">
+    <caption class="sr-only">Claims with the badge Follows from</caption>
+    <thead><tr><th>Measure or edge</th><th>Statement</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td><a href="../edges/gamma-s.html">\(\gamma \to s\)</a></td><td>Follows from \(\gamma = O(b)\) together with \(b \le 4s\). Drawn in place of the direct \(\gamma \to b\) arrow of Figure 9, since \(\gamma = O(s)\) is the stronger claim.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref1">[1]</a> —</span> Thm. 3.6 · <span style="white-space:nowrap"><a href="#ref2">[2]</a> —</span> Thm. 14</td></tr>
+      <tr><td><a href="../edges/b-rB.html">\(b \to r_B\)</a></td><td>The BBWT case needs one extra ingredient over the BWT case: references can wrap around at the start of every Lyndon factor, not just at the two ends of the string. Identical Lyndon factors occur adjacently, so this costs at most twice per distinct Lyndon factor, and since \(T\) has at most \(r_B(T)\) distinct Lyndon factors, the surplus is absorbed into \(O(r_B)\).</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref3">[3]</a> —</span> Cor. 4 · <span style="white-space:nowrap"><a href="#ref4">[4]</a> —</span> §5.1, Cor. 12</td></tr>
+      <tr><td><a href="../edges/r-rB.html">\(r \dashrightarrow r_B\)</a></td><td>Note that \(r\) of the BWT without an end marker is a special case of \(r_B\) rather than an independent measure: that BWT equals \(\mathrm{BBWT}(T)\) exactly when \(T\) is a necklace, so \(r(T) = r_B(\mathrm{minrot}(T))\), and the separations for that \(r\) are also lower bounds on how much rotating the input can change \(r_B\). For this figure's \(r\), taken on \(T\$\), the corresponding identity is \(r(T) = r_B(\$T)\), since \(\$T\) is a Lyndon word.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref5">[5]</a> —</span> Prop. 1 · <span style="white-space:nowrap"><a href="#ref4">[4]</a> —</span> §2, Prop. 3, and §5.5</td></tr>
+      <tr><td><a href="../edges/ze-chi.html">\(z_e \dashrightarrow \chi\)</a></td><td>Two of Corollary 8's sixteen separations need arrows of their own: this one and \(\chi \dashrightarrow v\). The others follow from drawn arrows: \(g = O(n/\log_\sigma n)\) with the drawn \(n/\log_\sigma n \dashrightarrow \chi\) gives \(g = o(\chi)\), and thence \(c\), \(z\), \(z_{no}\), \(z_{end}\), \(g_{rl}\), \(v = o(\chi)\); while \(\chi = O(r)\) with the drawn \(r \dashrightarrow c\) gives \(\chi = o(c)\), and thence \(\chi = o(\mu)\) for every \(\mu\) with \(c = O(\mu)\). The figure does draw a solid path \(z_e \to nH_k/\log n \to n/\log_\sigma n\), which would carry \(z_e = o(\chi)\) too, but its first arrow is proved only for the original LZ-End (see that edge's page), so this separation keeps its own arrow.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref6">[6]</a> —</span> Cor. 8; §6.3, before Lem. 18</td></tr>
+      <tr><td><a href="../edges/dlog-glog.html">\(\delta\log(n/\delta) \to \gamma\log(n/\gamma)\)</a></td><td>Follows from \(\delta \le \gamma\), since \(x\log(n/x)\) is increasing in \(x\) over the relevant range.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref7">[7]</a></span> · <span style="white-space:nowrap"><a href="#ref8">[8]</a></span></td></tr>
+      <tr><td><a href="../edges/dlog-dlog2.html">\(\delta\log(n/\delta) \to \delta\log^2(n/\delta)\)</a></td><td>Arithmetic: an extra factor \(\log(n/\delta)\), with logarithms taken as \(\max(1, \log x)\), the usual convention for these bounds (otherwise the factor would tend to 0 as \(\delta\) approaches \(n\)).</td><td style="min-width:11rem"><span style="color:#5c5852">follows from the definitions</span></td></tr>
+      <tr><td><a href="../edges/dlog-dloglog.html">\(\delta\log(n/\delta) \to \delta\log(n/\delta)\log\delta\)</a></td><td>Arithmetic: an extra factor \(\log\delta\), with logarithms taken as \(\max(1, \log x)\), the usual convention for these bounds (otherwise \(\delta = 1\) would make the right side 0).</td><td style="min-width:11rem"><span style="color:#5c5852">follows from the definitions</span></td></tr>
+      <tr><td><a href="../edges/nHk-nlogs.html">\(n H_k / \log n \to n / \log_\sigma n\)</a></td><td>Immediate, since \(H_k \le \log\sigma\) for every \(k\).</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref9">[9]</a></span></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>References</h2>
+  <ol class="refs">
+    <li id="ref1">Dominik Kempa, Nicola Prezza. <em>At the Roots of Dictionary Compression: String Attractors</em>. STOC 2018, 827–840, 2018. <a href="https://doi.org/10.1145/3188745.3188814">doi:10.1145/3188745.3188814</a><span style="display:block;color:#5c5852;font-size:.88em">Theorem numbers cited here follow arXiv:1710.10964v4 (28 May 2019).</span></li>
+    <li id="ref2">Hiroki Shibata, Hideo Bannai. <em>String Representation Based on Substring Equation Systems</em>. arXiv preprint, 2026. <a href="https://doi.org/10.48550/arXiv.2604.04377">doi:10.48550/arXiv.2604.04377</a><span style="display:block;color:#5c5852;font-size:.88em">Theorem numbers cited here follow arXiv v5 (10 Oct 2026).</span></li>
+    <li id="ref3">Christina Boucher, Davide Cenzato, Zsuzsanna Lipták, Massimiliano Rossi, Marinella Sciortino. <em>r-indexing the eBWT</em>. Information and Computation 298, article 105155, 2024. <a href="https://doi.org/10.1016/j.ic.2024.105155">doi:10.1016/j.ic.2024.105155</a></li>
+    <li id="ref4">Hideo Bannai, Dominik Köppl, Zsuzsanna Lipták. <em>A Survey of the Bijective Burrows-Wheeler Transform</em>. The Expanding World of Compressed Data: A Festschrift for Giovanni Manzini's 60th Birthday, OASIcs vol. 131, article 2, 2025. <a href="https://doi.org/10.4230/OASIcs.Manzini.2">doi:10.4230/OASIcs.Manzini.2</a><span style="display:block;color:#5c5852;font-size:.88em">Section numbers cited here follow this article.</span></li>
+    <li id="ref5">Elena Biagi, Davide Cenzato, Zsuzsanna Lipták, Giuseppe Romana. <em>On the number of equal-letter runs of the Bijective Burrows-Wheeler Transform</em>. Theoretical Computer Science 1027, article 115004, 2025. <a href="https://doi.org/10.1016/j.tcs.2024.115004">doi:10.1016/j.tcs.2024.115004</a></li>
+    <li id="ref6">Hiroto Fujimaru, Gonzalo Navarro, Giuseppe Romana, Cristian Urbina. <em>Smallest Suffixient Sets: Effectiveness, Resilience, and Calculation</em>. Theoretical Computer Science 1085, article 116184 (preprint: arXiv:2506.05638), 2026. <a href="https://doi.org/10.1016/j.tcs.2026.116184">doi:10.1016/j.tcs.2026.116184</a><span style="display:block;color:#5c5852;font-size:.88em">Lemma and corollary numbers cited here follow arXiv v7; they match v5 and v6.</span></li>
+    <li id="ref7">Anders Roy Christiansen, Mikko Berggren Ettienne, Tomasz Kociumaka, Gonzalo Navarro, Nicola Prezza. <em>Optimal-Time Dictionary-Compressed Indexes</em>. ACM Transactions on Algorithms 17(1), article 8, 2021. <a href="https://doi.org/10.1145/3426473">doi:10.1145/3426473</a></li>
+    <li id="ref8">Tomasz Kociumaka, Gonzalo Navarro, Nicola Prezza. <em>Toward a Definitive Compressibility Measure for Repetitive Sequences</em>. IEEE Transactions on Information Theory 69(4), 2074–2092, 2023. <a href="https://doi.org/10.1109/TIT.2022.3224382">doi:10.1109/TIT.2022.3224382</a><span style="display:block;color:#5c5852;font-size:.88em">Theorem numbers cited here follow arXiv:1910.02151v3.</span></li>
+    <li id="ref9">Giovanni Manzini. <em>An Analysis of the Burrows—Wheeler Transform</em>. Journal of the ACM 48(3), 407–430, 2001. <a href="https://doi.org/10.1145/382780.382782">doi:10.1145/382780.382782</a></li>
+  </ol>
+
+  <p style="margin-top:1.6rem"><a class="backlink" href="../index.html">Back to visualization</a></p>
+
+</article>
+
+</body>
+</html>

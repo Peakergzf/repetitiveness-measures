@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The edge s -&gt; χ</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="../math.js"></script>
+</head>
+<body>
+<article class="prose" data-generated="true">
+
+  <a class="backlink" href="../index.html">Back to visualization</a>
+
+  <h1>The edge \(s \to \chi\)</h1>
+  <p class="subtitle">\(s = O(\chi)\).</p>
+
+  <div class="table-scroll">
+  <table class="bounds bounds--detail">
+    <caption class="sr-only">Claims about this edge, with their sources</caption>
+    <thead class="sr-only"><tr><th>Claim</th><th>Statement</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td><a class="prov prov--primary" href="../claims/bound.html" title="Every claim of this kind">Establishes the bound</a></td><td>An SES with at most \(2\chi - 1\) constraints, which is \(O(\chi)\), represents every string (the construction of §4), and Theorem 7 computes one in linear time over a linearly sortable alphabet. This is exactly what makes \(\chi\) reachable.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref1">[1]</a> —</span> §4 and Thm. 7</td></tr>
+      <tr><td><a class="prov prov--primary" href="../claims/separation.html" title="Every claim of this kind">Separation</a></td><td>On <a href="../families/dbj.html">binary de Bruijn sequences</a> \(\chi = \Omega(n)\) while \(g = O(n/\log n)\), so \(\chi = \Omega(g\log n)\), which is Cor. 7. The remark after it concludes that every copy-paste measure that is \(O(g)\) is \(o(\chi)\) on these strings; \(s\) is one of them, since \(s \le b\) and \(b = O(g)\). So \(s = o(\chi)\).</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref2">[2]</a> —</span> Lem. 17, Cor. 7 and the remark after it · <span style="white-space:nowrap"><a href="#ref1">[1]</a> —</span> Thm. 3</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>References</h2>
+  <ol class="refs">
+    <li id="ref1">Hiroki Shibata, Hideo Bannai. <em>String Representation Based on Substring Equation Systems</em>. arXiv preprint, 2026. <a href="https://doi.org/10.48550/arXiv.2604.04377">doi:10.48550/arXiv.2604.04377</a><span style="display:block;color:#5c5852;font-size:.88em">Theorem numbers cited here follow arXiv v5 (10 Oct 2026).</span></li>
+    <li id="ref2">Hiroto Fujimaru, Gonzalo Navarro, Giuseppe Romana, Cristian Urbina. <em>Smallest Suffixient Sets: Effectiveness, Resilience, and Calculation</em>. Theoretical Computer Science 1085, article 116184 (preprint: arXiv:2506.05638), 2026. <a href="https://doi.org/10.1016/j.tcs.2026.116184">doi:10.1016/j.tcs.2026.116184</a><span style="display:block;color:#5c5852;font-size:.88em">Lemma and corollary numbers cited here follow arXiv v7; they match v5 and v6.</span></li>
+  </ol>
+
+  <p style="margin-top:1.6rem"><a class="backlink" href="../index.html">Back to visualization</a></p>
+
+</article>
+
+</body>
+</html>

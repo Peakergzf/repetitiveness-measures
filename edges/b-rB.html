@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The edge b -&gt; rB</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="../math.js"></script>
+</head>
+<body>
+<article class="prose" data-generated="true">
+
+  <a class="backlink" href="../index.html">Back to visualization</a>
+
+  <h1>The edge \(b \to r_B\)</h1>
+  <p class="subtitle">\(b = O(r_B)\).</p>
+
+  <div class="table-scroll">
+  <table class="bounds bounds--detail">
+    <caption class="sr-only">Claims about this edge, with their sources</caption>
+    <thead class="sr-only"><tr><th>Claim</th><th>Statement</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td><a class="prov prov--primary" href="../claims/bound.html" title="Every claim of this kind">Establishes the bound</a></td><td>The run-length compressed BBWT induces a bidirectional macro scheme of size \(O(r_B)\), by the same referencing argument that turns the RLBWT into a macro scheme of size at most \(2r\): within a run, each symbol points at the previous one, and on the text these references collapse into maximal phrases of constant offset.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref1">[1]</a> —</span> Lem. 1 · <span style="white-space:nowrap"><a href="#ref2">[2]</a> —</span> §5.1, Thm. 13</td></tr>
+      <tr><td><a class="prov prov--status" href="../claims/derived.html" title="Every claim of this kind">Follows from</a></td><td>The BBWT case needs one extra ingredient over the BWT case: references can wrap around at the start of every Lyndon factor, not just at the two ends of the string. Identical Lyndon factors occur adjacently, so this costs at most twice per distinct Lyndon factor, and since \(T\) has at most \(r_B(T)\) distinct Lyndon factors, the surplus is absorbed into \(O(r_B)\).</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref3">[3]</a> —</span> Cor. 4 · <span style="white-space:nowrap"><a href="#ref2">[2]</a> —</span> §5.1, Cor. 12</td></tr>
+      <tr><td><a class="prov prov--primary" href="../claims/separation.html" title="Every claim of this kind">Separation</a></td><td>\(b = o(r_B)\) on the <a href="../families/fib-even.html">even Fibonacci words</a>: \(b \le 4\), while \(r_B = \Omega(\log n)\) by Badkobeh et al.; the BBWT survey states \(\Theta(\log n)\).</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref4">[4]</a> —</span> Lem. 35 · <span style="white-space:nowrap"><a href="#ref1">[1]</a> —</span> Thm. 2 · <span style="white-space:nowrap"><a href="#ref2">[2]</a> —</span> §5.4, Thm. 17</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>References</h2>
+  <ol class="refs">
+    <li id="ref1">Golnaz Badkobeh, Hideo Bannai, Dominik Köppl. <em>Bijective BWT based compression schemes</em>. SPIRE 2024, LNCS 14899, pages 16-25, 2024. <a href="https://doi.org/10.1007/978-3-031-72200-4_2">doi:10.1007/978-3-031-72200-4_2</a></li>
+    <li id="ref2">Hideo Bannai, Dominik Köppl, Zsuzsanna Lipták. <em>A Survey of the Bijective Burrows-Wheeler Transform</em>. The Expanding World of Compressed Data: A Festschrift for Giovanni Manzini's 60th Birthday, OASIcs vol. 131, article 2, 2025. <a href="https://doi.org/10.4230/OASIcs.Manzini.2">doi:10.4230/OASIcs.Manzini.2</a><span style="display:block;color:#5c5852;font-size:.88em">Section numbers cited here follow this article.</span></li>
+    <li id="ref3">Christina Boucher, Davide Cenzato, Zsuzsanna Lipták, Massimiliano Rossi, Marinella Sciortino. <em>r-indexing the eBWT</em>. Information and Computation 298, article 105155, 2024. <a href="https://doi.org/10.1016/j.ic.2024.105155">doi:10.1016/j.ic.2024.105155</a></li>
+    <li id="ref4">Gonzalo Navarro, Carlos Ochoa, Nicola Prezza. <em>On the Approximation Ratio of Ordered Parsings</em>. IEEE Transactions on Information Theory 67(2), 1008–1026, 2021. <a href="https://doi.org/10.1109/TIT.2020.3042746">doi:10.1109/TIT.2020.3042746</a><span style="display:block;color:#5c5852;font-size:.88em">Theorem and lemma numbers cited here follow the journal version; in the latest arXiv version, 1803.09517v2, each is two lower.</span></li>
+  </ol>
+
+  <p style="margin-top:1.6rem"><a class="backlink" href="../index.html">Back to visualization</a></p>
+
+</article>
+
+</body>
+</html>

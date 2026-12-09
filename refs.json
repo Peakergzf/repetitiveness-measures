@@ -1,0 +1,3671 @@
+{
+  "_comment": "Every measure and every relation of the figure, with its attributions. Nodes are listed in the order the claim pages list them, left to right as in the figure; `derived` marks a derived upper bound rather than a measure. An edge says `from` = O(`to`) (relation \"O\"), `from` = Θ(`to`) (\"Theta\"), `from` = o(`to`) on some family (\"separation\"), or a separation each way (\"incomparable\"). A \"compute\" row gives `complexity`, \"linear_time\" or \"np_hard\". Math is written between $...$; everything else is prose. `where` gives the theorem/lemma/section actually checked in the cited work. Keys index bib.json. A measure's first row is its \"definition\", in the words and notation of the source it cites; a derived upper bound has a `gloss` instead. A row may carry a `table` drawn before its text: `cols` (optional column heads) and `rows`, each a label and its cells, where a single cell spans every column. `here` marks a claim worked out on this site rather than stated in a paper: true, or the part of the row that is.",
+  "nodes": {
+    "delta": {
+      "claim": "$\\delta$ — substring complexity",
+      "facts": [
+        {
+          "kind": "definition",
+          "text": "Let $T(\\ell)$ be the total number of distinct substrings of length $\\ell$ in $T$. Then $\\delta = \\max\\{T(\\ell)/\\ell,\\ \\ell \\ge 1\\}$.",
+          "cites": [
+            {
+              "key": "christiansen21",
+              "where": "Def. 5.5"
+            }
+          ]
+        },
+        {
+          "kind": "introduced",
+          "text": "Christiansen et al., building on the expression $d_\\ell(w)/\\ell$ that Raskhodnikova et al. use to approximate $z$.",
+          "cites": [
+            {
+              "key": "christiansen21",
+              "where": "§5.1"
+            },
+            {
+              "key": "raskhodnikova13"
+            }
+          ]
+        },
+        {
+          "kind": "reachable",
+          "status": {
+            "reachable": "impossible"
+          },
+          "text": "Not reachable: some string families need $\\Omega(\\delta\\log(n/\\delta))$ space.",
+          "cites": [
+            {
+              "key": "knp23",
+              "where": "Thm. IV.5"
+            }
+          ]
+        },
+        {
+          "kind": "compute",
+          "text": "$O(n)$ time.",
+          "cites": [
+            {
+              "key": "christiansen21",
+              "where": "Lem. 5.7"
+            }
+          ],
+          "complexity": "linear_time"
+        },
+        {
+          "kind": "sensitivity-edit",
+          "table": {
+            "cols": [
+              "substitution",
+              "insertion",
+              "deletion"
+            ],
+            "rows": [
+              [
+                "multiplicative",
+                [
+                  "2",
+                  "2",
+                  "1.5"
+                ]
+              ],
+              [
+                "additive",
+                [
+                  "1",
+                  "1",
+                  "1"
+                ]
+              ]
+            ]
+          },
+          "text": "All tight. For a deletion, both bounds are limits as $n$ grows.",
+          "cites": [
+            {
+              "key": "akagi23",
+              "where": "Thms. 1 and 2"
+            }
+          ]
+        },
+        {
+          "kind": "sensitivity",
+          "text": "Invariant: $\\delta(w^R) = \\delta(w)$.",
+          "cites": [
+            {
+              "key": "bannai26reversal",
+              "where": "§1 and Table 1"
+            }
+          ]
+        }
+      ]
+    },
+    "nu": {
+      "claim": "$\\nu$ — smallest NU-system",
+      "facts": [
+        {
+          "kind": "definition",
+          "text": "A NU-system is a tuple $N = (V, R, \\tau, s, d, n)$ that generates a unique string in a similar way to an L-system. In the right-hand side of its rules it may have special symbols $a(k)[i:j]$, whose meaning is to generate the $k$-th level from $a$, extract the substring from position $i$ to position $j$, and apply the coding to it. Its size is defined as for L-systems, with each $a(k)[i:j]$ a symbol of length 4. $\\nu$ is the size of the smallest NU-system generating $w$.",
+          "cites": [
+            {
+              "key": "navUrbina21"
+            },
+            {
+              "key": "navUrbina25",
+              "where": "§2, read in arXiv:2206.01688"
+            }
+          ]
+        },
+        {
+          "kind": "introduced",
+          "text": "Navarro and Urbina.",
+          "cites": [
+            {
+              "key": "navUrbina21"
+            }
+          ]
+        },
+        {
+          "kind": "reachable",
+          "status": {
+            "reachable": "yes"
+          },
+          "text": "Reachable: the NU-system is an $O(\\nu)$-space encoding.",
+          "cites": [
+            {
+              "key": "navUrbina25"
+            }
+          ]
+        },
+        {
+          "kind": "sensitivity-edit",
+          "table": {
+            "cols": [
+              "substitution",
+              "insertion",
+              "deletion"
+            ],
+            "rows": [
+              [
+                "additive",
+                [
+                  "$O(1)$",
+                  "$O(1)$",
+                  "$O(1)$"
+                ]
+              ]
+            ]
+          },
+          "text": "",
+          "cites": [
+            {
+              "key": "navUrbina25",
+              "where": "Cor. 5"
+            }
+          ]
+        },
+        {
+          "kind": "sensitivity",
+          "text": "Invariant: $\\nu(w^R) = \\nu(w)$.",
+          "cites": [
+            {
+              "key": "navUrbina25",
+              "where": "Prop. 4"
+            },
+            {
+              "key": "bannai26reversal",
+              "where": "§1 and Table 1"
+            }
+          ]
+        }
+      ]
+    },
+    "gamma": {
+      "claim": "$\\gamma$ — smallest string attractor",
+      "facts": [
+        {
+          "kind": "definition",
+          "text": "A string attractor of a string $T \\in \\Sigma^n$ is a set of $\\gamma$ positions $\\Gamma = \\{j_1, \\dots, j_\\gamma\\}$ such that every substring $T[i..j]$ has an occurrence $T[i'..j'] = T[i..j]$ with $j_k \\in [i', j']$, for some $j_k \\in \\Gamma$. The measure is the smallest size of an attractor.",
+          "cites": [
+            {
+              "key": "kempaPrezza18",
+              "where": "Def. 3.1"
+            },
+            {
+              "key": "survey",
+              "where": "§3.9"
+            }
+          ]
+        },
+        {
+          "kind": "introduced",
+          "text": "Kempa and Prezza.",
+          "cites": [
+            {
+              "key": "kempaPrezza18",
+              "where": "Def. 3.1"
+            }
+          ]
+        },
+        {
+          "kind": "reachable",
+          "status": {
+            "reachable": "announced"
+          },
+          "text": "Reachable, with the proof to be announced. Published so far: $O(\\gamma\\log(n/\\gamma))$ space suffices to encode and access.",
+          "cites": [
+            {
+              "key": "kempaPrezza18",
+              "where": "Thm. 3.12 for the encoding, Thm. 5.3 for access"
+            }
+          ]
+        },
+        {
+          "kind": "compute",
+          "text": "NP-hard to find a smallest attractor: deciding whether $\\gamma \\le p$ is NP-complete.",
+          "cites": [
+            {
+              "key": "kempaPrezza18",
+              "where": "Thm. 4.2, the case $k = n$"
+            }
+          ],
+          "complexity": "np_hard"
+        },
+        {
+          "kind": "sensitivity-edit",
+          "table": {
+            "cols": [
+              "substitution",
+              "insertion",
+              "deletion"
+            ],
+            "rows": [
+              [
+                "multiplicative",
+                [
+                  "$5/2$ to $O(\\log n)$",
+                  "$5/2$ to $O(\\log n)$",
+                  "2 to $O(\\log n)$"
+                ]
+              ],
+              [
+                "additive",
+                [
+                  "$\\gamma - 2$ to $O(\\delta\\log n)$",
+                  "$\\gamma - 2$ to $O(\\delta\\log n)$",
+                  "$\\gamma - 3$ to $O(\\delta\\log n)$"
+                ]
+              ],
+              [
+                "additive, in $n$",
+                [
+                  "$\\Theta(\\sqrt n)$",
+                  "$\\Theta(\\sqrt n)$",
+                  "$\\Theta(\\sqrt n)$"
+                ]
+              ]
+            ]
+          },
+          "text": "The lower bound $5/2$ is reached by a string found through MAX-SAT search; Akagi et al. prove 2.",
+          "cites": [
+            {
+              "key": "akagi23",
+              "where": "Thm. 3 and Cor. 1"
+            },
+            {
+              "key": "bannai26maxsat",
+              "where": "§5"
+            },
+            {
+              "key": "fujie25add",
+              "where": "Thms. 3.1 and 3.2"
+            }
+          ]
+        },
+        {
+          "kind": "sensitivity",
+          "text": "Invariant: $\\gamma(w^R) = \\gamma(w)$.",
+          "cites": [
+            {
+              "key": "bannai26reversal",
+              "where": "§1 and Table 1"
+            }
+          ]
+        }
+      ]
+    },
+    "s": {
+      "claim": "$s$ — smallest substring equation system",
+      "facts": [
+        {
+          "kind": "definition",
+          "text": "A substring equation system (SES) for a string $w \\in \\Sigma^n$ is a triple $(n, \\mathsf{Eq}, \\mathsf{Ch})$. Each element of $\\mathsf{Eq}$ is a pair $(\\{i,j\\},\\ell)$ with $1 \\le i < j \\le n$ and $1 \\le \\ell \\le n-j+1$, representing the equation $w[i..i+\\ell-1] = w[j..j+\\ell-1]$. Each element of $\\mathsf{Ch}$ is a pair $(k,c)$ with $1 \\le k \\le n$ and $c \\in \\Sigma$, representing the equation $w[k] = c$. The system represents $w$ if $w$ satisfies all constraints and is the unique string in $\\Sigma^n$ satisfying them. Its size is $|\\mathsf{Eq}| + |\\mathsf{Ch}|$, and $s(w)$ is the minimum size of an SES that represents $w$.",
+          "cites": [
+            {
+              "key": "shibataBannai26",
+              "where": "Def. 2 and §3"
+            }
+          ]
+        },
+        {
+          "kind": "introduced",
+          "text": "Systems of substring equations: Gawrychowski et al. As a compressed representation, with the measure $s$: Shibata and Bannai.",
+          "cites": [
+            {
+              "key": "gawrychowski20"
+            },
+            {
+              "key": "shibataBannai26",
+              "where": "§1 and Def. 2"
+            }
+          ]
+        },
+        {
+          "kind": "reachable",
+          "status": {
+            "reachable": "yes"
+          },
+          "text": "Reachable: $s \\le b \\le 4s$, and a bidirectional macro scheme of $b$ phrases is an $O(b)$-space encoding.",
+          "cites": [
+            {
+              "key": "shibataBannai26",
+              "where": "Thms. 3 and 14"
+            }
+          ]
+        },
+        {
+          "kind": "compute",
+          "text": "NP-hard, and NP-hard to approximate within $2757/2756$.",
+          "cites": [
+            {
+              "key": "shibataBannai26",
+              "where": "Thm. 13"
+            }
+          ],
+          "complexity": "np_hard"
+        },
+        {
+          "kind": "sensitivity-edit",
+          "table": {
+            "cols": [
+              "substitution",
+              "insertion",
+              "deletion"
+            ],
+            "rows": [
+              [
+                "multiplicative",
+                [
+                  "$\\le 8 + 2/s$",
+                  "$\\le 8$",
+                  "$\\le 8 + 1/s$"
+                ]
+              ],
+              [
+                "additive, in $s$",
+                [
+                  "$\\le 7s + 2$",
+                  "$\\le 7s$",
+                  "$\\le 7s + 1$"
+                ]
+              ]
+            ]
+          },
+          "text": "From $s(T') \\le b(T')$, $b(T) \\le 4s(T)$, and $b(T') \\le 2b(T) + 2$, $2b(T)$ and $2b(T) + 1$ after a substitution, an insertion and a deletion. No lower bound.",
+          "here": true,
+          "cites": [
+            {
+              "key": "shibataBannai26",
+              "where": "Thms. 3 and 14"
+            },
+            {
+              "key": "akagi23",
+              "where": "Thm. 11"
+            }
+          ]
+        },
+        {
+          "kind": "sensitivity",
+          "text": "Invariant: $s(w^R) = s(w)$. Mirroring every constraint of an SES for $w$, $(\\{i,j\\},\\ell) \\mapsto (\\{n+2-i-\\ell,\\ n+2-j-\\ell\\},\\ell)$ and $(k,c) \\mapsto (n+1-k,c)$, gives an SES of the same size that represents $w^R$.",
+          "here": true,
+          "cites": [
+            {
+              "key": "shibataBannai26",
+              "where": "Def. 2"
+            }
+          ]
+        }
+      ]
+    },
+    "b": {
+      "claim": "$b$ — smallest bidirectional macro scheme",
+      "facts": [
+        {
+          "kind": "definition",
+          "text": "A bidirectional macro scheme is a parse of $S[1..n]$ in which a phrase is either a substring that appears elsewhere or an explicit symbol, and sources may be to the left or to the right of their phrases, as long as every symbol can eventually be decoded by following the dependencies between phrases and sources. $b = b(S)$ is the minimum number of phrases of a bidirectional macro scheme for $S[1..n]$.",
+          "cites": [
+            {
+              "key": "survey",
+              "where": "§3.3"
+            },
+            {
+              "key": "storer82"
+            }
+          ]
+        },
+        {
+          "kind": "introduced",
+          "text": "Storer and Szymanski.",
+          "cites": [
+            {
+              "key": "storer82"
+            }
+          ]
+        },
+        {
+          "kind": "reachable",
+          "status": {
+            "reachable": "yes"
+          },
+          "text": "Reachable by definition — the scheme itself is an $O(b)$-space encoding of the string.",
+          "cites": [
+            {
+              "key": "storer82"
+            }
+          ]
+        },
+        {
+          "kind": "open",
+          "status": {
+            "access": "open",
+            "search": "open"
+          },
+          "text": "No efficient access or indexed search is known within $O(b)$ space.",
+          "cites": [
+            {
+              "key": "survey",
+              "where": "Fig. 9"
+            }
+          ]
+        },
+        {
+          "kind": "compute",
+          "text": "NP-hard to find the smallest bidirectional macro scheme.",
+          "cites": [
+            {
+              "key": "gallant82"
+            }
+          ],
+          "complexity": "np_hard"
+        },
+        {
+          "kind": "sensitivity-edit",
+          "table": {
+            "cols": [
+              "substitution",
+              "insertion",
+              "deletion"
+            ],
+            "rows": [
+              [
+                "multiplicative",
+                [
+                  "2",
+                  "2",
+                  "1.5 to 2"
+                ]
+              ],
+              [
+                "additive, in $b$",
+                [
+                  "$b/2 - 1$ to $b + 2$",
+                  "$b/2 - 1$ to $b$",
+                  "$b/2 - 3$ to $b + 1$"
+                ]
+              ],
+              [
+                "additive, in $n$",
+                [
+                  "$\\Theta(\\sqrt n)$",
+                  "$\\Theta(\\sqrt n)$",
+                  "$\\Theta(\\sqrt n)$"
+                ]
+              ]
+            ]
+          },
+          "text": "",
+          "cites": [
+            {
+              "key": "akagi23",
+              "where": "Thms. 9–11"
+            },
+            {
+              "key": "fujie25add",
+              "where": "Thms. 4.1 and 4.2"
+            }
+          ]
+        },
+        {
+          "kind": "sensitivity",
+          "text": "Invariant: $b(w^R) = b(w)$.",
+          "cites": [
+            {
+              "key": "bannai26reversal",
+              "where": "§1 and Table 1"
+            }
+          ]
+        }
+      ]
+    },
+    "rB": {
+      "claim": "$r_B$ — number of equal-letter runs in the bijective BWT",
+      "facts": [
+        {
+          "kind": "definition",
+          "text": "$r_B(w) = |\\mathtt{rle}(\\mathtt{BBWT}(w))|$, the number of equal-letter runs of the bijective BWT of $w$, which is the extended BWT of the factors of the Lyndon factorization of $w$.",
+          "cites": [
+            {
+              "key": "bannai26reversal",
+              "where": "Def. 2"
+            },
+            {
+              "key": "bblSurvey25"
+            }
+          ]
+        },
+        {
+          "kind": "introduced",
+          "text": "The bijective BWT: Gil and Scott.",
+          "cites": [
+            {
+              "key": "gilScott12"
+            },
+            {
+              "key": "bblSurvey25",
+              "where": "§1"
+            }
+          ]
+        },
+        {
+          "kind": "reachable",
+          "status": {
+            "reachable": "yes"
+          },
+          "text": "Every string has a bidirectional macro scheme of size $O(r_B)$, so $O(r_B)$ space suffices to encode it. The construction mirrors the one that turns the RLBWT into a macro scheme, but also needs the fact that $T$ has at most $r_B(T)$ distinct Lyndon factors, to bound the extra references that wrap around at Lyndon-factor boundaries.",
+          "cites": [
+            {
+              "key": "badkobeh24",
+              "where": "Lem. 1"
+            },
+            {
+              "key": "boucher24",
+              "where": "Cor. 4"
+            },
+            {
+              "key": "bblSurvey25",
+              "where": "§5.1, Thm. 13 and Cor. 12"
+            }
+          ]
+        },
+        {
+          "kind": "search",
+          "status": {
+            "search": "yes"
+          },
+          "text": "Counting and locating within $O(r_B)$ words: the BBWT run-length compresses, the bit vector marking the distinct Lyndon factors is entropy-compressed, and an r-index-style adaptation samples the circular suffix array at run borders. Backward search costs $O(m\\log m)$ rank operations rather than $O(m)$, because a Lyndon factorization of the pattern must be tracked.",
+          "cites": [
+            {
+              "key": "bkkp24",
+              "where": "Thms. 4.19–4.21"
+            },
+            {
+              "key": "bblSurvey25",
+              "where": "§4, Thm. 10"
+            }
+          ]
+        },
+        {
+          "kind": "open",
+          "status": {
+            "access": "open"
+          },
+          "text": "No method is known for accessing $S[i]$ efficiently within $O(r_B)$ space, just as for $r$.",
+          "cites": [
+            {
+              "key": "bblSurvey25",
+              "where": "§4"
+            }
+          ]
+        },
+        {
+          "kind": "open",
+          "text": "No tight upper bound is known. $r_B = O(z\\log^2 n)$ carries over from the corresponding bound on $r$, but the sharper $\\delta$-based bounds that give $r = O(\\delta\\log(n/\\delta)\\log\\delta)$ have no $r_B$ counterpart: “tighter bounds for $r_B(T)$ are not yet known”. This is why $r_B$ has no outgoing solid arrow.",
+          "cites": [
+            {
+              "key": "badkobeh24",
+              "where": "Thm. 1"
+            },
+            {
+              "key": "bblSurvey25",
+              "where": "§5.2"
+            },
+            {
+              "key": "kempaKociumaka20",
+              "where": "Thms. 3.2 and 3.7"
+            }
+          ]
+        },
+        {
+          "kind": "compute",
+          "text": "Linear time, by way of a linear-time Lyndon factorization and eBWT construction. Whether $O(n/\\log_\\sigma n)$ time is achievable, as it is for the BWT, is open; so is finding in $o(n^2)$ time the rotation of $T$ that minimises $r_B$.",
+          "cites": [
+            {
+              "key": "bkkp24"
+            },
+            {
+              "key": "bblSurvey25",
+              "where": "§3 and Open problems"
+            }
+          ],
+          "complexity": "linear_time"
+        },
+        {
+          "kind": "sensitivity-edit",
+          "table": {
+            "cols": [
+              "one edit"
+            ],
+            "rows": [
+              [
+                "multiplicative",
+                [
+                  "$\\Omega(\\log n)$ to $O(\\log^3 n)$"
+                ]
+              ],
+              [
+                "additive",
+                [
+                  "$\\Omega(\\sqrt n)$"
+                ]
+              ]
+            ]
+          },
+          "text": "The lower bound uses Lyndon rotations of Fibonacci words. The upper bound: $r_B = O(z\\log^2 n)$, one edit changes $z$ by at most a constant factor, and $z = O(b\\log n)$ with $b = O(r_B)$.",
+          "here": "the upper bound",
+          "cites": [
+            {
+              "key": "jeon25",
+              "where": "Thm. 5; Lem. 47 and Thms. 10–13"
+            },
+            {
+              "key": "bblSurvey25",
+              "where": "Thm. 16"
+            },
+            {
+              "key": "badkobeh24",
+              "where": "Thm. 1"
+            },
+            {
+              "key": "akagi23",
+              "where": "Table 1"
+            },
+            {
+              "key": "nop21",
+              "where": "Thm. 6"
+            }
+          ]
+        },
+        {
+          "kind": "sensitivity",
+          "table": {
+            "rows": [
+              [
+                "multiplicative",
+                [
+                  "$\\Omega(\\log n)$ to $O(\\log^3 n)$"
+                ]
+              ],
+              [
+                "additive",
+                [
+                  "$\\Theta(n)$"
+                ]
+              ]
+            ]
+          },
+          "text": "The upper bound comes from $r_B = \\Omega(\\delta)$, $z = O(\\delta\\log n)$ and $r_B = O(z\\log^2 n)$, with $\\delta$ invariant. A family has $r_B(w^R) - r_B(w) = n/5 - 1$.",
+          "cites": [
+            {
+              "key": "bannai26reversal",
+              "where": "Table 1 and Prop. 15"
+            },
+            {
+              "key": "biagi24"
+            },
+            {
+              "key": "badkobeh24"
+            }
+          ]
+        }
+      ]
+    },
+    "chi": {
+      "claim": "$\\chi$ — size of the smallest suffixient set",
+      "facts": [
+        {
+          "kind": "definition",
+          "text": "A substring $x$ of $w$ is right-maximal if there are two distinct symbols $a, b$ such that $xa$ and $xb$ are substrings of $w$; the substrings $xa$ are then called right-extensions, and $E_r(w)$ is their set. A set $S \\subseteq [1..n]$ is a suffixient set for $w[1..n]$ if for every $x \\in E_r(w)$ there exists $j \\in S$ such that $x$ is a suffix of $w[1..j]$. $\\chi(w) = |\\mathcal{S}|$, where $\\mathcal{S}$ is a smallest suffixient set for $w\\$$.",
+          "cites": [
+            {
+              "key": "fujimaru26",
+              "where": "Defs. 1, 3 and 5"
+            }
+          ]
+        },
+        {
+          "kind": "introduced",
+          "text": "Suffixient sets: Depuydt et al. As a repetitiveness measure: Fujimaru et al.",
+          "cites": [
+            {
+              "key": "depuydt23"
+            },
+            {
+              "key": "fujimaru26",
+              "where": "Def. 5"
+            }
+          ]
+        },
+        {
+          "kind": "reachable",
+          "status": {
+            "reachable": "yes"
+          },
+          "text": "Reachable. An SES of size $O(\\chi)$ exists for every string and is computable in linear time — this disproved the standing conjecture that $\\chi$ is unreachable.",
+          "cites": [
+            {
+              "key": "shibataBannai26",
+              "where": "Thm. 7"
+            }
+          ]
+        },
+        {
+          "kind": "open",
+          "status": {
+            "access": "open"
+          },
+          "text": "Accessibility is open: with a random-access mechanism, $O(\\chi)$ space supports some pattern matching, but efficient access within $O(\\chi)$ space is not established.",
+          "cites": [
+            {
+              "key": "fujimaru26"
+            }
+          ]
+        },
+        {
+          "kind": "compute",
+          "text": "$O(n)$ time and space, online in either direction. Earlier algorithms: Cenzato et al.",
+          "cites": [
+            {
+              "key": "fujimaru26",
+              "where": "Thm. 2 and Thm. 3"
+            },
+            {
+              "key": "cenzato24"
+            }
+          ],
+          "complexity": "linear_time"
+        },
+        {
+          "kind": "sensitivity-edit",
+          "table": {
+            "cols": [
+              "substitution",
+              "insertion",
+              "deletion"
+            ],
+            "rows": [
+              [
+                "additive",
+                [
+                  "$\\Omega(\\sqrt n)$",
+                  "$\\Omega(\\sqrt n)$",
+                  "$\\Omega(\\sqrt n)$"
+                ]
+              ]
+            ]
+          },
+          "text": "Likewise for rotation.",
+          "cites": [
+            {
+              "key": "fujimaru26",
+              "where": "Thm. 1"
+            }
+          ]
+        },
+        {
+          "kind": "sensitivity",
+          "table": {
+            "rows": [
+              [
+                "multiplicative",
+                [
+                  "$4/3 - o(1)$ to 2"
+                ]
+              ],
+              [
+                "additive",
+                [
+                  "$\\Omega(n)$"
+                ]
+              ]
+            ]
+          },
+          "text": "",
+          "cites": [
+            {
+              "key": "fujimaru26"
+            },
+            {
+              "key": "bannai26reversal",
+              "where": "Table 1"
+            }
+          ]
+        },
+        {
+          "kind": "sensitivity-op",
+          "text": "Appending or prepending a single character increases $\\chi$ by at most 2 — which is what makes a linear-time online algorithm for smallest suffixient sets possible.",
+          "cites": [
+            {
+              "key": "fujimaru26"
+            }
+          ]
+        }
+      ]
+    },
+    "c": {
+      "claim": "$c$ — smallest collage system",
+      "facts": [
+        {
+          "kind": "definition",
+          "text": "A collage system is a run-length grammar extended with truncation rules $A \\to B^{[t]}$ and $A \\to {}^{[t]}B$, each of size 2. $c = c(S)$ is the size of the smallest collage system generating $S$.",
+          "cites": [
+            {
+              "key": "survey",
+              "where": "§3.5"
+            },
+            {
+              "key": "kida03"
+            }
+          ]
+        },
+        {
+          "kind": "introduced",
+          "text": "Kida et al., as a unifying framework for compressed pattern matching.",
+          "cites": [
+            {
+              "key": "kida03"
+            }
+          ]
+        },
+        {
+          "kind": "reachable",
+          "status": {
+            "reachable": "yes"
+          },
+          "text": "Reachable — the collage system is itself an $O(c)$-space encoding.",
+          "cites": [
+            {
+              "key": "kida03"
+            }
+          ]
+        },
+        {
+          "kind": "compute",
+          "text": "NP-hard to find the smallest collage system.",
+          "cites": [
+            {
+              "key": "kawamoto24"
+            }
+          ],
+          "complexity": "np_hard"
+        },
+        {
+          "kind": "sensitivity",
+          "text": "Invariant: $c(w^R) = c(w)$.",
+          "cites": [
+            {
+              "key": "bannai26reversal",
+              "where": "§1 and Table 1"
+            }
+          ]
+        }
+      ]
+    },
+    "v": {
+      "claim": "$v$ — size of the lexicographic parse",
+      "facts": [
+        {
+          "kind": "definition",
+          "text": "The lex-parse of $T[1..n]$, with arrays $\\mathit{SA}$, $\\mathit{ISA}$ and $\\mathit{LCP}$, is the partition $T = L_1, \\ldots, L_v$ such that $L_i = T[t_i..t_i+\\ell_i-1]$, with $t_1 = 1$, $t_{i+1} = t_i + \\ell_i$ and $\\ell_i = \\mathit{LCP}[\\mathit{ISA}[t_i]]$, except that if $\\ell_i = 0$ then $\\ell_i = 1$ and $L_i$ is an explicit symbol. The other phrases are copied from $T[s_i..s_i+\\ell_i-1]$, where $s_i = \\mathit{SA}[\\mathit{ISA}[t_i]-1]$.",
+          "cites": [
+            {
+              "key": "nop21",
+              "where": "Def. 11 in arXiv:1803.09517v2"
+            }
+          ]
+        },
+        {
+          "kind": "introduced",
+          "text": "Navarro, Ochoa and Prezza, among their ordered parsings.",
+          "cites": [
+            {
+              "key": "nop21"
+            }
+          ]
+        },
+        {
+          "kind": "reachable",
+          "status": {
+            "reachable": "yes"
+          },
+          "text": "Reachable — the lex-parse is a bidirectional macro scheme, so it encodes the string in $O(v)$ space.",
+          "cites": [
+            {
+              "key": "nop21"
+            }
+          ]
+        },
+        {
+          "kind": "compute",
+          "text": "Computable in linear time from the longest-common-prefix array.",
+          "cites": [
+            {
+              "key": "nop21"
+            }
+          ],
+          "complexity": "linear_time"
+        },
+        {
+          "kind": "sensitivity-edit",
+          "table": {
+            "cols": [
+              "substitution",
+              "insertion",
+              "deletion"
+            ],
+            "rows": [
+              [
+                "multiplicative",
+                [
+                  "$\\Theta(\\log n)$",
+                  "$\\Theta(\\log n)$",
+                  "$\\Theta(\\log n)$"
+                ]
+              ]
+            ]
+          },
+          "text": "The upper bound composes $v \\ge b$ with the sensitivity of $b$; the lower bound uses Fibonacci words.",
+          "cites": [
+            {
+              "key": "nakashima24",
+              "where": "Thms. 4 and 5"
+            }
+          ]
+        },
+        {
+          "kind": "sensitivity",
+          "table": {
+            "rows": [
+              [
+                "multiplicative",
+                [
+                  "$\\Theta(\\log n)$"
+                ]
+              ],
+              [
+                "additive",
+                [
+                  "$\\Theta(n)$"
+                ]
+              ]
+            ]
+          },
+          "text": "The upper bound follows from $\\delta \\le v = O(\\delta\\log n)$ with $\\delta$ invariant. A family has $v(w^R) - v(w) = (n+2)/6 - 1$.",
+          "cites": [
+            {
+              "key": "bannai26reversal",
+              "where": "Table 1 and Props. 29 and 34"
+            },
+            {
+              "key": "knp23"
+            },
+            {
+              "key": "nop21"
+            }
+          ]
+        },
+        {
+          "kind": "sensitivity-op",
+          "text": "Alphabet ordering: changing the order of the alphabet also moves $v$ by $\\Theta(\\log n)$, tight, again witnessed by Fibonacci words. $v$ is one of the few measures here that depends on the alphabet order at all — $r$ and $r_B$ are the others.",
+          "cites": [
+            {
+              "key": "nakashima24",
+              "where": "Thms. 4 and 19"
+            }
+          ]
+        }
+      ]
+    },
+    "z": {
+      "claim": "$z$ — size of the Lempel–Ziv parse",
+      "facts": [
+        {
+          "kind": "definition",
+          "text": "$S[1..n]$ is parsed left to right: the phrase that starts at position $i$ is the longest prefix $S[i..j]$ of $S[i..n]$ that appears starting to the left of $i$, or the explicit symbol $S[i]$ if there is none. $z = z(S)$ is the number of phrases into which $S$ is parsed.",
+          "cites": [
+            {
+              "key": "survey",
+              "where": "§3.2.2"
+            },
+            {
+              "key": "lempelZiv76"
+            }
+          ]
+        },
+        {
+          "kind": "introduced",
+          "text": "Lempel and Ziv.",
+          "cites": [
+            {
+              "key": "lempelZiv76"
+            },
+            {
+              "key": "zivLempel77"
+            }
+          ]
+        },
+        {
+          "kind": "reachable",
+          "status": {
+            "reachable": "yes"
+          },
+          "text": "Reachable: the triplet encoding stores the string in $O(z\\log n)$ bits, i.e. $O(z)$ words.",
+          "cites": [
+            {
+              "key": "zivLempel77"
+            }
+          ]
+        },
+        {
+          "kind": "open",
+          "status": {
+            "access": "open",
+            "search": "open"
+          },
+          "text": "No efficient access or indexed search is known within $O(z)$ space.",
+          "cites": [
+            {
+              "key": "survey",
+              "where": "Fig. 9"
+            }
+          ]
+        },
+        {
+          "kind": "compute",
+          "text": "The parse can be built in $O(n)$ time.",
+          "cites": [
+            {
+              "key": "rodeh81"
+            },
+            {
+              "key": "storer82"
+            }
+          ],
+          "complexity": "linear_time"
+        },
+        {
+          "kind": "sensitivity-edit",
+          "table": {
+            "cols": [
+              "substitution",
+              "insertion",
+              "deletion"
+            ],
+            "rows": [
+              [
+                "multiplicative",
+                [
+                  "3",
+                  "2",
+                  "3"
+                ]
+              ],
+              [
+                "additive, in $n$",
+                [
+                  "$\\Theta(n^{2/3})$",
+                  "$\\Theta(n^{2/3})$",
+                  "$\\Theta(n^{2/3})$"
+                ]
+              ]
+            ]
+          },
+          "text": "Multiplicative bounds are tight. If every phrase ends with an explicit character, the multiplicative sensitivity is 2 for all three.",
+          "cites": [
+            {
+              "key": "akagi23",
+              "where": "Thms. 20 and 21; Thms. 15 and 17 for the other variant"
+            },
+            {
+              "key": "fujie25add",
+              "where": "Thms. 5.1 and 5.2"
+            }
+          ]
+        },
+        {
+          "kind": "sensitivity",
+          "table": {
+            "rows": [
+              [
+                "multiplicative",
+                [
+                  "$\\Theta(\\log n)$"
+                ]
+              ],
+              [
+                "additive",
+                [
+                  "$\\Theta(n)$"
+                ]
+              ]
+            ]
+          },
+          "text": "The upper bound follows from $\\gamma \\le z = O(\\gamma\\log n)$ with $\\gamma$ invariant; the lower bound supersedes an earlier $3 - o(1)$. A family has $z(w^R) - z(w) = (n+2)/6 - 1$.",
+          "cites": [
+            {
+              "key": "shibataFujie26",
+              "where": "Thms. 9, 13 and 14"
+            },
+            {
+              "key": "bannai26reversal",
+              "where": "Table 1 and Props. 21 and 25"
+            },
+            {
+              "key": "constantinescu08"
+            }
+          ]
+        },
+        {
+          "kind": "sensitivity-op",
+          "text": "Under morphisms: the Lempel-Ziv complexity of fixed points of morphisms was characterised well before sensitivity was named as such.",
+          "cites": [
+            {
+              "key": "constantinescuIlie06"
+            }
+          ]
+        }
+      ]
+    },
+    "ell": {
+      "claim": "$\\ell$ — smallest L-system",
+      "facts": [
+        {
+          "kind": "definition",
+          "text": "An L-system is a tuple $(\\Sigma, \\varphi, \\tau, s, d, n)$, where $\\Sigma$ is the alphabet, $\\varphi$ is the set of rules (an endomorphism on $\\Sigma^*$ with no $\\varepsilon$-rules), $\\tau$ is a coding on $\\Sigma^*$ and $s \\in \\Sigma^+$ is the axiom; the unique string it generates is $\\tau(\\varphi^d(s))[1:n]$. Its size is $\\mathit{size}(\\varphi) + |s| + |\\Sigma| + 2$. $\\ell$ is the size of the smallest L-system generating $w$.",
+          "cites": [
+            {
+              "key": "navUrbina21"
+            },
+            {
+              "key": "navUrbina25",
+              "where": "§2 and Def. 2, read in arXiv:2206.01688"
+            }
+          ]
+        },
+        {
+          "kind": "introduced",
+          "text": "Navarro and Urbina.",
+          "cites": [
+            {
+              "key": "navUrbina21"
+            }
+          ]
+        },
+        {
+          "kind": "reachable",
+          "status": {
+            "reachable": "yes"
+          },
+          "text": "Reachable — the L-system description is an $O(\\ell)$-space encoding.",
+          "cites": [
+            {
+              "key": "navUrbina25"
+            }
+          ]
+        },
+        {
+          "kind": "sensitivity",
+          "text": "Open. Navarro and Urbina, who define $\\ell$, call its behaviour under reversal non-trivial to analyse, and prove only that prepending a symbol costs $O(1)$. The reversal paper leaves $\\ell$ out of Table 1, though it lists $\\nu$ as fully symmetric. The difficulty is the length cut: an L-system generates the prefix $w = \\tau(\\varphi^d(s))[1..n]$, and reversing every rule of $\\varphi$ generates the reverse of the whole string $\\tau(\\varphi^d(s))$, in which $w^R$ is a suffix rather than a prefix. Known results give only $\\ell(w^R) = O(g(w))$, from $\\ell = O(g)$ and the symmetry of $g$, and that can be $\\Omega(\\sqrt n)$ times $\\ell(w)$, since $\\delta \\le g$ and $\\delta = \\Theta(\\ell\\sqrt n)$ on some strings. No source consulted gives a string whose reversal increases $\\ell$. The account of the difficulty and the bound $\\ell(w^R) = O(g(w))$ are made here, not in either paper.",
+          "here": "the account of the difficulty and the bound $\\ell(w^R) = O(g(w))$",
+          "cites": [
+            {
+              "key": "navUrbina25",
+              "where": "§3.3 and Prop. 1; Lems. 2 and 3"
+            },
+            {
+              "key": "bannai26reversal",
+              "where": "Table 1 and §1, for the symmetry of ν and g"
+            }
+          ]
+        }
+      ]
+    },
+    "zno": {
+      "claim": "$z_{no}$ — Lempel–Ziv without overlaps",
+      "facts": [
+        {
+          "kind": "definition",
+          "text": "As $z$, but the source $S[i'..j']$ of a phrase $S[i..j]$ must be completely contained in $S[1..i-1]$: it must hold that $j' < i$, not just $i' < i$. $z_{no}$ is the number of phrases obtained, $no$ standing for no overlap between phrases and their sources.",
+          "cites": [
+            {
+              "key": "survey",
+              "where": "§3.2.3"
+            },
+            {
+              "key": "storer82"
+            }
+          ]
+        },
+        {
+          "kind": "introduced",
+          "text": "The non-overlapping variant, with greedy parsing again optimal.",
+          "cites": [
+            {
+              "key": "storer82",
+              "where": "Thm. 10 with p = 1"
+            }
+          ]
+        },
+        {
+          "kind": "reachable",
+          "status": {
+            "reachable": "yes"
+          },
+          "text": "Reachable, by the same triplet encoding as $z$.",
+          "cites": [
+            {
+              "key": "survey",
+              "where": "§3.2.3"
+            }
+          ]
+        },
+        {
+          "kind": "compute",
+          "text": "Linear-time parsing is also possible for the non-overlapping variant.",
+          "cites": [
+            {
+              "key": "crochemore12"
+            }
+          ],
+          "complexity": "linear_time"
+        },
+        {
+          "kind": "sensitivity-edit",
+          "table": {
+            "cols": [
+              "substitution",
+              "insertion",
+              "deletion"
+            ],
+            "rows": [
+              [
+                "multiplicative",
+                [
+                  "3",
+                  "2",
+                  "3"
+                ]
+              ],
+              [
+                "additive, in $n$",
+                [
+                  "$\\Theta(n^{2/3})$",
+                  "$\\Theta(n^{2/3})$",
+                  "$\\Theta(n^{2/3})$"
+                ]
+              ]
+            ]
+          },
+          "text": "Multiplicative bounds are tight. If every phrase ends with an explicit character, the multiplicative sensitivity is 2 for all three.",
+          "cites": [
+            {
+              "key": "akagi23",
+              "where": "Thms. 18 and 19; Thms. 12 and 14 for the other variant"
+            },
+            {
+              "key": "fujie25add",
+              "where": "Thms. 5.1 and 5.2"
+            }
+          ]
+        },
+        {
+          "kind": "sensitivity",
+          "table": {
+            "rows": [
+              [
+                "multiplicative",
+                [
+                  "$\\Theta(\\log n)$"
+                ]
+              ],
+              [
+                "additive",
+                [
+                  "$\\Theta(n)$"
+                ]
+              ]
+            ]
+          },
+          "text": "The lower bound: on Shibata and Fujie's family for $z$ a repeated substring recurs only in a different block (their Property 3), so no source can overlap its phrase, and their bounds for $z$ hold for $z_{no}$ too. The upper bound is as for $z$.",
+          "here": "the multiplicative lower bound",
+          "cites": [
+            {
+              "key": "shibataFujie26",
+              "where": "Property 3 and Thms. 9 and 13"
+            },
+            {
+              "key": "bannai26reversal",
+              "where": "Table 1 and Props. 21 and 25"
+            }
+          ]
+        }
+      ]
+    },
+    "r": {
+      "claim": "$r$ — number of equal-letter runs in the BWT",
+      "facts": [
+        {
+          "kind": "definition",
+          "text": "$r = r(S)$ is the number of equal-symbol runs in $S^{bwt}$, the Burrows–Wheeler transform of $S$, where $S$ ends with an end marker $\\$$ smaller than every other symbol.",
+          "cites": [
+            {
+              "key": "survey",
+              "where": "§3.6"
+            },
+            {
+              "key": "burrows94"
+            }
+          ]
+        },
+        {
+          "kind": "introduced",
+          "text": "The Burrows–Wheeler transform: Burrows and Wheeler.",
+          "cites": [
+            {
+              "key": "burrows94"
+            }
+          ]
+        },
+        {
+          "kind": "search",
+          "status": {
+            "search": "yes"
+          },
+          "text": "Indexed search within $O(r)$ space — the r-index.",
+          "cites": [
+            {
+              "key": "gnp18soda"
+            },
+            {
+              "key": "gnp20"
+            }
+          ]
+        },
+        {
+          "kind": "open",
+          "status": {
+            "access": "open"
+          },
+          "text": "Whether $S[i]$ can be accessed efficiently within $O(r)$ space is open.",
+          "cites": [
+            {
+              "key": "survey",
+              "where": "§3.12"
+            }
+          ]
+        },
+        {
+          "kind": "compute",
+          "text": "The BWT follows from the suffix array in linear time. (Choosing the alphabet order that minimises $r$ is, separately, NP-hard: the decision version is NP-complete.)",
+          "cites": [
+            {
+              "key": "burrows94"
+            },
+            {
+              "key": "bentley20",
+              "where": "abstract"
+            }
+          ],
+          "complexity": "linear_time"
+        },
+        {
+          "kind": "sensitivity-edit",
+          "table": {
+            "cols": [
+              "one edit"
+            ],
+            "rows": [
+              [
+                "multiplicative",
+                [
+                  "$\\Omega(\\log n)$ to $O(\\log n\\log r)$"
+                ]
+              ],
+              [
+                "additive",
+                [
+                  "$\\Omega(\\sqrt n)$"
+                ]
+              ]
+            ]
+          },
+          "text": "The lower bound: one character appended to a Lyndon rotation of a Fibonacci word takes $r$ from $O(1)$ to $\\Omega(\\log n)$. For this figure's $r$, taken on $T\\$$, prepending a character changes $r$ by at most 2.",
+          "cites": [
+            {
+              "key": "giuliani21"
+            },
+            {
+              "key": "giulianiBit25",
+              "where": "Props. 33 and 35"
+            },
+            {
+              "key": "akagi23",
+              "where": "Cors. 2 and 3; footnote 1"
+            },
+            {
+              "key": "bblSurvey25",
+              "where": "§5.3.2"
+            }
+          ]
+        },
+        {
+          "kind": "sensitivity",
+          "table": {
+            "rows": [
+              [
+                "multiplicative",
+                [
+                  "$\\Omega(\\log n)$ to $O(\\log^2 n)$"
+                ]
+              ],
+              [
+                "additive",
+                [
+                  "$\\Theta(n)$"
+                ]
+              ]
+            ]
+          },
+          "text": "A family has $r(w^R) - r(w) = n/5$. The same holds for $r_\\$$.",
+          "cites": [
+            {
+              "key": "bannai26reversal",
+              "where": "Table 1 and Props. 10 and 11"
+            },
+            {
+              "key": "giuliani21"
+            },
+            {
+              "key": "kempaKociumaka20"
+            },
+            {
+              "key": "romana23"
+            }
+          ]
+        },
+        {
+          "kind": "sensitivity-op",
+          "text": "Under morphisms, for $r$ of the BWT without an end marker: for binary alphabets, the injective morphisms that preserve $r$ up to a bounded additive increase are exactly the primitivity-preserving ones, and whether a given binary morphism has bounded BWT-run sensitivity is decidable in polynomial time.",
+          "cites": [
+            {
+              "key": "fici25",
+              "where": "Thms. 38 and 39"
+            }
+          ]
+        }
+      ]
+    },
+    "zend": {
+      "claim": "$z_{end}$ — smallest LZ-End-like parse",
+      "facts": [
+        {
+          "kind": "definition",
+          "text": "$z_{end}$ is the size of the smallest parsing in which every phrase is either an individual symbol or occurs earlier ending at a phrase boundary.",
+          "cites": [
+            {
+              "key": "survey",
+              "where": "§3.2.3"
+            }
+          ]
+        },
+        {
+          "kind": "introduced",
+          "text": "Defined in the survey as the optimal parse under the LZ-End restriction — sources must end at a phrase boundary — as opposed to the greedy $z_e$ of Kreft & Navarro.",
+          "cites": [
+            {
+              "key": "survey",
+              "where": "§3.2.3"
+            },
+            {
+              "key": "kreft13"
+            }
+          ]
+        },
+        {
+          "kind": "access",
+          "status": {
+            "access": "yes",
+            "search": "yes"
+          },
+          "text": "Efficient access and indexed search within $O(z_{end})$ space. Access takes $O(\\log^2(n/z_{end}))$ time: Boneh and Gawrychowski's structure takes any LZ-End factorization, not only the greedy one.",
+          "cites": [
+            {
+              "key": "survey",
+              "where": "§3.12 and Fig. 9"
+            },
+            {
+              "key": "bonehGawrychowski26",
+              "where": "Thm. 1.1 and §2"
+            }
+          ]
+        },
+        {
+          "kind": "compute",
+          "text": "NP-complete, by reduction from vertex cover over an alphabet that grows with the input.",
+          "cites": [
+            {
+              "key": "bannai23",
+              "where": "Thms. 3 and 4; §4"
+            }
+          ],
+          "complexity": "np_hard"
+        },
+        {
+          "kind": "sensitivity",
+          "table": {
+            "rows": [
+              [
+                "multiplicative",
+                [
+                  "$5/4 - o(1)$ to $O(\\log n)$"
+                ]
+              ],
+              [
+                "additive",
+                [
+                  "$\\Theta(n)$"
+                ]
+              ]
+            ]
+          },
+          "text": "The paper's table lists 1 as the lower bound; its family for the additive bound gives $5/4$.",
+          "here": "the lower bound $5/4$",
+          "cites": [
+            {
+              "key": "bannai26reversal",
+              "where": "Table 1, Lems. 23 and 24, Prop. 25"
+            }
+          ]
+        }
+      ]
+    },
+    "grl": {
+      "claim": "$g_{rl}$ — smallest run-length grammar",
+      "facts": [
+        {
+          "kind": "definition",
+          "text": "A run-length grammar is a context-free grammar that may also have run-length rules $A \\to X^t$, each of size 2. $g_{rl} = g_{rl}(S)$ is the size of the smallest run-length grammar that generates $S$.",
+          "cites": [
+            {
+              "key": "survey",
+              "where": "§3.4.1"
+            },
+            {
+              "key": "nishimoto16"
+            }
+          ]
+        },
+        {
+          "kind": "introduced",
+          "text": "Nishimoto et al.",
+          "cites": [
+            {
+              "key": "nishimoto16"
+            }
+          ]
+        },
+        {
+          "kind": "reachable",
+          "status": {
+            "reachable": "yes"
+          },
+          "text": "Reachable — the grammar is an $O(g_{rl})$-space encoding.",
+          "cites": [
+            {
+              "key": "nishimoto16"
+            }
+          ]
+        },
+        {
+          "kind": "access",
+          "status": {
+            "access": "yes"
+          },
+          "text": "$O(\\log n)$-time access within $O(g_{rl})$ space, via the grammar machinery of the context-free case adapted to run-length rules.",
+          "cites": [
+            {
+              "key": "bille15"
+            },
+            {
+              "key": "christiansen21"
+            },
+            {
+              "key": "belNav15"
+            }
+          ]
+        },
+        {
+          "kind": "search",
+          "status": {
+            "search": "yes"
+          },
+          "text": "Indexed search in $O(m\\log n + occ\\log^\\epsilon n)$ time, for any constant $\\epsilon > 0$, within $O(g_{rl})$ space.",
+          "cites": [
+            {
+              "key": "christiansen21",
+              "where": "Thm. A.4"
+            }
+          ]
+        },
+        {
+          "kind": "compute",
+          "text": "NP-hard.",
+          "cites": [
+            {
+              "key": "kawamoto24"
+            }
+          ],
+          "complexity": "np_hard"
+        },
+        {
+          "kind": "sensitivity",
+          "text": "Invariant: $g_{rl}(w^R) = g_{rl}(w)$.",
+          "cites": [
+            {
+              "key": "bannai26reversal",
+              "where": "§1 and Table 1"
+            }
+          ]
+        }
+      ]
+    },
+    "ze": {
+      "claim": "$z_e$ — the LZ-End parse",
+      "facts": [
+        {
+          "kind": "definition",
+          "text": "The number of phrases of the LZ-End parse: the greedy parse of $z$ with the previous occurrence of each phrase $S[i..j]$ forced to end at a phrase boundary.",
+          "cites": [
+            {
+              "key": "survey",
+              "where": "§3.2.3"
+            },
+            {
+              "key": "kreft13"
+            }
+          ]
+        },
+        {
+          "kind": "introduced",
+          "text": "Kreft and Navarro, first at DCC 2010.",
+          "cites": [
+            {
+              "key": "kreft13"
+            }
+          ]
+        },
+        {
+          "kind": "access",
+          "status": {
+            "access": "yes"
+          },
+          "text": "Random access to any position in $O(\\log^2(n/z_e))$ time within $O(z_e)$ space, and a substring $S[i..j]$ in $O(j - i + \\log^2(n/z_e))$ time; each structure is built deterministically from the parse in $O(z_e\\log^2(n/z_e))$ time. Kempa and Saha first showed that $O(z_e)$ space allows $O(\\log^4 n\\log\\log n)$ access, by an existence argument, and proved the bound $z_e = O(z\\log^2(n/z))$.",
+          "cites": [
+            {
+              "key": "bonehGawrychowski26",
+              "where": "Thms. 1.1 and 1.2"
+            },
+            {
+              "key": "kempaSaha22",
+              "where": "Thm. 4.1 and Cor. 3.1"
+            }
+          ]
+        },
+        {
+          "kind": "bound",
+          "text": "Every string satisfies $z_e = O\\big(z\\,\\frac{\\log^2(n/z)}{\\log\\log(n/z)}\\big)$, improving Kempa and Saha's $z_e = O(z\\log^2(n/z))$ by a doubly logarithmic factor. Fujimaru et al. apply it in this form to the greedy LZ-End parse drawn here.",
+          "cites": [
+            {
+              "key": "gkm23"
+            },
+            {
+              "key": "fujimaru26",
+              "where": "proof of Lem. 18"
+            }
+          ]
+        },
+        {
+          "kind": "compute",
+          "text": "The greedy LZ-End parse can be computed in linear time.",
+          "cites": [
+            {
+              "key": "kempaKosolobov17"
+            }
+          ],
+          "complexity": "linear_time"
+        },
+        {
+          "kind": "sensitivity-edit",
+          "table": {
+            "cols": [
+              "substitution",
+              "insertion",
+              "deletion"
+            ],
+            "rows": [
+              [
+                "multiplicative",
+                [
+                  "2 to $O(\\log^2(n/\\delta))$",
+                  "2 to $O(\\log^2(n/\\delta))$",
+                  "2 to $O(\\log^2(n/\\delta))$"
+                ]
+              ],
+              [
+                "additive, in $n$",
+                [
+                  "$\\Omega(n^{2/3})$",
+                  "$\\Omega(n^{2/3})$",
+                  "$\\Omega(n^{2/3})$"
+                ]
+              ]
+            ]
+          },
+          "text": "The lower bound 2 is shown for Kreft and Navarro's original LZ-End, which ends every phrase with an explicit character.",
+          "cites": [
+            {
+              "key": "akagi23",
+              "where": "Thm. 22 and Cor. 4"
+            },
+            {
+              "key": "fujie25add",
+              "where": "Thm. 5.1 and Table 1"
+            }
+          ]
+        },
+        {
+          "kind": "sensitivity",
+          "table": {
+            "rows": [
+              [
+                "multiplicative",
+                [
+                  "$5/4 - o(1)$ to $O(\\log^2 n)$"
+                ]
+              ],
+              [
+                "additive",
+                [
+                  "$\\Theta(n)$"
+                ]
+              ]
+            ]
+          },
+          "text": "The upper bound follows from $z_e = O(\\delta\\log^2 n)$ with $\\delta$ invariant. The paper's table lists 1 as the lower bound; its family for the additive bound has the same factorization under every Lempel–Ziv variant, and gives $5/4$.",
+          "here": "the lower bound $5/4$",
+          "cites": [
+            {
+              "key": "bannai26reversal",
+              "where": "Table 1, Lems. 23 and 24, Prop. 25"
+            },
+            {
+              "key": "kempaSaha22"
+            }
+          ]
+        }
+      ]
+    },
+    "dlog": {
+      "derived": true,
+      "claim": "$\\delta\\log(n/\\delta)$",
+      "gloss": "The optimal space as a function of $\\delta$ alone.",
+      "facts": [
+        {
+          "kind": "introduced",
+          "text": "Shown reachable, and optimal as a function of $\\delta$: for every $2 \\le \\delta \\le n$ some families need $\\Omega(\\delta\\log(n/\\delta))$ space.",
+          "cites": [
+            {
+              "key": "knp23",
+              "where": "Thm. V.20 for the grammar; Thm. IV.5 for optimality"
+            }
+          ]
+        },
+        {
+          "kind": "access",
+          "status": {
+            "access": "yes",
+            "search": "yes"
+          },
+          "text": "Efficient access and indexed search within $O(\\delta\\log(n/\\delta))$ space.",
+          "cites": [
+            {
+              "key": "knp23",
+              "where": "Cor. VI.1"
+            },
+            {
+              "key": "christiansen21",
+              "where": "Thms. A.1, A.3 and A.4"
+            }
+          ]
+        }
+      ]
+    },
+    "g": {
+      "claim": "$g$ — smallest context-free grammar",
+      "facts": [
+        {
+          "kind": "definition",
+          "text": "$g = g(S)$ is the size of the smallest context-free grammar that generates only $S$, the size of a grammar being the sum of the lengths of the right-hand sides of its rules.",
+          "cites": [
+            {
+              "key": "survey",
+              "where": "§3.4"
+            }
+          ]
+        },
+        {
+          "kind": "introduced",
+          "text": "Kieffer and Yang; the idea traces back to Rubin.",
+          "cites": [
+            {
+              "key": "kieffer00"
+            },
+            {
+              "key": "rubin76"
+            }
+          ]
+        },
+        {
+          "kind": "reachable",
+          "status": {
+            "reachable": "yes"
+          },
+          "text": "Reachable: the grammar is an $O(g)$-space encoding.",
+          "cites": [
+            {
+              "key": "kieffer00"
+            }
+          ]
+        },
+        {
+          "kind": "bound",
+          "text": "Known upper bounds on $g$ itself: $z_{no} \\le g = O(z_{no}\\log(n/z_{no}))$, and the sharper $g = O(z\\log(n/z))$.",
+          "cites": [
+            {
+              "key": "rytter03"
+            },
+            {
+              "key": "charikar05"
+            },
+            {
+              "key": "gawrychowski11",
+              "where": "Lem. 8"
+            }
+          ]
+        },
+        {
+          "kind": "tight",
+          "text": "The bound $g = O(z_{no}\\log(n/z_{no}))$ is tight in the worst case: there are binary strings with $g = \\Omega(z_{no}\\log n)$. Earlier constructions reached only $\\Omega(z_{no}\\log n/\\log\\log n)$.",
+          "cites": [
+            {
+              "key": "bille26end",
+              "where": "Cor. 2.3"
+            },
+            {
+              "key": "charikar05"
+            },
+            {
+              "key": "hucke16"
+            }
+          ]
+        },
+        {
+          "kind": "access",
+          "status": {
+            "access": "yes"
+          },
+          "text": "$S[i]$ in $O(\\log n)$ time within $O(g)$ space, for arbitrary (unbalanced) grammars, via heavy-path decomposition.",
+          "cites": [
+            {
+              "key": "bille15"
+            }
+          ]
+        },
+        {
+          "kind": "search",
+          "status": {
+            "search": "yes"
+          },
+          "text": "Grammar-based self-indexes within $O(g)$ space. The optimal-time variant, searching in $O(m + occ)$, uses $O(\\gamma\\log(n/\\gamma)\\log^\\epsilon n)$ space rather than $O(g)$.",
+          "cites": [
+            {
+              "key": "claude12"
+            },
+            {
+              "key": "claude21"
+            },
+            {
+              "key": "christiansen21",
+              "where": "Thm. 6.12"
+            }
+          ]
+        },
+        {
+          "kind": "compute",
+          "text": "NP-complete to find the smallest grammar.",
+          "cites": [
+            {
+              "key": "storer82"
+            },
+            {
+              "key": "charikar05"
+            }
+          ],
+          "complexity": "np_hard"
+        },
+        {
+          "kind": "sensitivity-edit",
+          "table": {
+            "cols": [
+              "substitution",
+              "insertion",
+              "deletion"
+            ],
+            "rows": [
+              [
+                "multiplicative",
+                [
+                  "$\\le 2$",
+                  "$\\le 2$",
+                  "$\\le 2$"
+                ]
+              ]
+            ]
+          },
+          "text": "No lower bound is known.",
+          "cites": [
+            {
+              "key": "akagi23",
+              "where": "Thm. 26"
+            }
+          ]
+        },
+        {
+          "kind": "sensitivity",
+          "text": "Invariant: $g(w^R) = g(w)$.",
+          "cites": [
+            {
+              "key": "bannai26reversal",
+              "where": "§1 and Table 1"
+            }
+          ]
+        }
+      ]
+    },
+    "glog": {
+      "derived": true,
+      "claim": "$\\gamma\\log(n/\\gamma)$",
+      "gloss": "Space in which every string can be encoded, accessed and indexed given an attractor of size $\\gamma$.",
+      "facts": [
+        {
+          "kind": "introduced",
+          "text": "$O(\\gamma\\log(n/\\gamma))$ space suffices to encode the string and access any symbol in logarithmic time.",
+          "cites": [
+            {
+              "key": "kempaPrezza18",
+              "where": "Thms. 3.12 and 5.3"
+            }
+          ]
+        },
+        {
+          "kind": "search",
+          "status": {
+            "search": "yes"
+          },
+          "text": "Indexed search within $O(\\gamma\\log(n/\\gamma))$ space, locating the occurrences in $O(m + (occ+1)\\log^\\epsilon n)$ time; optimal-time locating needs $O(\\gamma\\log(n/\\gamma)\\log^\\epsilon n)$ space.",
+          "cites": [
+            {
+              "key": "christiansen21",
+              "where": "abstract; Thm. 6.12 for optimal time"
+            }
+          ]
+        }
+      ]
+    },
+    "e": {
+      "claim": "$e$ — size of the CDAWG",
+      "facts": [
+        {
+          "kind": "definition",
+          "text": "The CDAWG of $S$ is obtained by merging all the identical subtrees of the suffix tree of $S$. $e$ is its number of nodes plus edges.",
+          "cites": [
+            {
+              "key": "survey",
+              "where": "§3.8"
+            },
+            {
+              "key": "blumer87"
+            }
+          ]
+        },
+        {
+          "kind": "introduced",
+          "text": "Blumer et al.",
+          "cites": [
+            {
+              "key": "blumer87"
+            }
+          ]
+        },
+        {
+          "kind": "access",
+          "status": {
+            "access": "yes"
+          },
+          "text": "Access and label extraction within $O(e)$ space.",
+          "cites": [
+            {
+              "key": "belCunial17"
+            }
+          ]
+        },
+        {
+          "kind": "search",
+          "status": {
+            "search": "yes"
+          },
+          "text": "Indexed search within $O(e)$ space. All suffix-tree operations except following implicit Weiner links also fit in $O(e)$; the full set takes $O(e(S) + e(S^{rev}))$.",
+          "cites": [
+            {
+              "key": "bcgpr15",
+              "where": "Thm. 4"
+            },
+            {
+              "key": "belCunial17b",
+              "where": "abstract and §2.4"
+            }
+          ]
+        },
+        {
+          "kind": "compute",
+          "text": "The CDAWG is built in linear time.",
+          "cites": [
+            {
+              "key": "blumer87"
+            }
+          ],
+          "complexity": "linear_time"
+        },
+        {
+          "kind": "sensitivity-edit",
+          "table": {
+            "cols": [
+              "substitution",
+              "insertion",
+              "deletion"
+            ],
+            "rows": [
+              [
+                "multiplicative",
+                [
+                  "2 to 8",
+                  "2 to 8",
+                  "2 to 8"
+                ]
+              ]
+            ]
+          },
+          "text": "After one edit the CDAWG has at most $8e + 4$ edges.",
+          "cites": [
+            {
+              "key": "hamai26",
+              "where": "Thm. 1"
+            },
+            {
+              "key": "akagi23",
+              "where": "Thm. 31"
+            }
+          ]
+        },
+        {
+          "kind": "sensitivity",
+          "table": {
+            "rows": [
+              [
+                "multiplicative",
+                [
+                  "$\\Theta(\\sqrt n)$"
+                ]
+              ],
+              [
+                "additive",
+                [
+                  "$\\Omega(n)$"
+                ]
+              ]
+            ]
+          },
+          "text": "",
+          "cites": [
+            {
+              "key": "inenagaKosolobov24"
+            },
+            {
+              "key": "bannai26reversal",
+              "where": "Table 1; Prop. 36 in the full version"
+            }
+          ]
+        }
+      ]
+    },
+    "dlog2": {
+      "derived": true,
+      "claim": "$\\delta\\log^2(n/\\delta)$",
+      "gloss": "Upper bound on the LZ-End parse in terms of $\\delta$.",
+      "facts": [
+        {
+          "kind": "introduced",
+          "text": "Arises as the bound $z_e = O(\\delta\\log^2(n/\\delta))$.",
+          "cites": [
+            {
+              "key": "kempaSaha22"
+            }
+          ]
+        }
+      ]
+    },
+    "nHk": {
+      "derived": true,
+      "claim": "$n H_k / \\log n$ — kth order empirical entropy",
+      "gloss": "The classical statistical compressibility bound, expressed in words of $\\log n$ bits.",
+      "facts": [
+        {
+          "kind": "introduced",
+          "text": "Empirical entropy of individual strings, in the form used to analyse the BWT. Empirical entropy was already in use before, in analyses of Lempel–Ziv.",
+          "cites": [
+            {
+              "key": "manzini01"
+            },
+            {
+              "key": "survey",
+              "where": "§3.2.4"
+            }
+          ]
+        },
+        {
+          "kind": "reachable",
+          "status": {
+            "reachable": "yes"
+          },
+          "text": "Reached by grammar compression: an irreducible grammar is encoded in $nH_k + o(n\\log\\sigma)$ bits for every $k = o(\\log_\\sigma n)$.",
+          "cites": [
+            {
+              "key": "kieffer00"
+            },
+            {
+              "key": "ochoa19",
+              "where": "Thm. 1"
+            }
+          ]
+        }
+      ]
+    },
+    "dloglog": {
+      "derived": true,
+      "claim": "$\\delta\\log(n/\\delta)\\log\\delta$",
+      "gloss": "Upper bound on the number of BWT runs in terms of $\\delta$.",
+      "facts": [
+        {
+          "kind": "introduced",
+          "text": "Arises from the bound $r = O(\\delta\\log\\delta\\max(1, \\log\\frac{n}{\\delta\\log\\delta}))$, which is tight for every $\\delta$. The node shows the simpler form $\\delta\\log(n/\\delta)\\log\\delta$ the survey uses, which is weaker when $\\delta$ is large.",
+          "cites": [
+            {
+              "key": "kempaKociumaka20",
+              "where": "Thm. 3.7; Thm. 4.3 for tightness"
+            }
+          ]
+        }
+      ]
+    },
+    "nlogs": {
+      "derived": true,
+      "claim": "$n / \\log_\\sigma n$ — plain size",
+      "gloss": "The size of the string in words; the incompressible baseline any compressor must beat.",
+      "facts": [
+        {
+          "kind": "introduced",
+          "text": "Not a compressibility measure so much as the baseline. Grammars satisfying mild conditions always have size $O(n/\\log_\\sigma n)$.",
+          "cites": [
+            {
+              "key": "kieffer00"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "edges": {
+    "delta-gamma": {
+      "from": "delta",
+      "to": "gamma",
+      "relation": "O",
+      "claim": "$\\delta = O(\\gamma)$",
+      "facts": [
+        {
+          "kind": "bound",
+          "text": "$\\delta(S) \\le \\gamma(S)$ for every string: each substring of length $k$ has a copy covering an attractor position, so $S(k) \\le k\\gamma$.",
+          "cites": [
+            {
+              "key": "christiansen21"
+            }
+          ]
+        },
+        {
+          "kind": "separation",
+          "text": "For every length $n$ and every $\\delta \\in [2..n]$ there is a string with that $\\delta$ and $\\gamma = \\Omega(\\delta\\log(n/\\delta))$: copies of [$S_m$](families/knp-s.html) over disjoint alphabets, separated by delimiters.",
+          "cites": [
+            {
+              "key": "knp23",
+              "where": "Def. III.1 and Thm. III.3"
+            }
+          ],
+          "family": "knp-s"
+        }
+      ]
+    },
+    "gamma-s": {
+      "from": "gamma",
+      "to": "s",
+      "relation": "O",
+      "claim": "$\\gamma = O(s)$",
+      "facts": [
+        {
+          "kind": "derived",
+          "text": "Follows from $\\gamma = O(b)$ together with $b \\le 4s$. Drawn in place of the direct $\\gamma \\to b$ arrow of Figure 9, since $\\gamma = O(s)$ is the stronger claim.",
+          "cites": [
+            {
+              "key": "kempaPrezza18",
+              "where": "Thm. 3.6"
+            },
+            {
+              "key": "shibataBannai26",
+              "where": "Thm. 14"
+            }
+          ]
+        },
+        {
+          "kind": "separation",
+          "text": "$\\gamma = o(b)$ on [Thue–Morse words](families/tm.html): $\\gamma(t_k) = 4$ for $k \\ge 4$, while $b(t_k) = k + 2 = \\Theta(\\log n)$. Since $b \\le 4s$, the same words give $\\gamma = o(s)$.",
+          "cites": [
+            {
+              "key": "bannai21",
+              "where": "Thms. 1 and 2"
+            },
+            {
+              "key": "kutsukake20",
+              "where": "Thm. 3.3, for $\\gamma$"
+            }
+          ],
+          "family": "tm"
+        }
+      ]
+    },
+    "s-b": {
+      "from": "s",
+      "to": "b",
+      "relation": "Theta",
+      "claim": "$s = \\Theta(b)$",
+      "facts": [
+        {
+          "kind": "bound",
+          "text": "$s \\le b$: every bidirectional macro scheme converts to an SES of the same size.",
+          "cites": [
+            {
+              "key": "shibataBannai26",
+              "where": "Thm. 3"
+            }
+          ]
+        },
+        {
+          "kind": "bound",
+          "text": "$b \\le 4s$: every SES converts to a bidirectional macro scheme with at most a constant-factor increase.",
+          "cites": [
+            {
+              "key": "shibataBannai26",
+              "where": "Thm. 14, via Thm. 19"
+            }
+          ]
+        },
+        {
+          "kind": "none",
+          "status": {
+            "separation": "impossible"
+          },
+          "text": "No separation is possible in either direction — the two agree up to a constant factor.",
+          "cites": []
+        }
+      ]
+    },
+    "b-c": {
+      "from": "b",
+      "to": "c",
+      "relation": "O",
+      "claim": "$b = O(c)$",
+      "facts": [
+        {
+          "kind": "bound",
+          "text": "Proved for internal collage systems, where the expansion of every nonterminal must occur in the string. It extends to all collage systems: any collage system of size $m$ converts into an internal one of size $O(m)$, so the smallest internal collage system has size $\\Theta(c)$.",
+          "cites": [
+            {
+              "key": "nop21",
+              "where": "Thm. 31"
+            },
+            {
+              "key": "migita26",
+              "where": "Thms. 3 and 4"
+            }
+          ]
+        },
+        {
+          "kind": "separation",
+          "text": "On every Fibonacci word, [odd](families/fib-odd.html) or [even](families/fib-even.html), $b \\le 4$, while $c = \\Theta(\\log n)$: the proof of Thm. 32 gives $c = \\Omega(\\log n)$, and $c \\le 4z$ with $z = \\Theta(\\log n)$ gives the matching upper bound.",
+          "cites": [
+            {
+              "key": "nop21",
+              "where": "Lem. 35 for $b$; the proof of Thm. 32 and Thm. 30 for $c$"
+            },
+            {
+              "key": "survey",
+              "where": "§3.5"
+            }
+          ],
+          "family": [
+            "fib-odd",
+            "fib-even"
+          ]
+        }
+      ]
+    },
+    "b-v": {
+      "from": "b",
+      "to": "v",
+      "relation": "O",
+      "claim": "$b = O(v)$",
+      "facts": [
+        {
+          "kind": "bound",
+          "text": "Immediate: the lex-parse is itself a bidirectional macro scheme, so $b$ never exceeds $v$.",
+          "cites": [
+            {
+              "key": "nop21",
+              "where": "Lems. 14 and 25"
+            }
+          ]
+        },
+        {
+          "kind": "separation",
+          "text": "$v = \\Theta(\\log n)$ on the [odd Fibonacci words](families/fib-odd.html), where $b = O(1)$; hence $v = \\Omega(b\\log n)$.",
+          "cites": [
+            {
+              "key": "nop21",
+              "where": "Thm. 28, with Lem. 35 for the bound on b"
+            },
+            {
+              "key": "nakashima24",
+              "where": "Thm. 19"
+            }
+          ],
+          "family": "fib-odd"
+        }
+      ]
+    },
+    "c-z": {
+      "from": "c",
+      "to": "z",
+      "relation": "O",
+      "claim": "$c = O(z)$",
+      "facts": [
+        {
+          "kind": "bound",
+          "text": "First $c = O(z\\log z)$; the sharper $c = O(z)$ was proved later.",
+          "cites": [
+            {
+              "key": "kida03"
+            },
+            {
+              "key": "nop21",
+              "where": "Thm. 30"
+            }
+          ]
+        },
+        {
+          "kind": "separation",
+          "text": "On [$B_\\rho$](families/sf-rho.html), $z/c = \\Omega(\\log n)$, hence $c = o(z)$.",
+          "cites": [
+            {
+              "key": "shibataFujie26",
+              "where": "Cor. 15"
+            }
+          ],
+          "family": "sf-rho"
+        },
+        {
+          "kind": "tight",
+          "text": "The worst-case ratio $z/c$ is $\\Theta(\\log n)$, so this separation is as large as possible.",
+          "cites": [
+            {
+              "key": "shibataFujie26",
+              "where": "Cor. 15"
+            }
+          ]
+        }
+      ]
+    },
+    "z-grl": {
+      "from": "z",
+      "to": "grl",
+      "relation": "O",
+      "claim": "$z = O(g_{rl})$",
+      "facts": [
+        {
+          "kind": "bound",
+          "text": "$z(S) \\le g_{rl}(S)$ for every string, stated by the authors as $z \\le 2g_{rl}$ under their grammar-size convention.",
+          "cites": [
+            {
+              "key": "gnp18"
+            },
+            {
+              "key": "nop21",
+              "where": "Thm. 5"
+            }
+          ]
+        },
+        {
+          "kind": "separation",
+          "text": "On [$\\hat{s}$](families/bille18.html), $g_{rl} = \\Omega(z_{no}\\log n/\\log\\log n)$; since $z \\le z_{no}$, also $g_{rl} = \\Omega(z\\log n/\\log\\log n)$.",
+          "cites": [
+            {
+              "key": "bille18sep",
+              "where": "Thm. 1"
+            }
+          ],
+          "family": "bille18"
+        }
+      ]
+    },
+    "z-zno": {
+      "from": "z",
+      "to": "zno",
+      "relation": "O",
+      "claim": "$z = O(z_{no})$",
+      "facts": [
+        {
+          "kind": "bound",
+          "text": "$z \\le z_{no}$: the greedy parse with overlaps is optimal among all left-to-right parses, and the non-overlapping greedy parse is one of them.",
+          "cites": [
+            {
+              "key": "survey",
+              "where": "§3.2.3"
+            }
+          ]
+        },
+        {
+          "kind": "separation",
+          "text": "On [$a^{n-1}\\$$](families/an.html), $z = 3$ while $z_{no} = \\Theta(\\log n)$.",
+          "cites": [
+            {
+              "key": "survey",
+              "where": "§3.2.3"
+            }
+          ],
+          "family": "an"
+        }
+      ]
+    },
+    "zno-zend": {
+      "from": "zno",
+      "to": "zend",
+      "relation": "O",
+      "claim": "$z_{no} = O(z_{end})$",
+      "facts": [
+        {
+          "kind": "bound",
+          "text": "$z_{end}$ is the smallest parse whose sources end at phrase boundaries. Every such parse is a legal non-overlapping parse, and greedy non-overlapping LZ77 is optimal among those, so $z_{no} \\le z_{end}$.",
+          "cites": [
+            {
+              "key": "bille26end",
+              "where": "§1"
+            }
+          ]
+        },
+        {
+          "kind": "separation",
+          "text": "On [$T_k$](families/bille26.html), of length $\\Theta(k^2\\log k)$, $z_{no} = O(k)$, while every LZ-End parse, not only the greedy one, has at least $(k\\log_2 k)/2$ phrases. So $z_{end}/z_{no} = \\Omega(\\log n)$. The separation also holds under the convention of the original LZ-End, in which every phrase ends with an explicit character: writing $z^{+}_{no}$ and $z^{+}_{end}$ for the phrase counts under that convention, the same strings have $z^{+}_{no} = O(k)$ and $z^{+}_{end} \\ge (k\\log_2 k)/4$, so $z^{+}_{end}/z^{+}_{no} = \\Omega(\\log n)$.",
+          "cites": [
+            {
+              "key": "bille26end",
+              "where": "Thm. 2.1; Cor. 5.2 for the explicit-character convention"
+            }
+          ],
+          "family": "bille26"
+        },
+        {
+          "kind": "tight",
+          "text": "The worst-case ratio is $\\Theta(\\log n)$, since $z_{end} \\le g = O(z_{no}\\log n)$ for every string, so this separation is as large as possible.",
+          "cites": [
+            {
+              "key": "bille26end",
+              "where": "the introduction"
+            }
+          ]
+        }
+      ]
+    },
+    "zend-ze": {
+      "from": "zend",
+      "to": "ze",
+      "relation": "O",
+      "claim": "$z_{end} = O(z_e)$",
+      "facts": [
+        {
+          "kind": "bound",
+          "text": "By definition $z_{end}$ is the smallest parse of that form, and the greedy LZ-End parse is one such parse.",
+          "cites": [
+            {
+              "key": "survey",
+              "where": "§3.2.3"
+            },
+            {
+              "key": "kreft13"
+            }
+          ]
+        },
+        {
+          "kind": "none",
+          "status": {
+            "separation": "open"
+          },
+          "text": "No separating family is known — only constant-factor differences have been exhibited, the largest being $z_e/z_{end} \\to 2$ on a binary family.",
+          "cites": [
+            {
+              "key": "survey",
+              "where": "Fig. 9 caption"
+            },
+            {
+              "key": "bannai23",
+              "where": "Thm. 4"
+            }
+          ]
+        }
+      ]
+    },
+    "zend-g": {
+      "from": "zend",
+      "to": "g",
+      "relation": "O",
+      "claim": "$z_{end} = O(g)$",
+      "facts": [
+        {
+          "kind": "bound",
+          "text": "The grammar tree of a smallest grammar induces a left-to-right parse of at most $g$ phrases; the conversion is Charikar et al.'s. The survey observes that its sources also end at phrase boundaries, which makes it an LZ-End parse, and Bille et al. prove this explicitly.",
+          "cites": [
+            {
+              "key": "charikar05",
+              "where": "Lem. 9"
+            },
+            {
+              "key": "survey",
+              "where": "§3.4"
+            },
+            {
+              "key": "bille26end",
+              "where": "Lem. 2.2"
+            }
+          ]
+        },
+        {
+          "kind": "separation",
+          "text": "On [$\\hat{s}$](families/bille18.html), the original LZ-End, in which every phrase ends with an explicit character, has $O(z_{no})$ phrases, as the survey observes without proof. Any such parse converts into one of this figure's kind with at most twice as many phrases, so $z_{end} = O(z_{no})$ there, while $g \\ge g_{rl} = \\Omega(z_{no}\\log n/\\log\\log n)$. Hence $g = \\Omega(z_{end}\\log n/\\log\\log n)$. The bound $g = \\Omega(z_{no}\\log n/\\log\\log n)$, since sharpened to $g = \\Omega(z_{no}\\log n)$, does not give this on its own: $z_{no} \\le z_{end}$, and on the strings of the sharper bound $z_{end}$ is just as large.",
+          "cites": [
+            {
+              "key": "survey",
+              "where": "§3.4.1"
+            },
+            {
+              "key": "bille18sep",
+              "where": "Thm. 1"
+            },
+            {
+              "key": "bille26end",
+              "where": "Lem. 5.1 and Cor. 2.3"
+            },
+            {
+              "key": "charikar05"
+            },
+            {
+              "key": "hucke16"
+            }
+          ],
+          "family": "bille18"
+        }
+      ]
+    },
+    "grl-g": {
+      "from": "grl",
+      "to": "g",
+      "relation": "O",
+      "claim": "$g_{rl} = O(g)$",
+      "facts": [
+        {
+          "kind": "bound",
+          "text": "Immediate from the definition: every context-free grammar is a run-length grammar.",
+          "cites": [
+            {
+              "key": "nishimoto16"
+            }
+          ]
+        },
+        {
+          "kind": "separation",
+          "text": "On [$a^{n-1}\\$$](families/an.html), $g_{rl} = O(1)$ while $g = \\Theta(\\log n)$. Another separation holds for every $\\delta \\in [2..n]$, with the smaller ratio $\\Omega(\\log(n/\\delta)/\\log\\log(n/\\delta))$: $g = \\Omega(\\delta\\log^2(n/\\delta)/\\log\\log(n/\\delta))$ against $g_{rl} = O(\\delta\\log(n/\\delta))$.",
+          "cites": [
+            {
+              "key": "survey",
+              "where": "§3.4.1, for $a^{n-1}\\$$"
+            },
+            {
+              "key": "knp23",
+              "where": "Thms. V.3 and V.18, for the separation at every $\\delta$"
+            }
+          ],
+          "family": "an"
+        },
+        {
+          "kind": "tight",
+          "text": "No string has a larger ratio: expanding each rule $A \\to X^t$ by repeated squaring gives $g = O(g_{rl}\\log n)$ for every string, which $a^{n-1}\\$$ reaches.",
+          "cites": []
+        }
+      ]
+    },
+    "g-nHk": {
+      "from": "g",
+      "to": "nHk",
+      "relation": "O",
+      "claim": "$g = O(n H_k/\\log n)$",
+      "facts": [
+        {
+          "kind": "bound",
+          "text": "Grammars satisfying mild conditions reach the $k$th order entropy of a source, and the same holds for the empirical entropy of individual strings: $g\\log n \\le nH_k + o(n\\log\\sigma)$ for every $k = o(\\log_\\sigma n)$. So the arrow holds up to an additive $o(n\\log\\sigma/\\log n)$; on $a^n$, $H_k = 0$ while $g = \\Theta(\\log n)$.",
+          "cites": [
+            {
+              "key": "kieffer00"
+            },
+            {
+              "key": "ochoa19",
+              "where": "Thm. 1"
+            },
+            {
+              "key": "nop21",
+              "where": "Lem. 12"
+            }
+          ]
+        }
+      ]
+    },
+    "nHk-nlogs": {
+      "from": "nHk",
+      "to": "nlogs",
+      "relation": "O",
+      "claim": "$n H_k/\\log n = O(n/\\log_\\sigma n)$",
+      "facts": [
+        {
+          "kind": "derived",
+          "text": "Immediate, since $H_k \\le \\log\\sigma$ for every $k$.",
+          "cites": [
+            {
+              "key": "manzini01"
+            }
+          ]
+        }
+      ]
+    },
+    "g-e": {
+      "from": "g",
+      "to": "e",
+      "relation": "O",
+      "claim": "$g = O(e)$",
+      "facts": [
+        {
+          "kind": "bound",
+          "text": "$e = \\Omega(g)$.",
+          "cites": [
+            {
+              "key": "belCunial17b"
+            }
+          ]
+        },
+        {
+          "kind": "separation",
+          "text": "On [$a^{n-1}\\$$](families/an.html) the CDAWG has $e = \\Theta(n)$ edges while $g = \\Theta(\\log n)$, so $e$ is $\\Theta(n/\\log n)$ times larger than $g$; the survey states this for $a^{n-1}\\$$. No string does worse, since $e = O(n)$ and $g = \\Omega(\\log n)$ always. Belazzougui and Cunial give the ratio without naming a family and point to the earlier paper, whose example is $0^{n-1}\\#$.",
+          "cites": [
+            {
+              "key": "survey",
+              "where": "§3.8"
+            },
+            {
+              "key": "belCunial17b",
+              "where": "§2.3"
+            },
+            {
+              "key": "bcgpr15",
+              "where": "§2.1"
+            }
+          ],
+          "family": "an"
+        }
+      ]
+    },
+    "r-e": {
+      "from": "r",
+      "to": "e",
+      "relation": "O",
+      "claim": "$r = O(e)$",
+      "facts": [
+        {
+          "kind": "bound",
+          "text": "$e = \\Omega(\\max(z,r))$.",
+          "cites": [
+            {
+              "key": "bcgpr15"
+            }
+          ]
+        },
+        {
+          "kind": "separation",
+          "text": "On families as simple as [$a^{n-1}\\$$](families/an.html), $e$ is $\\Theta(n)$ times larger than $r$ or $z$, as the survey puts it. Belazzougui et al. give the example as $0^{n-1}\\#$: two runs in the BWT and a constant number of Lempel–Ziv factors, against $\\Theta(n)$ maximal repeats.",
+          "cites": [
+            {
+              "key": "survey",
+              "where": "§3.8"
+            },
+            {
+              "key": "bcgpr15",
+              "where": "§2.1"
+            }
+          ],
+          "family": "an"
+        }
+      ]
+    },
+    "v-r": {
+      "from": "v",
+      "to": "r",
+      "relation": "O",
+      "claim": "$v = O(r)$",
+      "facts": [
+        {
+          "kind": "bound",
+          "text": "The bidirectional macro scheme induced by the BWT runs is itself lexicographic, so the lex-parse is no larger.",
+          "cites": [
+            {
+              "key": "nop21"
+            }
+          ]
+        },
+        {
+          "kind": "separation",
+          "text": "On [binary de Bruijn sequences](families/dbj.html) $r = \\Theta(n)$ and $v = O(n/\\log n)$, so $r = \\Omega(v\\log n)$.",
+          "cites": [
+            {
+              "key": "nop21",
+              "where": "Thm. 26, with the proof of Thm. 13 for $r = \\Theta(n)$"
+            },
+            {
+              "key": "survey",
+              "where": "§3.7"
+            }
+          ],
+          "family": "dbj"
+        }
+      ]
+    },
+    "b-rB": {
+      "from": "b",
+      "to": "rB",
+      "relation": "O",
+      "claim": "$b = O(r_B)$",
+      "facts": [
+        {
+          "kind": "bound",
+          "text": "The run-length compressed BBWT induces a bidirectional macro scheme of size $O(r_B)$, by the same referencing argument that turns the RLBWT into a macro scheme of size at most $2r$: within a run, each symbol points at the previous one, and on the text these references collapse into maximal phrases of constant offset.",
+          "cites": [
+            {
+              "key": "badkobeh24",
+              "where": "Lem. 1"
+            },
+            {
+              "key": "bblSurvey25",
+              "where": "§5.1, Thm. 13"
+            }
+          ]
+        },
+        {
+          "kind": "derived",
+          "text": "The BBWT case needs one extra ingredient over the BWT case: references can wrap around at the start of every Lyndon factor, not just at the two ends of the string. Identical Lyndon factors occur adjacently, so this costs at most twice per distinct Lyndon factor, and since $T$ has at most $r_B(T)$ distinct Lyndon factors, the surplus is absorbed into $O(r_B)$.",
+          "cites": [
+            {
+              "key": "boucher24",
+              "where": "Cor. 4"
+            },
+            {
+              "key": "bblSurvey25",
+              "where": "§5.1, Cor. 12"
+            }
+          ]
+        },
+        {
+          "kind": "separation",
+          "text": "$b = o(r_B)$ on the [even Fibonacci words](families/fib-even.html): $b \\le 4$, while $r_B = \\Omega(\\log n)$ by Badkobeh et al.; the BBWT survey states $\\Theta(\\log n)$.",
+          "cites": [
+            {
+              "key": "nop21",
+              "where": "Lem. 35"
+            },
+            {
+              "key": "badkobeh24",
+              "where": "Thm. 2"
+            },
+            {
+              "key": "bblSurvey25",
+              "where": "§5.4, Thm. 17"
+            }
+          ],
+          "family": "fib-even"
+        }
+      ]
+    },
+    "r-rB": {
+      "from": "r",
+      "to": "rB",
+      "relation": "separation",
+      "claim": "a family with $r = o(r_B)$",
+      "facts": [
+        {
+          "kind": "separation",
+          "text": "$r = o(r_B)$ on the [even Fibonacci words](families/fib-even.html): $r = O(1)$ on them, while $r_B$ is at least the number of distinct Lyndon factors, which grows as $\\Omega(\\log n)$; the BBWT survey states $\\Theta(\\log n)$. Badkobeh et al. take $r$ without an end marker; Thm. 11 of Navarro, Ochoa and Prezza gives $r = O(1)$ with one.",
+          "cites": [
+            {
+              "key": "nop21",
+              "where": "Thm. 11"
+            },
+            {
+              "key": "badkobeh24",
+              "where": "Thm. 2"
+            },
+            {
+              "key": "bblSurvey25",
+              "where": "§5.4, Thm. 17, with Cor. 12 for the Lyndon factors"
+            }
+          ],
+          "family": "fib-even"
+        },
+        {
+          "kind": "open",
+          "text": "The reverse direction, $r_B = o(r)$, is known only for $r$ of the BWT without an end marker: prepending $b$ to the Lyndon rotation of a Fibonacci word gives $r = \\Theta(\\log n)$ in that sense, while $r_B = 3$. It fails for this figure's $r$, which is taken on $T\\$$: prepending a character changes that $r$ by at most 2, and the Lyndon rotation has $r = O(1)$, so the same strings have $r = O(1)$ ($r = 4$ by direct computation for every order checked here). No family with $r_B = o(r)$ is known for this $r$, which is why the arrow has one head.",
+          "cites": [
+            {
+              "key": "bannaiIN25",
+              "where": "Thm. 2"
+            },
+            {
+              "key": "bblSurvey25",
+              "where": "§5.4, Thm. 18"
+            },
+            {
+              "key": "akagi23",
+              "where": "footnote 1"
+            },
+            {
+              "key": "giulianiBit25",
+              "where": "Props. 33 and 35"
+            }
+          ]
+        },
+        {
+          "kind": "bound",
+          "text": "The gap is bounded the other way too: $\\max\\{r(T)/r_B(T),\\, r_B(T)/r(T)\\} = O(\\mathrm{polylog}(n))$ for every string $T$, so neither measure exceeds the other by more than a polylogarithmic factor. It is proved for the BWT without an end marker; the transfer to this figure's $r$ is made here: $r$ and $r_B$ are each within polylogarithmic factors of $z$.",
+          "cites": [
+            {
+              "key": "bannaiIN25",
+              "where": "Lem. 11 and Cor. 12"
+            },
+            {
+              "key": "bblSurvey25",
+              "where": "§5.4, Thm. 19 and Cor. 20"
+            },
+            {
+              "key": "badkobeh24",
+              "where": "Thm. 1"
+            }
+          ]
+        },
+        {
+          "kind": "derived",
+          "text": "Note that $r$ of the BWT without an end marker is a special case of $r_B$ rather than an independent measure: that BWT equals $\\mathrm{BBWT}(T)$ exactly when $T$ is a necklace, so $r(T) = r_B(\\mathrm{minrot}(T))$, and the separations for that $r$ are also lower bounds on how much rotating the input can change $r_B$. For this figure's $r$, taken on $T\\$$, the corresponding identity is $r(T) = r_B(\\$T)$, since $\\$T$ is a Lyndon word.",
+          "cites": [
+            {
+              "key": "biagi24",
+              "where": "Prop. 1"
+            },
+            {
+              "key": "bblSurvey25",
+              "where": "§2, Prop. 3, and §5.5"
+            }
+          ]
+        }
+      ]
+    },
+    "v-grl": {
+      "from": "v",
+      "to": "grl",
+      "relation": "O",
+      "claim": "$v = O(g_{rl})$",
+      "facts": [
+        {
+          "kind": "bound",
+          "text": "$v \\le g_{rl} + 1$, which also yields $v = O(b\\log(n/b))$. The entropy bound is $v\\log_2 n \\le nH_k + o(n\\log\\sigma)$ for $k = o(\\log_\\sigma n)$.",
+          "cites": [
+            {
+              "key": "nop21",
+              "where": "Thm. 20 with Lem. 22; Thm. 26 for the entropy bound"
+            }
+          ]
+        },
+        {
+          "kind": "separation",
+          "text": "On the [even Fibonacci words](families/fib-even.html) $v = O(1)$ while $z = \\Theta(\\log n)$. Since $z = O(g_{rl})$ for every string, $g_{rl} = \\Omega(\\log n)$ on these words, and so $v = o(g_{rl})$.",
+          "cites": [
+            {
+              "key": "nop21",
+              "where": "Thm. 27 for the family; Thm. 5 for the bound on z"
+            }
+          ],
+          "family": "fib-even"
+        }
+      ]
+    },
+    "grl-dlog": {
+      "from": "grl",
+      "to": "dlog",
+      "relation": "O",
+      "claim": "$g_{rl} = O(\\delta\\log(n/\\delta))$",
+      "facts": [
+        {
+          "kind": "bound",
+          "text": "A run-length grammar of size $O(\\delta\\log(n/\\delta))$ can be built for every string.",
+          "cites": [
+            {
+              "key": "knp23",
+              "where": "Thm. V.18"
+            }
+          ]
+        },
+        {
+          "kind": "tight",
+          "text": "Tight in the worst case: for every $n$ and $\\delta \\in [2..n]$ there is a string with $\\gamma = \\Omega(\\delta\\log(n/\\delta))$, and $g_{rl} = \\Omega(\\gamma)$ always. So no bound of the form $g_{rl} = o(\\delta\\log(n/\\delta))$ holds as a function of $\\delta$ and $n$ alone.",
+          "cites": [
+            {
+              "key": "knp23",
+              "where": "Thm. III.3; §V for the tightness remark"
+            }
+          ]
+        },
+        {
+          "kind": "separation",
+          "text": "Immediate: on [$a^{n-1}\\$$](families/an.html) a single run-length rule gives $g_{rl} = O(1)$, while $\\delta = 2$, so $\\delta\\log(n/\\delta) = \\Theta(\\log n)$.",
+          "cites": [],
+          "family": "an"
+        }
+      ]
+    },
+    "ze-dlog2": {
+      "from": "ze",
+      "to": "dlog2",
+      "relation": "O",
+      "claim": "$z_e = O(\\delta\\log^2(n/\\delta))$",
+      "facts": [
+        {
+          "kind": "bound",
+          "text": "Proved directly: every string satisfies $z_e = O(\\delta\\log^2(n/\\delta))$. Substituting $z = O(\\delta\\log(n/\\delta))$ into the same paper's $z_e = O(z\\log^2(n/z))$ would give only $O(\\delta\\log^3(n/\\delta))$.",
+          "cites": [
+            {
+              "key": "kempaSaha22",
+              "where": "Thm. 3.2"
+            }
+          ]
+        }
+      ]
+    },
+    "ze-nHk": {
+      "from": "ze",
+      "to": "nHk",
+      "relation": "O",
+      "claim": "$z_e = O(n H_k/\\log n)$",
+      "facts": [
+        {
+          "kind": "bound",
+          "text": "For the original LZ-End only, in which every phrase ends with an explicit character: its output takes at most $nH_k + o(n\\log\\sigma)$ bits for every $k = o(\\log_\\sigma n)$. The survey states this as $z_e\\log n = O(nH_k)$.",
+          "cites": [
+            {
+              "key": "kreft13",
+              "where": "Cor. 3.12"
+            },
+            {
+              "key": "survey",
+              "where": "§3.2.4"
+            }
+          ]
+        },
+        {
+          "kind": "open",
+          "status": {
+            "bound": "open"
+          },
+          "text": "Whether this bound holds for the variant of $z_e$ in this figure, whose phrases do not end with an explicit character, is open. Kreft and Navarro analysed the original LZ-End only, and Fujimaru et al. note that it is not obvious that even $z_e = O(n/\\log n)$ on binary strings carries over to this variant; that is why they prove $z_e = o(\\chi)$ directly (Lemma 18). Their proof rests on all phrases being distinct, and that lemma uses the explicit trailing character. Bille et al. 2026 relate the two conventions within a factor of 2 only for optimal parses, not for greedy ones.",
+          "cites": [
+            {
+              "key": "kreft13",
+              "where": "Lem. 3.8"
+            },
+            {
+              "key": "kempaSaha22"
+            },
+            {
+              "key": "fujimaru26",
+              "where": "§6.3, before Lem. 18"
+            },
+            {
+              "key": "bille26end",
+              "where": "Lem. 5.1"
+            }
+          ]
+        }
+      ]
+    },
+    "r-dloglog": {
+      "from": "r",
+      "to": "dloglog",
+      "relation": "O",
+      "claim": "$r = O(\\delta\\log(n/\\delta)\\log\\delta)$",
+      "facts": [
+        {
+          "kind": "bound",
+          "text": "The sharpest known upper bound on $r$ in terms of another repetitiveness measure; the same paper first proves the simpler $r = O(z\\log^2 n)$. It also shows that $r(S)$ and $r(S^{rev})$ differ by at most a factor $O(\\log^2 n)$.",
+          "cites": [
+            {
+              "key": "kempaKociumaka20",
+              "where": "Thm. 3.7 and Cor. 3.8; Thm. 3.2 for the z bound"
+            }
+          ]
+        },
+        {
+          "kind": "tight",
+          "text": "Tight in the worst case, over the whole range of $\\delta$: for every $N$ and $\\Delta \\le N$ there is a string with $n = \\Theta(N)$, $\\delta = \\Theta(\\Delta)$ and $r = \\Theta(\\min(n, \\delta\\log\\delta\\max(1, \\log\\frac{n}{\\delta\\log\\delta})))$. That is the paper's exact form of the bound. The simpler $\\delta\\log(n/\\delta)\\log\\delta$ drawn here agrees with it up to a constant factor whenever $\\delta = O(n^{1-\\epsilon})$ for a constant $\\epsilon > 0$.",
+          "cites": [
+            {
+              "key": "kempaKociumaka20",
+              "where": "Thm. 4.3, from Lems. 4.1 and 4.2"
+            }
+          ]
+        }
+      ]
+    },
+    "g-glog": {
+      "from": "g",
+      "to": "glog",
+      "relation": "O",
+      "claim": "$g = O(\\gamma\\log(n/\\gamma))$",
+      "facts": [
+        {
+          "kind": "open",
+          "status": {
+            "bound": "open"
+          },
+          "text": "The survey attributes this bound to a personal communication from T. Kociumaka and cites no paper for it; no published proof was found in the sources consulted. The best published bounds are $g_{rl} = O(\\gamma\\log(n/\\gamma))$, from a run-length grammar of that size, and $g = O(\\gamma\\log^2(n/\\gamma))$ for ordinary grammars.",
+          "cites": [
+            {
+              "key": "survey",
+              "where": "footnote 21"
+            },
+            {
+              "key": "christiansen21",
+              "where": "Thm. 5.4"
+            },
+            {
+              "key": "kempaPrezza18",
+              "where": "Thm. 3.14 and Cor. 3.15"
+            }
+          ]
+        }
+      ]
+    },
+    "dlog-dlog2": {
+      "from": "dlog",
+      "to": "dlog2",
+      "relation": "O",
+      "claim": "$\\delta\\log(n/\\delta) = O(\\delta\\log^2(n/\\delta))$",
+      "facts": [
+        {
+          "kind": "derived",
+          "text": "Arithmetic: an extra factor $\\log(n/\\delta)$, with logarithms taken as $\\max(1, \\log x)$, the usual convention for these bounds (otherwise the factor would tend to 0 as $\\delta$ approaches $n$).",
+          "cites": []
+        }
+      ]
+    },
+    "dlog-dloglog": {
+      "from": "dlog",
+      "to": "dloglog",
+      "relation": "O",
+      "claim": "$\\delta\\log(n/\\delta) = O(\\delta\\log(n/\\delta)\\log\\delta)$",
+      "facts": [
+        {
+          "kind": "derived",
+          "text": "Arithmetic: an extra factor $\\log\\delta$, with logarithms taken as $\\max(1, \\log x)$, the usual convention for these bounds (otherwise $\\delta = 1$ would make the right side 0).",
+          "cites": []
+        }
+      ]
+    },
+    "dlog-glog": {
+      "from": "dlog",
+      "to": "glog",
+      "relation": "O",
+      "claim": "$\\delta\\log(n/\\delta) = O(\\gamma\\log(n/\\gamma))$",
+      "facts": [
+        {
+          "kind": "derived",
+          "text": "Follows from $\\delta \\le \\gamma$, since $x\\log(n/x)$ is increasing in $x$ over the relevant range.",
+          "cites": [
+            {
+              "key": "christiansen21"
+            },
+            {
+              "key": "knp23"
+            }
+          ]
+        }
+      ]
+    },
+    "s-chi": {
+      "from": "s",
+      "to": "chi",
+      "relation": "O",
+      "claim": "$s = O(\\chi)$",
+      "facts": [
+        {
+          "kind": "bound",
+          "text": "An SES with at most $2\\chi - 1$ constraints, which is $O(\\chi)$, represents every string (the construction of §4), and Theorem 7 computes one in linear time over a linearly sortable alphabet. This is exactly what makes $\\chi$ reachable.",
+          "cites": [
+            {
+              "key": "shibataBannai26",
+              "where": "§4 and Thm. 7"
+            }
+          ]
+        },
+        {
+          "kind": "separation",
+          "text": "On [binary de Bruijn sequences](families/dbj.html) $\\chi = \\Omega(n)$ while $g = O(n/\\log n)$, so $\\chi = \\Omega(g\\log n)$, which is Cor. 7. The remark after it concludes that every copy-paste measure that is $O(g)$ is $o(\\chi)$ on these strings; $s$ is one of them, since $s \\le b$ and $b = O(g)$. So $s = o(\\chi)$.",
+          "cites": [
+            {
+              "key": "fujimaru26",
+              "where": "Lem. 17, Cor. 7 and the remark after it"
+            },
+            {
+              "key": "shibataBannai26",
+              "where": "Thm. 3"
+            }
+          ],
+          "family": "dbj"
+        }
+      ]
+    },
+    "chi-r": {
+      "from": "chi",
+      "to": "r",
+      "relation": "O",
+      "claim": "$\\chi = O(r)$",
+      "facts": [
+        {
+          "kind": "bound",
+          "text": "$\\chi \\le 2r$. The earlier bound was $\\gamma \\le \\chi \\le 2\\bar r$, where $\\bar r$ counts the runs in the BWT of the reversed string; the form in terms of $r$ itself is proved here. The bound has since been shown asymptotically tight for binary strings, $\\chi/r \\to 2$, and approached on larger alphabets as $\\sigma$ grows.",
+          "cites": [
+            {
+              "key": "fujimaru26",
+              "where": "Lem. 13"
+            },
+            {
+              "key": "depuydt23",
+              "where": "Lems. 1 and 2"
+            },
+            {
+              "key": "dateZatesko26"
+            }
+          ]
+        },
+        {
+          "kind": "separation",
+          "text": "$\\chi = o(r)$ on the [odd Fibonacci words](families/fib-odd.html): $\\chi \\le 4$ there, while $r = \\Omega(\\log n)$, which follows from $v = \\Omega(\\log n)$ with $v = O(r)$ and is also shown directly by Fici et al. The suffixient-sets paper notes the separation in its text; its Cor. 6 is the statement $\\chi = o(v)$.",
+          "cites": [
+            {
+              "key": "fujimaru26",
+              "where": "§6.2, with Lem. 16 and Cor. 6"
+            },
+            {
+              "key": "fici23",
+              "where": "Lem. 27 with $k = 1$, for $r$"
+            }
+          ],
+          "family": "fib-odd"
+        }
+      ]
+    },
+    "chi-v": {
+      "from": "chi",
+      "to": "v",
+      "relation": "separation",
+      "claim": "a family with $\\chi = o(v)$",
+      "facts": [
+        {
+          "kind": "separation",
+          "text": "Every Fibonacci word has a suffixient set of size at most 4, while $v = \\Omega(\\log n)$ on the [odd Fibonacci words](families/fib-odd.html).",
+          "cites": [
+            {
+              "key": "fujimaru26",
+              "where": "Lem. 16 and Cor. 6"
+            },
+            {
+              "key": "nop21",
+              "where": "Thm. 28"
+            },
+            {
+              "key": "nakashima24",
+              "where": "Thm. 19"
+            }
+          ],
+          "family": "fib-odd"
+        },
+        {
+          "kind": "separation",
+          "text": "The reverse also holds, so $\\chi$ and $v$ are incomparable: on [binary de Bruijn sequences](families/dbj.html) $\\chi = \\Omega(n)$, while $v = O(g) = O(n/\\log n)$. The figure leaves that direction undrawn because the solid path $v \\to g_{rl} \\to g \\to n H_k/\\log n \\to n/\\log_\\sigma n$ and the dotted $n/\\log_\\sigma n \\dashrightarrow \\chi$ already give it. Corollary 8 shows the same incomparability between $\\chi$ and each of $z$, $z_{no}$, $z_e$, $z_{end}$, $g$, $g_{rl}$ and $c$.",
+          "cites": [
+            {
+              "key": "fujimaru26",
+              "where": "Lem. 17 and Cor. 8"
+            }
+          ],
+          "family": "dbj",
+          "larger": "chi"
+        }
+      ]
+    },
+    "ze-chi": {
+      "from": "ze",
+      "to": "chi",
+      "relation": "separation",
+      "claim": "a family with $z_e = o(\\chi)$",
+      "facts": [
+        {
+          "kind": "separation",
+          "text": "$z_e = o(\\chi)$ on [binary de Bruijn sequences](families/dbj.html). Since $z_{no} = O(z_{end}) = O(z_e)$, the same family also gives $z_{end} = o(\\chi)$ and $z_{no} = o(\\chi)$.",
+          "cites": [
+            {
+              "key": "fujimaru26",
+              "where": "Lem. 18"
+            }
+          ],
+          "family": "dbj"
+        },
+        {
+          "kind": "derived",
+          "text": "Two of Corollary 8's sixteen separations need arrows of their own: this one and $\\chi \\dashrightarrow v$. The others follow from drawn arrows: $g = O(n/\\log_\\sigma n)$ with the drawn $n/\\log_\\sigma n \\dashrightarrow \\chi$ gives $g = o(\\chi)$, and thence $c$, $z$, $z_{no}$, $z_{end}$, $g_{rl}$, $v = o(\\chi)$; while $\\chi = O(r)$ with the drawn $r \\dashrightarrow c$ gives $\\chi = o(c)$, and thence $\\chi = o(\\mu)$ for every $\\mu$ with $c = O(\\mu)$. The figure does draw a solid path $z_e \\to nH_k/\\log n \\to n/\\log_\\sigma n$, which would carry $z_e = o(\\chi)$ too, but its first arrow is proved only for the original LZ-End (see that edge's page), so this separation keeps its own arrow.",
+          "cites": [
+            {
+              "key": "fujimaru26",
+              "where": "Cor. 8; §6.3, before Lem. 18"
+            }
+          ]
+        }
+      ]
+    },
+    "z-v": {
+      "from": "z",
+      "to": "v",
+      "relation": "incomparable",
+      "claim": "$z$ and $v$ are incomparable",
+      "facts": [
+        {
+          "kind": "separation",
+          "text": "On [$B_{id}$](families/sf-id.html), $v/z = \\Omega(\\log n)$, hence $z = o(v)$.",
+          "cites": [
+            {
+              "key": "shibataFujie26",
+              "where": "Thm. 17"
+            }
+          ],
+          "family": "sf-id"
+        },
+        {
+          "kind": "separation",
+          "text": "The other direction was already known: $v = o(z)$ on the [even Fibonacci words](families/fib-even.html), where $v = O(1)$ while $z = \\Theta(\\log n)$.",
+          "cites": [
+            {
+              "key": "nop21",
+              "where": "Thm. 27, from Thm. 11 and v ≤ 2r"
+            }
+          ],
+          "family": "fib-even",
+          "larger": "z"
+        },
+        {
+          "kind": "tight",
+          "text": "The worst-case ratio $v/z$ is $\\Theta(\\log n)$, so the separation on $B_{id}$ is as large as possible.",
+          "cites": [
+            {
+              "key": "shibataFujie26",
+              "where": "Thm. 18"
+            }
+          ]
+        }
+      ]
+    },
+    "nu-ell": {
+      "from": "nu",
+      "to": "ell",
+      "relation": "O",
+      "claim": "$\\nu = O(\\ell)$",
+      "facts": [
+        {
+          "kind": "bound",
+          "text": "NU-systems subsume L-systems by construction.",
+          "cites": [
+            {
+              "key": "navUrbina21"
+            },
+            {
+              "key": "navUrbina25",
+              "where": "Thm. 9"
+            }
+          ]
+        },
+        {
+          "kind": "separation",
+          "text": "On [$\\mathcal{F}$](families/nu-f.html), $\\nu = O(\\log n)$ while $\\ell = \\Omega(\\log^2 n/\\log\\log n)$ and $b = \\Omega(\\sqrt n)$, so $\\nu = o(\\min(\\ell, b))$.",
+          "cites": [
+            {
+              "key": "navUrbina25",
+              "where": "Thm. 10"
+            }
+          ],
+          "family": "nu-f"
+        }
+      ]
+    },
+    "nu-b": {
+      "from": "nu",
+      "to": "b",
+      "relation": "O",
+      "claim": "$\\nu = O(b)$",
+      "facts": [
+        {
+          "kind": "bound",
+          "text": "NU-systems can emulate bidirectional macro schemes.",
+          "cites": [
+            {
+              "key": "navUrbina21"
+            },
+            {
+              "key": "navUrbina25",
+              "where": "Thms. 6 and 9"
+            }
+          ]
+        },
+        {
+          "kind": "separation",
+          "text": "On [$\\mathcal{F}$](families/nu-f.html), $\\nu = O(\\log n)$ while $b = \\Omega(\\sqrt n)$.",
+          "cites": [
+            {
+              "key": "navUrbina25",
+              "where": "Thm. 10"
+            }
+          ],
+          "family": "nu-f"
+        }
+      ]
+    },
+    "ell-g": {
+      "from": "ell",
+      "to": "g",
+      "relation": "O",
+      "claim": "$\\ell = O(g)$",
+      "facts": [
+        {
+          "kind": "bound",
+          "text": "The only known upper bound on $\\ell$ in terms of another measure.",
+          "cites": [
+            {
+              "key": "navUrbina21"
+            },
+            {
+              "key": "navUrbina25",
+              "where": "Lem. 2"
+            }
+          ]
+        },
+        {
+          "kind": "separation",
+          "text": "On [$s_d$](families/nu-sd.html), $\\ell = O(1)$ while $\\delta = \\Theta(\\sqrt n)$; since $\\delta = O(g)$ for every string, $\\ell = o(g)$ there. The paper's Figure 1 draws $\\ell \\to g$ as strict.",
+          "cites": [
+            {
+              "key": "navUrbina25",
+              "where": "Lem. 3 and Fig. 1"
+            }
+          ],
+          "family": "nu-sd"
+        }
+      ]
+    },
+    "grl-zno": {
+      "from": "grl",
+      "to": "zno",
+      "relation": "separation",
+      "claim": "a family with $g_{rl} = o(z_{no})$",
+      "facts": [
+        {
+          "kind": "separation",
+          "text": "On [$a^{n-1}\\$$](families/an.html), $g_{rl} = O(1)$ while $z_{no} = \\Theta(\\log n)$. The other way, $g_{rl} = \\Omega(z_{no}\\log n/\\log\\log n)$ on [$\\hat{s}$](families/bille18.html), so neither dominates the other.",
+          "cites": [
+            {
+              "key": "survey",
+              "where": "§3.4.1"
+            },
+            {
+              "key": "bille18sep",
+              "where": "Thm. 1, for the other direction"
+            }
+          ],
+          "family": "an"
+        }
+      ]
+    },
+    "ze-grl": {
+      "from": "ze",
+      "to": "grl",
+      "relation": "separation",
+      "claim": "a family with $z_e = o(g_{rl})$",
+      "facts": [
+        {
+          "kind": "separation",
+          "text": "The original LZ-End, in which every phrase ends with an explicit character, parses [$\\hat{s}$](families/bille18.html) into $O(z_{no})$ phrases, giving $g_{rl} = \\Omega(z_e\\log n/\\log\\log n)$ for that variant. The observation is the survey's, made without proof; Bille et al. state their separation against $z_{no}$. For the greedy variant of $z_e$ drawn here no transfer is proved: Bille et al. 2026 relate the two conventions only for optimal parses, $z_{end} \\le 2z^{+}_{end}$.",
+          "cites": [
+            {
+              "key": "survey",
+              "where": "§3.4.1"
+            },
+            {
+              "key": "bille18sep",
+              "where": "Thm. 1"
+            },
+            {
+              "key": "bille26end",
+              "where": "Lem. 5.1"
+            }
+          ],
+          "family": "bille18"
+        }
+      ]
+    },
+    "r-c": {
+      "from": "r",
+      "to": "c",
+      "relation": "separation",
+      "claim": "a family with $r = o(c)$",
+      "facts": [
+        {
+          "kind": "separation",
+          "text": "On the [even Fibonacci words](families/fib-even.html) $r = O(1)$ and $z = \\Theta(\\log n)$, while $c = \\Omega(\\log n)$ on every Fibonacci word and $c \\le 4z$ gives the matching upper bound. So $c = \\Theta(\\log n)$ there, and $c = \\Omega(r\\log n)$.",
+          "cites": [
+            {
+              "key": "nop21",
+              "where": "Thm. 11 for r and z; Thms. 30 and 32 for c"
+            },
+            {
+              "key": "mantaci03",
+              "where": "Thm. 9"
+            },
+            {
+              "key": "christodoulakis06",
+              "where": "Thm. 3"
+            }
+          ],
+          "family": "fib-even"
+        }
+      ]
+    },
+    "delta-nu": {
+      "from": "delta",
+      "to": "nu",
+      "relation": "incomparable",
+      "claim": "$\\delta$ and $\\nu$ are incomparable",
+      "facts": [
+        {
+          "kind": "separation",
+          "text": "$\\delta = o(\\nu)$ on [$\\mathcal{S}^{\\mathtt{p}}_n$](families/knp-sp.html): its strings have $\\delta \\le 2$, but the family needs $\\Omega(\\log^2 n)$ bits per string. A NU-system of size $\\nu$ takes $O(\\nu\\log n)$ bits, so $\\nu = \\Omega(\\log n)$ on some string of each length. Cor. 3 of Navarro and Urbina states the incomparability and argues from reachability without naming the family or bounding $\\nu$; the bound on $\\nu$ is that argument spelled out here.",
+          "cites": [
+            {
+              "key": "navUrbina25",
+              "where": "Cor. 3"
+            },
+            {
+              "key": "knp23",
+              "where": "Def. IV.1; Lems. IV.2 and IV.3"
+            }
+          ],
+          "family": "knp-sp"
+        },
+        {
+          "kind": "separation",
+          "text": "The other direction, $\\nu = o(\\delta)$, holds on [$s_d$](families/nu-sd.html): there $\\nu = O(\\ell) = O(1)$, while $\\delta = \\Theta(\\sqrt n)$.",
+          "cites": [
+            {
+              "key": "navUrbina25",
+              "where": "Cor. 3, from Thm. 9 and Lem. 3"
+            }
+          ],
+          "family": "nu-sd",
+          "larger": "delta"
+        }
+      ]
+    },
+    "ell-delta": {
+      "from": "ell",
+      "to": "delta",
+      "relation": "separation",
+      "claim": "a family with $\\ell = o(\\delta)$",
+      "facts": [
+        {
+          "kind": "separation",
+          "text": "On [$s_d$](families/nu-sd.html), $\\delta = \\Theta(\\ell\\sqrt n)$ with $\\ell = O(1)$, so $\\ell$ can fall far below $\\delta$. The other way, $\\ell = \\Omega(\\delta\\log n)$ on the strings of Kociumaka et al., so the two are incomparable.",
+          "cites": [
+            {
+              "key": "navUrbina25",
+              "where": "Lems. 1 and 3; Cor. 1"
+            }
+          ],
+          "family": "nu-sd"
+        }
+      ]
+    },
+    "nlogs-chi": {
+      "from": "nlogs",
+      "to": "chi",
+      "relation": "separation",
+      "claim": "a family with $n/\\log_\\sigma n = o(\\chi)$",
+      "facts": [
+        {
+          "kind": "separation",
+          "text": "On [binary de Bruijn sequences](families/dbj.html) $\\chi = \\Omega(n)$, which exceeds the plain size $n/\\log n$. This is the strong form of the arrow that Figure 9 drew into $r$.",
+          "cites": [
+            {
+              "key": "fujimaru26",
+              "where": "Lem. 17"
+            }
+          ],
+          "family": "dbj"
+        }
+      ]
+    },
+    "r-ell": {
+      "from": "r",
+      "to": "ell",
+      "relation": "separation",
+      "claim": "a family with $r = o(\\ell)$",
+      "facts": [
+        {
+          "kind": "separation",
+          "text": "On [$\\mathcal{S}^{\\mathtt{p}}_n$](families/knp-sp.html), $r = \\Theta(\\log n)$ while $\\ell = \\Omega(\\log^2 n/\\log\\log n)$, so $r = o(\\ell)$: the regularities $\\ell$ exploits are orthogonal to copy-paste ones.",
+          "cites": [
+            {
+              "key": "navUrbina25",
+              "where": "Lem. 6, with Lem. 4 for $\\ell$"
+            }
+          ],
+          "family": "knp-sp"
+        }
+      ]
+    },
+    "grl-ell": {
+      "from": "grl",
+      "to": "ell",
+      "relation": "separation",
+      "claim": "a family with $g_{rl} = o(\\ell)$",
+      "facts": [
+        {
+          "kind": "separation",
+          "text": "On [$\\mathcal{S}^{\\mathtt{p}}_n$](families/knp-sp.html), $g_{rl} = \\Theta(\\log n)$ while $\\ell = \\Omega(\\log^2 n/\\log\\log n)$, so $g_{rl} = o(\\ell)$.",
+          "cites": [
+            {
+              "key": "navUrbina25",
+              "where": "Lem. 4"
+            }
+          ],
+          "family": "knp-sp"
+        }
+      ]
+    },
+    "ze-ell": {
+      "from": "ze",
+      "to": "ell",
+      "relation": "separation",
+      "claim": "a family with $z_e = o(\\ell)$",
+      "facts": [
+        {
+          "kind": "separation",
+          "text": "On [$a^n\\mathcal{S}^{\\mathtt{p}}_n$](families/nu-an.html), $z_e = \\Theta(\\log n)$ while $\\ell$ stays $\\Omega(\\log^2 n/\\log\\log n)$ on some string of each length, so $z_e = o(\\ell)$. On [$\\mathcal{S}^{\\mathtt{p}}_n$](families/knp-sp.html) itself, without the prefix $a^n$, $z_e$ is not shown to be $o(\\ell)$.",
+          "cites": [
+            {
+              "key": "navUrbina25",
+              "where": "Lem. 5"
+            }
+          ],
+          "family": "nu-an"
+        }
+      ]
+    }
+  }
+}

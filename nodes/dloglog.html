@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>δlog(n/δ)logδ — derived upper bound</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="../math.js"></script>
+</head>
+<body>
+<article class="prose" data-generated="true">
+
+  <a class="backlink" href="../index.html">Back to visualization</a>
+
+  <h1>\(\delta\log(n/\delta)\log\delta\) — derived upper bound</h1>
+  <p class="subtitle">Upper bound on the number of BWT runs in terms of \(\delta\).</p>
+
+  <div class="table-scroll">
+  <table class="bounds bounds--detail">
+    <caption class="sr-only">Claims about this measure, with their sources</caption>
+    <thead class="sr-only"><tr><th>Claim</th><th>Statement</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td><a class="prov prov--primary" href="../claims/introduced.html" title="Every claim of this kind">Introduced by</a></td><td>Arises from the bound \(r = O(\delta\log\delta\max(1, \log\frac{n}{\delta\log\delta}))\), which is tight for every \(\delta\). The node shows the simpler form \(\delta\log(n/\delta)\log\delta\) the survey uses, which is weaker when \(\delta\) is large.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref1">[1]</a> —</span> Thm. 3.7; Thm. 4.3 for tightness</td></tr>
+      <tr><td><a class="prov prov--status" href="../claims/reachable.html" title="Every claim of this kind">Reachability</a></td><td>Reachable: the access structure takes \(O(\delta\log(n/\delta)\log\delta)\) space and encodes the string.</td><td style="min-width:11rem"><span class="muted">follows from the <em>Access</em> row</span></td></tr>
+      <tr><td><a class="prov prov--status" href="../claims/access.html" title="Every claim of this kind">Access</a></td><td>Yes, efficient access within \(O(\delta\log(n/\delta)\log\delta)\) space: <a href="../nodes/dlog.html">\(\delta\log(n/\delta)\)</a> has it, and \(\delta\log(n/\delta) = O(\delta\log(n/\delta)\log\delta)\).</td><td style="min-width:11rem"><span class="muted">follows from <a href="../edges/dlog-dloglog.html">the edge</a></span></td></tr>
+      <tr><td><a class="prov prov--status" href="../claims/search.html" title="Every claim of this kind">Indexed search</a></td><td>Yes, indexed search within \(O(\delta\log(n/\delta)\log\delta)\) space: <a href="../nodes/r.html">\(r\)</a> has it, and \(r = O(\delta\log(n/\delta)\log\delta)\).</td><td style="min-width:11rem"><span class="muted">follows from <a href="../edges/r-dloglog.html">the edge</a></span></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>References</h2>
+  <ol class="refs">
+    <li id="ref1">Dominik Kempa, Tomasz Kociumaka. <em>Resolution of the Burrows-Wheeler Transform Conjecture</em>. FOCS 2020, 1002–1013, 2020. <a href="https://doi.org/10.1109/FOCS46700.2020.00097">doi:10.1109/FOCS46700.2020.00097</a></li>
+  </ol>
+
+  <p style="margin-top:1.6rem"><a class="backlink" href="../index.html">Back to visualization</a></p>
+
+</article>
+
+</body>
+</html>

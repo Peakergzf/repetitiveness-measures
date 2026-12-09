@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The family 𝒮ᵖₙ of Kociumaka, Navarro and Prezza</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="../math.js"></script>
+</head>
+<body>
+<article class="prose" data-generated="true">
+
+  <a class="backlink" href="../index.html">Back to visualization</a>
+
+  <h1>The family \(\mathcal{S}^{\mathtt{p}}_n\) of Kociumaka, Navarro and Prezza</h1>
+  <p class="subtitle"><span class="fk-swatch" style="border-top-color:#f47230" aria-hidden="true"></span> Navarro and Urbina 2025 · One of the <a href="../families.html">separating families</a> of the figure.</p>
+
+  <h2 id="definition">Definition</h2>
+  <p>The family \(\mathcal{S}^{\mathtt{p}}_n\): strings over \(\{a,b\}\) with the first \(b\) at position 1 and, for each \(j \ge 2\), the \(j\)-th \(b\) anywhere in positions \(2\cdot4^{j-2}+1\) to \(4^{j-1}\) (Def. IV.1). They have \(\delta \le 2\) but need \(\Omega(\log^2 n)\) bits (Lems. IV.2 and IV.3), so some string of each length has \(g = \Omega(\log^2 n/\log\log n)\) (Cor. V.1). That bound, like every other lower bound here that comes from counting, holds for some string of each length, not for every one; the upper bounds hold for every string. The authors give the family no name in words. Navarro and Urbina call it the string family \(K\) of Kociumaka et al. and show \(g_{rl} = \Theta(\log n)\), \(r = \Theta(\log n)\) and \(\ell = \Omega(\log^2 n/\log\log n)\) on it, and \(z_e = \Theta(\log n)\) once \(a^n\) is prepended (Lems. 4 to 6).</p>
+  <h2 id="separates">Separates</h2>
+  <p><a href="../edges/delta-nu.html">\(\delta = o(\nu)\)</a>, <a href="../edges/r-ell.html">\(r = o(\ell)\)</a>, <a href="../edges/grl-ell.html">\(g_{rl} = o(\ell)\)</a></p>
+  <h2 id="values">Growth of each measure</h2>
+  <p class="kind-desc">How each measure grows with the length \(n\) on this family, and where each bound comes from. A chain such as \(\delta \to \gamma \to s\) runs along solid arrows of the figure, from the smaller measure to the larger. Where one source accounts for both bounds, it spans both columns. The Kind column says which of five kinds each entry is: <em>stated</em> (3); <em>assembled here</em> (1); <em>derived</em> (14). They are explained on <a href="../families.html#family-values">the overview of the families</a>.</p>
+  <div class="table-scroll">
+  <table class="bounds fam-sources">
+    <caption class="sr-only">Growth of each measure on The family 𝒮ᵖₙ of Kociumaka, Navarro and Prezza, with the source of each bound</caption>
+    <thead><tr><th>Measure</th><th>Growth</th><th>Kind</th><th>Lower bound from</th><th>Upper bound from</th></tr></thead>
+    <tbody>
+      <tr id="v-knp-sp-delta"><td><a href="../nodes/delta.html">\(\delta\)</a></td><td class="fam-growth">\(\Theta(1)\)</td><td class="fam-kind fam-kind--paper">stated</td><td colspan="2"><span style="white-space:nowrap"><a href="#ref1">[1]</a> —</span> proof of Lem. IV.3, and §V: \(\delta = 2\) for \(n \ge 3\)</td></tr>
+      <tr id="v-knp-sp-nu"><td><a href="../nodes/nu.html">\(\nu\)</a></td><td class="fam-growth">\(\Theta(\log n)\)</td><td class="fam-kind fam-kind--derived">derived</td><td><span class="fam-tag">Assembled here; no paper states it. From</span> <span style="white-space:nowrap"><a href="#ref1">[1]</a> —</span> Lem. IV.2: the family needs \(\Omega(\log^2 n)\) bits · <span style="white-space:nowrap"><a href="#ref2">[2]</a> —</span> §7.2: \(\nu\) is reachable, so a NU-system of size \(\nu\) fits in \(O(\nu)\) words; their Lem. 1 makes the same argument for \(\ell\) <span class="fam-how">A NU-system of size \(\nu\) takes \(O(\nu\log n)\) bits, so \(\nu = \Omega(\log n)\) on some string of each length.</span></td><td>From \(r_B\), along \(\nu \to b \to r_B\)</td></tr>
+      <tr id="v-knp-sp-gamma"><td><a href="../nodes/gamma.html">\(\gamma\)</a></td><td class="fam-growth">\(\Theta(\log n)\)</td><td class="fam-kind fam-kind--derived">derived</td><td><span class="fam-tag">Assembled here; no paper states it. From</span> <span style="white-space:nowrap"><a href="#ref1">[1]</a> —</span> proof of Lem. III.2: the same argument for \(S_n\) <span class="fam-how">Consecutive \(b\)s move further apart each time: for \(j \ge 2\) the gap after the \(j\)-th \(b\) is between \(4^{j-1}+1\) and \(14\cdot4^{j-2}-1\), below the next gap. So each \(b\,a^i\,b\) between consecutive \(b\)s occurs only there, every second one is disjoint from the others, and an attractor needs a position in each of those: \(\gamma \ge \lceil(k-1)/2\rceil\) for the \(k = \Theta(\log n)\) \(b\)s, on every string of the family.</span></td><td>From \(r\), along \(\gamma \to s \to \chi \to r\)</td></tr>
+      <tr id="v-knp-sp-s"><td><a href="../nodes/s.html">\(s\)</a></td><td class="fam-growth">\(\Theta(\log n)\)</td><td class="fam-kind fam-kind--derived">derived</td><td>From \(\gamma\), along \(\gamma \to s\)</td><td>From \(r\), along \(s \to \chi \to r\)</td></tr>
+      <tr id="v-knp-sp-b"><td><a href="../nodes/b.html">\(b\)</a></td><td class="fam-growth">\(\Theta(\log n)\)</td><td class="fam-kind fam-kind--derived">derived</td><td>From \(\nu\), along \(\nu \to b\)</td><td>From \(r_B\), along \(b \to r_B\)</td></tr>
+      <tr id="v-knp-sp-rB"><td><a href="../nodes/rB.html">\(r_B\)</a></td><td class="fam-growth">\(\Theta(\log n)\)</td><td class="fam-kind fam-kind--derived">derived</td><td>From \(\nu\), along \(\nu \to b \to r_B\)</td><td><span class="fam-tag">From the definition, not from a paper.</span> <span class="fam-how">Immediate: the BBWT permutes the letters of the string, so it has the string's \(\Theta(\log n)\) \(b\)s, and a binary string with \(k\) \(b\)s has at most \(2k+1\) runs.</span></td></tr>
+      <tr id="v-knp-sp-chi"><td><a href="../nodes/chi.html">\(\chi\)</a></td><td class="fam-growth">\(\Theta(\log n)\)</td><td class="fam-kind fam-kind--derived">derived</td><td>From \(\gamma\), along \(\gamma \to s \to \chi\)</td><td>From \(r\), along \(\chi \to r\)</td></tr>
+      <tr id="v-knp-sp-c"><td><a href="../nodes/c.html">\(c\)</a></td><td class="fam-growth">\(\Theta(\log n)\)</td><td class="fam-kind fam-kind--derived">derived</td><td>From \(\nu\), along \(\nu \to b \to c\)</td><td>From \(g_{rl}\), along \(c \to z \to g_{rl}\)</td></tr>
+      <tr id="v-knp-sp-v"><td><a href="../nodes/v.html">\(v\)</a></td><td class="fam-growth">\(\Theta(\log n)\)</td><td class="fam-kind fam-kind--derived">derived</td><td>From \(\nu\), along \(\nu \to b \to v\)</td><td>From \(r\), along \(v \to r\)</td></tr>
+      <tr id="v-knp-sp-z"><td><a href="../nodes/z.html">\(z\)</a></td><td class="fam-growth">\(\Theta(\log n)\)</td><td class="fam-kind fam-kind--derived">derived</td><td>From \(\nu\), along \(\nu \to b \to c \to z\)</td><td>From \(g_{rl}\), along \(z \to g_{rl}\)</td></tr>
+      <tr id="v-knp-sp-ell"><td><a href="../nodes/ell.html">\(\ell\)</a></td><td class="fam-growth">\(\Omega(\log^2 n/\log\log n)\), \(O(\log^2 n)\)</td><td class="fam-kind fam-kind--derived">derived</td><td><span style="white-space:nowrap"><a href="#ref2">[2]</a> —</span> Lem. 4, for some string of each length</td><td>From \(g\), along \(\ell \to g\)</td></tr>
+      <tr id="v-knp-sp-zno"><td><a href="../nodes/zno.html">\(z_{no}\)</a></td><td class="fam-growth">\(\Omega(\log n)\), \(O(\log^2 n)\)</td><td class="fam-kind fam-kind--derived">derived</td><td>From \(\nu\), along \(\nu \to b \to c \to z \to z_{no}\)</td><td>From \(g\), along \(z_{no} \to z_{end} \to g\)</td></tr>
+      <tr id="v-knp-sp-r"><td><a href="../nodes/r.html">\(r\)</a></td><td class="fam-growth">\(\Theta(\log n)\)</td><td class="fam-kind fam-kind--paper">stated</td><td colspan="2"><span style="white-space:nowrap"><a href="#ref2">[2]</a> —</span> Lem. 6</td></tr>
+      <tr id="v-knp-sp-zend"><td><a href="../nodes/zend.html">\(z_{end}\)</a></td><td class="fam-growth">\(\Omega(\log n)\), \(O(\log^2 n)\)</td><td class="fam-kind fam-kind--derived">derived</td><td>From \(\nu\), along \(\nu \to b \to c \to z \to z_{no} \to z_{end}\)</td><td>From \(g\), along \(z_{end} \to g\)</td></tr>
+      <tr id="v-knp-sp-grl"><td><a href="../nodes/grl.html">\(g_{rl}\)</a></td><td class="fam-growth">\(\Theta(\log n)\)</td><td class="fam-kind fam-kind--paper">stated</td><td colspan="2"><span style="white-space:nowrap"><a href="#ref2">[2]</a> —</span> Lem. 4</td></tr>
+      <tr id="v-knp-sp-ze"><td><a href="../nodes/ze.html">\(z_e\)</a></td><td class="fam-growth">\(\Omega(\log n)\), \(O(\log^2 n)\)</td><td class="fam-kind fam-kind--derived">derived</td><td>From \(\nu\), along \(\nu \to b \to c \to z \to z_{no} \to z_{end} \to z_e\)</td><td>From <a href="../edges/ze-dlog2.html">\(z_e = O(\delta\log^2(n/\delta))\)</a> with \(\delta = \Theta(1)\)</td></tr>
+      <tr id="v-knp-sp-g"><td><a href="../nodes/g.html">\(g\)</a></td><td class="fam-growth">\(\Omega(\log^2 n/\log\log n)\), \(O(\log^2 n)\)</td><td class="fam-kind fam-kind--assembled">assembled here</td><td><span style="white-space:nowrap"><a href="#ref1">[1]</a> —</span> Cor. V.1, for some string of each length</td><td><span class="fam-tag">Assembled here; no paper states it. From</span> <span style="white-space:nowrap"><a href="#ref1">[1]</a> —</span> §II: \(g = O(z\log(n/z)) = O(\delta\log^2(n/\delta))\) for every string <span class="fam-how">With \(\delta \le 2\) on this family (proof of Lem. IV.3), \(g = O(\log^2 n)\) on every string of it.</span></td></tr>
+      <tr id="v-knp-sp-e"><td><a href="../nodes/e.html">\(e\)</a></td><td class="fam-growth">\(\Omega(\log^2 n/\log\log n)\)</td><td class="fam-kind fam-kind--derived">derived</td><td>From \(g\), along \(g \to e\)</td><td><span class="fam-none">only \(O(n)\), which holds for every string</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="kind-desc fam-loose"><strong>Not pinned down.</strong> \(z_e\): Navarro and Urbina show \(z_e = \Theta(\log n)\) once \(a^n\) is prepended to these strings (Lem. 5), which is a different family, listed in the key as \(a^n\mathcal{S}^{\mathtt{p}}_n\).</p>
+
+  <h2>References</h2>
+  <ol class="refs">
+    <li id="ref1">Tomasz Kociumaka, Gonzalo Navarro, Nicola Prezza. <em>Toward a Definitive Compressibility Measure for Repetitive Sequences</em>. IEEE Transactions on Information Theory 69(4), 2074–2092, 2023. <a href="https://doi.org/10.1109/TIT.2022.3224382">doi:10.1109/TIT.2022.3224382</a><span style="display:block;color:#5c5852;font-size:.88em">Theorem numbers cited here follow arXiv:1910.02151v3.</span></li>
+    <li id="ref2">Gonzalo Navarro, Cristian Urbina. <em>Repetitiveness Measures Based on String Morphisms</em>. Theoretical Computer Science 1043, article 115259, 2025. <a href="https://doi.org/10.1016/j.tcs.2025.115259">doi:10.1016/j.tcs.2025.115259</a><span style="display:block;color:#5c5852;font-size:.88em">Lemma and theorem numbers cited here follow the authors' copy of the journal version. It extends the SPIRE 2021 paper and the CPM 2023 paper (arXiv:2206.01688), which number the same results differently.</span></li>
+  </ol>
+
+  <p style="margin-top:1.6rem"><a class="backlink" href="../index.html">Back to visualization</a></p>
+
+</article>
+
+</body>
+</html>

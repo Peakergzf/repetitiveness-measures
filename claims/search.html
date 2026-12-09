@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indexed search: every claim of this kind</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="../math.js"></script>
+</head>
+<body>
+<article class="prose" data-generated="true">
+
+  <a class="backlink" href="../index.html">Back to visualization</a>
+
+  <h1>Indexed search</h1>
+  <p class="subtitle">Whether pattern occurrences can be found efficiently within \(O(X)\) space. 6 claims, from the detail pages; each name links to the page its claim comes from. The definitions of the measures are under <a href="definition.html">Definition</a>.</p>
+  <ul class="claim-index" aria-label="Every kind of claim">
+    <li><a class="prov prov--primary" href="definition.html">Definition</a> 18</li>
+    <li><a class="prov prov--primary" href="introduced.html">Introduced by</a> 24</li>
+    <li><a class="prov prov--status" href="reachable.html">Reachability</a> 15</li>
+    <li><a class="prov prov--status" href="access.html">Access</a> 6</li>
+    <li><a class="prov prov--status" href="search.html" aria-current="page">Indexed search</a> 6</li>
+    <li><a class="prov prov--primary" href="bound.html">Establishes the bound</a> 30</li>
+    <li><a class="prov prov--status" href="derived.html">Follows from</a> 8</li>
+    <li><a class="prov prov--primary" href="separation.html">Separation</a> 37</li>
+    <li><a class="prov prov--open" href="none.html">No separation</a> 2</li>
+    <li><a class="prov prov--primary" href="tight.html">Tightness</a> 7</li>
+    <li><a class="prov prov--primary" href="compute.html">Computing it</a> 16</li>
+    <li><a class="prov prov--open" href="open.html">Open</a> 9</li>
+    <li><a class="prov prov--status" href="sensitivity-edit.html">Sensitivity to edits</a> 14</li>
+    <li><a class="prov prov--status" href="sensitivity.html">Sensitivity to reversal</a> 18</li>
+    <li><a class="prov prov--status" href="sensitivity-op.html">Sensitivity, other operations</a> 4</li>
+  </ul>
+
+  <div class="table-scroll">
+  <table class="bounds">
+    <caption class="sr-only">Claims with the badge Indexed search</caption>
+    <thead><tr><th>Measure or edge</th><th>Statement</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td><a href="../nodes/rB.html" title="number of equal-letter runs in the bijective BWT">\(r_B\)</a></td><td>Counting and locating within \(O(r_B)\) words: the BBWT run-length compresses, the bit vector marking the distinct Lyndon factors is entropy-compressed, and an r-index-style adaptation samples the circular suffix array at run borders. Backward search costs \(O(m\log m)\) rank operations rather than \(O(m)\), because a Lyndon factorization of the pattern must be tracked.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref1">[1]</a> —</span> Thms. 4.19–4.21 · <span style="white-space:nowrap"><a href="#ref2">[2]</a> —</span> §4, Thm. 10</td></tr>
+      <tr><td><a href="../nodes/r.html" title="number of equal-letter runs in the BWT">\(r\)</a></td><td>Indexed search within \(O(r)\) space — the r-index.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref3">[3]</a></span> · <span style="white-space:nowrap"><a href="#ref4">[4]</a></span></td></tr>
+      <tr><td><a href="../nodes/grl.html" title="smallest run-length grammar">\(g_{rl}\)</a></td><td>Indexed search in \(O(m\log n + occ\log^\epsilon n)\) time, for any constant \(\epsilon &gt; 0\), within \(O(g_{rl})\) space.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref5">[5]</a> —</span> Thm. A.4</td></tr>
+      <tr><td><a href="../nodes/g.html" title="smallest context-free grammar">\(g\)</a></td><td>Grammar-based self-indexes within \(O(g)\) space. The optimal-time variant, searching in \(O(m + occ)\), uses \(O(\gamma\log(n/\gamma)\log^\epsilon n)\) space rather than \(O(g)\).</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref6">[6]</a></span> · <span style="white-space:nowrap"><a href="#ref7">[7]</a></span> · <span style="white-space:nowrap"><a href="#ref5">[5]</a> —</span> Thm. 6.12</td></tr>
+      <tr><td><a href="../nodes/e.html" title="size of the CDAWG">\(e\)</a></td><td>Indexed search within \(O(e)\) space. All suffix-tree operations except following implicit Weiner links also fit in \(O(e)\); the full set takes \(O(e(S) + e(S^{rev}))\).</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref8">[8]</a> —</span> Thm. 4 · <span style="white-space:nowrap"><a href="#ref9">[9]</a> —</span> abstract and §2.4</td></tr>
+      <tr><td><a href="../nodes/glog.html">\(\gamma\log(n/\gamma)\)</a></td><td>Indexed search within \(O(\gamma\log(n/\gamma))\) space, locating the occurrences in \(O(m + (occ+1)\log^\epsilon n)\) time; optimal-time locating needs \(O(\gamma\log(n/\gamma)\log^\epsilon n)\) space.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref5">[5]</a> —</span> abstract; Thm. 6.12 for optimal time</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>References</h2>
+  <ol class="refs">
+    <li id="ref1">Hideo Bannai, Juha Kärkkäinen, Dominik Köppl, Marcin Piatkowski. <em>Constructing and indexing the bijective and extended Burrows-Wheeler transform</em>. Information and Computation 297, article 105153, 2024. <a href="https://doi.org/10.1016/j.ic.2024.105153">doi:10.1016/j.ic.2024.105153</a></li>
+    <li id="ref2">Hideo Bannai, Dominik Köppl, Zsuzsanna Lipták. <em>A Survey of the Bijective Burrows-Wheeler Transform</em>. The Expanding World of Compressed Data: A Festschrift for Giovanni Manzini's 60th Birthday, OASIcs vol. 131, article 2, 2025. <a href="https://doi.org/10.4230/OASIcs.Manzini.2">doi:10.4230/OASIcs.Manzini.2</a><span style="display:block;color:#5c5852;font-size:.88em">Section numbers cited here follow this article.</span></li>
+    <li id="ref3">Travis Gagie, Gonzalo Navarro, Nicola Prezza. <em>Optimal-Time Text Indexing in BWT-Runs Bounded Space</em>. SODA 2018, 1459–1477, 2018. <a href="https://doi.org/10.1137/1.9781611975031.96">doi:10.1137/1.9781611975031.96</a></li>
+    <li id="ref4">Travis Gagie, Gonzalo Navarro, Nicola Prezza. <em>Fully Functional Suffix Trees and Optimal Text Searching in BWT-Runs Bounded Space</em>. Journal of the ACM 67(1), article 2, 2020. <a href="https://doi.org/10.1145/3375890">doi:10.1145/3375890</a></li>
+    <li id="ref5">Anders Roy Christiansen, Mikko Berggren Ettienne, Tomasz Kociumaka, Gonzalo Navarro, Nicola Prezza. <em>Optimal-Time Dictionary-Compressed Indexes</em>. ACM Transactions on Algorithms 17(1), article 8, 2021. <a href="https://doi.org/10.1145/3426473">doi:10.1145/3426473</a></li>
+    <li id="ref6">Francisco Claude, Gonzalo Navarro. <em>Improved Grammar-Based Compressed Indexes</em>. SPIRE 2012, LNCS 7608, 180–192, 2012. <a href="https://doi.org/10.1007/978-3-642-34109-0_19">doi:10.1007/978-3-642-34109-0_19</a></li>
+    <li id="ref7">Francisco Claude, Gonzalo Navarro, Alejandro Pacheco. <em>Grammar-Compressed Indexes with Logarithmic Search Time</em>. Journal of Computer and System Sciences 118, 53–74, 2021. <a href="https://doi.org/10.1016/j.jcss.2020.12.001">doi:10.1016/j.jcss.2020.12.001</a></li>
+    <li id="ref8">Djamal Belazzougui, Fabio Cunial, Travis Gagie, Nicola Prezza, Mathieu Raffinot. <em>Composite Repetition-Aware Data Structures</em>. CPM 2015, LNCS 9133, 26–39, 2015. <a href="https://doi.org/10.1007/978-3-319-19929-0_3">doi:10.1007/978-3-319-19929-0_3</a><span style="display:block;color:#5c5852;font-size:.88em">Theorem and section numbers cited here follow arXiv:1502.05937v2.</span></li>
+    <li id="ref9">Djamal Belazzougui, Fabio Cunial. <em>Representing the Suffix Tree with the CDAWG</em>. CPM 2017, LIPIcs 78, 7:1–7:13, 2017. <a href="https://doi.org/10.4230/LIPIcs.CPM.2017.7">doi:10.4230/LIPIcs.CPM.2017.7</a></li>
+  </ol>
+
+  <p style="margin-top:1.6rem"><a class="backlink" href="../index.html">Back to visualization</a></p>
+
+</article>
+
+</body>
+</html>

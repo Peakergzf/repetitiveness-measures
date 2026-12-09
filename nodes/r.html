@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>r — number of equal-letter runs in the BWT</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="../math.js"></script>
+</head>
+<body>
+<article class="prose" data-generated="true">
+
+  <a class="backlink" href="../index.html">Back to visualization</a>
+
+  <h1>\(r\) — number of equal-letter runs in the BWT</h1>
+
+  <div class="table-scroll">
+  <table class="bounds bounds--detail">
+    <caption class="sr-only">Claims about this measure, with their sources</caption>
+    <thead class="sr-only"><tr><th>Claim</th><th>Statement</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td><a class="prov prov--primary" href="../claims/definition.html" title="Every claim of this kind">Definition</a></td><td>\(r = r(S)\) is the number of equal-symbol runs in \(S^{bwt}\), the Burrows–Wheeler transform of \(S\), where \(S\) ends with an end marker \(\$\) smaller than every other symbol.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref1">[1]</a> —</span> §3.6 · <span style="white-space:nowrap"><a href="#ref2">[2]</a></span></td></tr>
+      <tr><td><a class="prov prov--primary" href="../claims/introduced.html" title="Every claim of this kind">Introduced by</a></td><td>The Burrows–Wheeler transform: Burrows and Wheeler.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref2">[2]</a></span></td></tr>
+      <tr><td><a class="prov prov--status" href="../claims/reachable.html" title="Every claim of this kind">Reachability</a></td><td>Reachable: the index takes \(O(r)\) space and encodes the string.</td><td style="min-width:11rem"><span class="muted">follows from the <em>Indexed search</em> row</span></td></tr>
+      <tr><td><a class="prov prov--status" href="../claims/search.html" title="Every claim of this kind">Indexed search</a></td><td>Indexed search within \(O(r)\) space — the r-index.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref3">[3]</a></span> · <span style="white-space:nowrap"><a href="#ref4">[4]</a></span></td></tr>
+      <tr><td><a class="prov prov--open" href="../claims/open.html" title="Every claim of this kind">Open</a></td><td>Whether \(S[i]\) can be accessed efficiently within \(O(r)\) space is open.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref1">[1]</a> —</span> §3.12</td></tr>
+      <tr><td><a class="prov prov--primary" href="../claims/compute.html" title="Every claim of this kind">Computing it</a></td><td>The BWT follows from the suffix array in linear time. (Choosing the alphabet order that minimises \(r\) is, separately, NP-hard: the decision version is NP-complete.)</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref2">[2]</a></span> · <span style="white-space:nowrap"><a href="#ref5">[5]</a> —</span> abstract</td></tr>
+      <tr><td><a class="prov prov--status" href="../claims/sensitivity-edit.html" title="Every claim of this kind">Sensitivity to edits</a></td><td><table class="sens"><thead><tr><th></th><th scope="col">one edit</th></tr></thead><tbody><tr><th scope="row">multiplicative</th><td>\(\Omega(\log n)\) to \(O(\log n\log r)\)</td></tr><tr><th scope="row">additive</th><td>\(\Omega(\sqrt n)\)</td></tr></tbody></table>The lower bound: one character appended to a Lyndon rotation of a Fibonacci word takes \(r\) from \(O(1)\) to \(\Omega(\log n)\). For this figure's \(r\), taken on \(T\$\), prepending a character changes \(r\) by at most 2.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref6">[6]</a></span> · <span style="white-space:nowrap"><a href="#ref7">[7]</a> —</span> Props. 33 and 35 · <span style="white-space:nowrap"><a href="#ref8">[8]</a> —</span> Cors. 2 and 3; footnote 1 · <span style="white-space:nowrap"><a href="#ref9">[9]</a> —</span> §5.3.2</td></tr>
+      <tr><td><a class="prov prov--status" href="../claims/sensitivity.html" title="Every claim of this kind">Sensitivity to reversal</a></td><td><table class="sens"><tbody><tr><th scope="row">multiplicative</th><td>\(\Omega(\log n)\) to \(O(\log^2 n)\)</td></tr><tr><th scope="row">additive</th><td>\(\Theta(n)\)</td></tr></tbody></table>A family has \(r(w^R) - r(w) = n/5\). The same holds for \(r_\$\).</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref10">[10]</a> —</span> Table 1 and Props. 10 and 11 · <span style="white-space:nowrap"><a href="#ref6">[6]</a></span> · <span style="white-space:nowrap"><a href="#ref11">[11]</a></span> · <span style="white-space:nowrap"><a href="#ref12">[12]</a></span></td></tr>
+      <tr><td><a class="prov prov--status" href="../claims/sensitivity-op.html" title="Every claim of this kind">Sensitivity, other operations</a></td><td>Under morphisms, for \(r\) of the BWT without an end marker: for binary alphabets, the injective morphisms that preserve \(r\) up to a bounded additive increase are exactly the primitivity-preserving ones, and whether a given binary morphism has bounded BWT-run sensitivity is decidable in polynomial time.</td><td style="min-width:11rem"><span style="white-space:nowrap"><a href="#ref13">[13]</a> —</span> Thms. 38 and 39</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>References</h2>
+  <ol class="refs">
+    <li id="ref1">Gonzalo Navarro. <em>Indexing Highly Repetitive String Collections, Part I: Repetitiveness Measures</em>. ACM Computing Surveys 54(2), article 29, 2022. <a href="https://doi.org/10.1145/3434399">doi:10.1145/3434399</a><span style="display:block;color:#5c5852;font-size:.88em">Section and figure numbers cited here follow the combined arXiv version, arXiv:2004.02781.</span></li>
+    <li id="ref2">Michael Burrows, David J. Wheeler. <em>A Block Sorting Lossless Data Compression Algorithm</em>. Technical Report 124, Digital Equipment Corporation, 1994. <a href="https://www.hpl.hp.com/techreports/Compaq-DEC/SRC-RR-124.pdf">https://www.hpl.hp.com/techreports/Compaq-DEC/SRC-RR-124.pdf</a></li>
+    <li id="ref3">Travis Gagie, Gonzalo Navarro, Nicola Prezza. <em>Optimal-Time Text Indexing in BWT-Runs Bounded Space</em>. SODA 2018, 1459–1477, 2018. <a href="https://doi.org/10.1137/1.9781611975031.96">doi:10.1137/1.9781611975031.96</a></li>
+    <li id="ref4">Travis Gagie, Gonzalo Navarro, Nicola Prezza. <em>Fully Functional Suffix Trees and Optimal Text Searching in BWT-Runs Bounded Space</em>. Journal of the ACM 67(1), article 2, 2020. <a href="https://doi.org/10.1145/3375890">doi:10.1145/3375890</a></li>
+    <li id="ref5">Jason W. Bentley, Daniel Gibney, Sharma V. Thankachan. <em>On the Complexity of BWT-Runs Minimization via Alphabet Reordering</em>. ESA 2020, LIPIcs 173, 15:1–15:13, 2020. <a href="https://doi.org/10.4230/LIPIcs.ESA.2020.15">doi:10.4230/LIPIcs.ESA.2020.15</a></li>
+    <li id="ref6">Sara Giuliani, Shunsuke Inenaga, Zsuzsanna Lipták, Nicola Prezza, Marinella Sciortino, Anna Toffanello. <em>Novel results on the number of runs of the Burrows-Wheeler-Transform</em>. SOFSEM 2021, LNCS 12607, pages 249-262, 2021. <a href="https://doi.org/10.1007/978-3-030-67731-2_18">doi:10.1007/978-3-030-67731-2_18</a></li>
+    <li id="ref7">Sara Giuliani, Shunsuke Inenaga, Zsuzsanna Lipták, Giuseppe Romana, Marinella Sciortino, Cristian Urbina. <em>Bit Catastrophes for the Burrows-Wheeler Transform</em>. Theory of Computing Systems 69(2), article 19, 2025. <a href="https://doi.org/10.1007/s00224-024-10212-9">doi:10.1007/s00224-024-10212-9</a><span style="display:block;color:#5c5852;font-size:.88em">Proposition numbers cited here follow arXiv:2404.10426v2.</span></li>
+    <li id="ref8">Tooru Akagi, Mitsuru Funakoshi, Shunsuke Inenaga. <em>Sensitivity of string compressors and repetitiveness measures</em>. Information and Computation 291, article 104999, 2023. <a href="https://doi.org/10.1016/j.ic.2022.104999">doi:10.1016/j.ic.2022.104999</a><span style="display:block;color:#5c5852;font-size:.88em">Introduced the term sensitivity for the asymptotic change in a measure under a string operation. Theorem numbers cited here follow arXiv:2107.08615v6.</span></li>
+    <li id="ref9">Hideo Bannai, Dominik Köppl, Zsuzsanna Lipták. <em>A Survey of the Bijective Burrows-Wheeler Transform</em>. The Expanding World of Compressed Data: A Festschrift for Giovanni Manzini's 60th Birthday, OASIcs vol. 131, article 2, 2025. <a href="https://doi.org/10.4230/OASIcs.Manzini.2">doi:10.4230/OASIcs.Manzini.2</a><span style="display:block;color:#5c5852;font-size:.88em">Section numbers cited here follow this article.</span></li>
+    <li id="ref10">Hideo Bannai, Yuto Fujie, Peaker Guo, Shunsuke Inenaga, Yuto Nakashima, Simon J. Puglisi, Cristian Urbina. <em>Sensitivity of Repetitiveness Measures to String Reversal</em>. CPM 2026, LIPIcs 369, pages 17:1-17:18, 2026. <a href="https://doi.org/10.4230/LIPIcs.CPM.2026.17">doi:10.4230/LIPIcs.CPM.2026.17</a><span style="display:block;color:#5c5852;font-size:.88em">Table 1 summarises the multiplicative and additive sensitivity of every measure below. Full version: arXiv:2602.14385.</span></li>
+    <li id="ref11">Dominik Kempa, Tomasz Kociumaka. <em>Resolution of the Burrows-Wheeler Transform Conjecture</em>. FOCS 2020, 1002–1013, 2020. <a href="https://doi.org/10.1109/FOCS46700.2020.00097">doi:10.1109/FOCS46700.2020.00097</a></li>
+    <li id="ref12">Giuseppe Romana. <em>Repetitiveness Measures based on String Attractors and Burrows-Wheeler Transform: Properties and Applications</em>. PhD thesis, Universita degli Studi di Palermo, 2023. no DOI</li>
+    <li id="ref13">Gabriele Fici, Giuseppe Romana, Marinella Sciortino, Cristian Urbina. <em>Morphisms and BWT-Run Sensitivity</em>. MFCS 2025, LIPIcs 345, pages 49:1-49:18, 2025. <a href="https://doi.org/10.4230/LIPIcs.MFCS.2025.49">doi:10.4230/LIPIcs.MFCS.2025.49</a><span style="display:block;color:#5c5852;font-size:.88em">Theorem numbers cited here follow arXiv:2504.17443v1.</span></li>
+  </ol>
+
+  <p style="margin-top:1.6rem"><a class="backlink" href="../index.html">Back to visualization</a></p>
+
+</article>
+
+</body>
+</html>

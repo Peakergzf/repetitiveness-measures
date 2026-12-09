@@ -1,0 +1,1294 @@
+{
+  "about": "String families that witness the separations. Each separation row in refs.json names its family in a `family` field; `larger` is set only where the larger side is not the edge's `to` end. `rows` are the rows of the key under the figure, one colour each; a family's `row` says which it belongs to. A family's `values` are what is known about a measure on it without using any other measure: `is` (Theta), `atMost` (O) or `atLeast` (Omega) one of the `scale` ids, with `cites` when a source states it for this family and `how` when it is immediate from the definitions (with no `cites`, the value is marked as not taken from a paper). make-pages.py carries these along the solid arrows, which hold for every string, and writes families.js and the tables in claims.html. `notes` are shown beside a measure whose growth is not pinned down.",
+  "scale": [
+    {
+      "id": "1",
+      "tex": "1",
+      "text": "1",
+      "level": 0
+    },
+    {
+      "id": "log n",
+      "tex": "\\log n",
+      "text": "log n",
+      "level": 1
+    },
+    {
+      "id": "log^2 n/log log n",
+      "tex": "\\log^2 n/\\log\\log n",
+      "text": "log² n/log log n",
+      "level": 1
+    },
+    {
+      "id": "log^2 n",
+      "tex": "\\log^2 n",
+      "text": "log² n",
+      "level": 1
+    },
+    {
+      "id": "sqrt(n/log n)",
+      "tex": "\\sqrt{n/\\log n}",
+      "text": "√(n/log n)",
+      "level": 2
+    },
+    {
+      "id": "sqrt n",
+      "tex": "\\sqrt n",
+      "text": "√n",
+      "level": 2
+    },
+    {
+      "id": "sqrt(n log n)",
+      "tex": "\\sqrt{n\\log n}",
+      "text": "√(n log n)",
+      "level": 2
+    },
+    {
+      "id": "sqrt n log n",
+      "tex": "\\sqrt n\\log n",
+      "text": "√n log n",
+      "level": 2
+    },
+    {
+      "id": "n/log n",
+      "tex": "n/\\log n",
+      "text": "n/log n",
+      "level": 2
+    },
+    {
+      "id": "lem18",
+      "tex": "\\frac{n(\\log\\log n)^2}{\\log n\\,\\log\\log\\log n}",
+      "text": "n (log log n)² / (log n · log log log n)",
+      "short": "O(n (log log n)²/log n)"
+    },
+    {
+      "id": "n",
+      "tex": "n",
+      "text": "n",
+      "level": 3
+    }
+  ],
+  "atConstantDelta": {
+    "dlog": "log n",
+    "dlog2": "log^2 n",
+    "dloglog": "log n"
+  },
+  "palette": {
+    "green": {
+      "line": "#008a17",
+      "ramp": [
+        "#56c958",
+        "#33a538",
+        "#007d13",
+        "#004f08"
+      ]
+    },
+    "blue": {
+      "line": "#257de0",
+      "ramp": [
+        "#84b9f3",
+        "#338ced",
+        "#1b64be",
+        "#0e3d7e"
+      ]
+    },
+    "violet": {
+      "line": "#6a4ce2",
+      "ramp": [
+        "#aea9ff",
+        "#8570fe",
+        "#6343d9",
+        "#4200a9"
+      ]
+    },
+    "yellow": {
+      "line": "#f2a600",
+      "ramp": [
+        "#eea402",
+        "#b97e00",
+        "#895c00",
+        "#573900"
+      ]
+    },
+    "aqua": {
+      "line": "#00b894",
+      "ramp": [
+        "#2cc8a3",
+        "#01a382",
+        "#007860",
+        "#024c3b"
+      ]
+    },
+    "magenta": {
+      "line": "#ee7fac",
+      "ramp": [
+        "#fb8bb8",
+        "#cd618e",
+        "#a33b6a",
+        "#740943"
+      ]
+    },
+    "red": {
+      "line": "#ec4647",
+      "ramp": [
+        "#ff9089",
+        "#ed4748",
+        "#bf0a21",
+        "#7d0010"
+      ]
+    },
+    "orange": {
+      "line": "#f47230",
+      "ramp": [
+        "#ff9464",
+        "#de5e13",
+        "#a74201",
+        "#6c2800"
+      ]
+    }
+  },
+  "rows": [
+    {
+      "id": "an",
+      "colour": "blue"
+    },
+    {
+      "id": "dbj",
+      "colour": "violet"
+    },
+    {
+      "id": "fib",
+      "title": "Fibonacci words",
+      "colour": "green"
+    },
+    {
+      "id": "tm",
+      "colour": "yellow"
+    },
+    {
+      "id": "knp",
+      "title": "Kociumaka, Navarro and Prezza 2023",
+      "colour": "aqua"
+    },
+    {
+      "id": "nu",
+      "title": "Navarro and Urbina 2025",
+      "colour": "orange"
+    },
+    {
+      "id": "sf",
+      "title": "Shibata and Fujie 2026",
+      "colour": "magenta"
+    },
+    {
+      "id": "bille26",
+      "colour": "red",
+      "title": "Bille et al. 2026"
+    }
+  ],
+  "families": [
+    {
+      "id": "an",
+      "row": "an",
+      "label": "a<sup>n−1</sup>$",
+      "name": "The strings $a^{n-1}\\$$",
+      "plainName": "The strings aⁿ⁻¹$",
+      "define": "A run of $n-1$ copies of $a$ followed by the end marker $\\$$, which is smaller than $a$. Written this way in Navarro's survey; Belazzougui et al. write $0^{n-1}\\#$.",
+      "values": {
+        "z": {
+          "is": "1",
+          "cites": [
+            {
+              "key": "survey",
+              "where": "§3.2.3: $z = 3$"
+            }
+          ]
+        },
+        "zno": {
+          "is": "log n",
+          "cites": [
+            {
+              "key": "survey",
+              "where": "§3.2.3"
+            }
+          ]
+        },
+        "grl": {
+          "is": "1",
+          "cites": [
+            {
+              "key": "survey",
+              "where": "§3.4.1"
+            }
+          ]
+        },
+        "g": {
+          "is": "log n",
+          "cites": [
+            {
+              "key": "survey",
+              "where": "§3.4.1"
+            }
+          ]
+        },
+        "e": {
+          "is": "n",
+          "cites": [
+            {
+              "key": "survey",
+              "where": "§3.8"
+            },
+            {
+              "key": "bcgpr15",
+              "where": "§2.1: $\\Theta(n)$ maximal repeats in $0^{n-1}\\#$"
+            }
+          ]
+        },
+        "r": {
+          "is": "1",
+          "cites": [
+            {
+              "key": "bcgpr15",
+              "where": "§2.1: two runs in the BWT of $0^{n-1}\\#$"
+            }
+          ]
+        },
+        "ell": {
+          "is": "1",
+          "cites": [
+            {
+              "key": "navUrbina25",
+              "where": "proof of Lem. 9, for $a^{n-1}b$"
+            }
+          ],
+          "how": "The L-system is $\\varphi(a) = a$, $\\varphi(b) = ab$ iterated $n - 1$ times from $b$; here $\\$$ plays the part of $b$."
+        },
+        "rB": {
+          "is": "1",
+          "cites": [
+            {
+              "key": "bblSurvey25",
+              "where": "§5.6, Thm. 24: the BBWT of $b^ka^\\ell$ has two runs"
+            }
+          ],
+          "how": "Directly: the Lyndon factors are $n - 1$ copies of $a$ and then $\\$$, so the BBWT is $\\$a^{n-1}$."
+        },
+        "ze": {
+          "is": "log n",
+          "how": "Immediate: a source must end at a phrase boundary, so it is no longer than the text parsed so far, and the greedy parse is $a \\mid a \\mid a^2 \\mid a^4 \\mid \\cdots$ with $\\$$ as a last phrase: $\\log_2 n + O(1)$ phrases."
+        }
+      }
+    },
+    {
+      "id": "dbj",
+      "row": "dbj",
+      "label": "binary de Bruijn sequences",
+      "name": "Binary de Bruijn sequences",
+      "plainName": "Binary de Bruijn sequences",
+      "define": "Binary strings of length $n = 2^k + k - 1$ in which every string of length $k$ occurs exactly once.",
+      "values": {
+        "r": {
+          "is": "n",
+          "cites": [
+            {
+              "key": "bcgpr15",
+              "where": "§2.1"
+            },
+            {
+              "key": "nop21",
+              "where": "proof of Thm. 13"
+            },
+            {
+              "key": "survey",
+              "where": "§3.6"
+            }
+          ]
+        },
+        "chi": {
+          "atLeast": "n",
+          "cites": [
+            {
+              "key": "fujimaru26",
+              "where": "Lem. 17: $2^k$ super-maximal right-extensions"
+            }
+          ]
+        },
+        "z": {
+          "is": "n/log n",
+          "cites": [
+            {
+              "key": "bcgpr15",
+              "where": "§2.1: $\\Theta(n/\\log_\\sigma n)$ LZ factors"
+            },
+            {
+              "key": "fujimaru26",
+              "where": "proof of Lem. 18"
+            }
+          ]
+        },
+        "g": {
+          "atMost": "n/log n",
+          "cites": [
+            {
+              "key": "nop21",
+              "where": "proof of Thm. 13, from Lem. 12: $g = O(n/\\log_\\sigma n)$ for every string"
+            },
+            {
+              "key": "survey",
+              "where": "§3.6"
+            }
+          ]
+        },
+        "v": {
+          "atMost": "n/log n",
+          "cites": [
+            {
+              "key": "nop21",
+              "where": "Thm. 26: $v = O(n/\\log_\\sigma n)$ for every string"
+            },
+            {
+              "key": "survey",
+              "where": "§3.7"
+            }
+          ]
+        },
+        "delta": {
+          "atLeast": "n/log n",
+          "how": "Immediate: all $2^k$ strings of length $k$ occur, so $\\delta \\ge 2^k/k$, and $n = 2^k + k - 1$."
+        },
+        "ze": {
+          "atMost": "lem18",
+          "cites": [
+            {
+              "key": "fujimaru26",
+              "where": "proof of Lem. 18"
+            }
+          ],
+          "how": "The proof puts $z = \\Theta(n/\\log n)$ into Gawrychowski, Kosche and Manea's bound $z_e = O\\big(z\\,\\frac{\\log^2(n/z)}{\\log\\log(n/z)}\\big)$, which holds for every string."
+        }
+      },
+      "notes": {
+        "ze": "Whether $z_e = O(n/\\log n)$ here is not settled by the sources consulted; Fujimaru et al. remark that the bound known for the original LZ-End does not obviously carry over. Computed for orders 5 to 13, $z_e \\approx 1.5\\,n/\\log_2 n$; a computation, not a proof.",
+        "rB": "No source consulted states $r_B$ on de Bruijn sequences. Computed for orders 5 to 13 it grows linearly, about $0.94n$ on the lexicographically least sequence and $0.75n$ on random ones; a computation, not a proof.",
+        "ell": "Only the bound through $g$ is known from these pages.",
+        "nu": "Only the bound through $g$ is known from these pages."
+      }
+    },
+    {
+      "id": "fib-odd",
+      "row": "fib",
+      "label": "odd",
+      "name": "Odd Fibonacci words",
+      "plainName": "Odd Fibonacci words",
+      "define": "The Fibonacci words $F_k$ with $k$ odd, where $F_1 = b$, $F_2 = a$, $F_k = F_{k-1}F_{k-2}$ and $a < b$, the indexing of Navarro, Ochoa and Prezza and of Navarro's survey; both call these the odd Fibonacci words. $r$, $v$ and $\\chi$ are taken on $F_k\\$$. Papers on the bijective BWT start from $F_0 = b$, $F_1 = a$, so the parity is shifted there: these are their words of even order.",
+      "values": {
+        "b": {
+          "is": "1",
+          "cites": [
+            {
+              "key": "nop21",
+              "where": "Lem. 35: $b \\le 4$ on every Fibonacci word"
+            },
+            {
+              "key": "survey",
+              "where": "§3.3"
+            }
+          ]
+        },
+        "z": {
+          "is": "log n",
+          "cites": [
+            {
+              "key": "nop21",
+              "where": "proof of Thm. 11, for every Fibonacci word"
+            },
+            {
+              "key": "survey",
+              "where": "§3.3"
+            }
+          ]
+        },
+        "c": {
+          "is": "log n",
+          "cites": [
+            {
+              "key": "survey",
+              "where": "§3.5, for internal collage systems"
+            },
+            {
+              "key": "nop21",
+              "where": "proof of Thm. 32 for $\\Omega(\\log n)$; Thm. 30, $c \\le 4z$, for $O(\\log n)$"
+            }
+          ]
+        },
+        "chi": {
+          "is": "1",
+          "cites": [
+            {
+              "key": "fujimaru26",
+              "where": "Lem. 16: a suffixient set of size at most 4 for $F_k\\$$"
+            }
+          ]
+        },
+        "e": {
+          "is": "log n",
+          "cites": [
+            {
+              "key": "bcgpr15",
+              "where": "§2.1, with Lem. 4 for the lower bound"
+            }
+          ]
+        },
+        "g": {
+          "is": "log n",
+          "cites": [
+            {
+              "key": "mieno22",
+              "where": "Cor. 1: the smallest grammar of $F_k$ has $k$ rules"
+            }
+          ],
+          "how": "The rules $X_k \\to X_{k-1}X_{k-2}$ already give $O(k) = O(\\log n)$."
+        },
+        "ell": {
+          "is": "1",
+          "how": "Immediate: $F_k = \\varphi^{k-2}(a)$ for the morphism $\\varphi(a) = ab$, $\\varphi(b) = a$, which is an L-system of constant size."
+        },
+        "v": {
+          "is": "log n",
+          "cites": [
+            {
+              "key": "nop21",
+              "where": "Thm. 28 and Appendix A"
+            },
+            {
+              "key": "survey",
+              "where": "§3.7"
+            }
+          ]
+        },
+        "r": {
+          "atLeast": "log n",
+          "cites": [
+            {
+              "key": "fici23",
+              "where": "Lem. 27 with $k = 1$: the Fibonacci words that end in $b$, with a smaller letter appended"
+            }
+          ]
+        },
+        "rB": {
+          "is": "log n",
+          "uses": [
+            {
+              "key": "biagi23",
+              "where": "Prop. 1 and Cor. 1 for $L(s_k) = a\\,x_k b$; Lem. 7 for the Lyndon factors of its reverse; Lems. 1 and 10 for the runs"
+            },
+            {
+              "key": "bblSurvey25",
+              "where": "§5.1, Cor. 12: $r_B$ is at least the number of distinct Lyndon factors"
+            }
+          ],
+          "how": "In the indexing $s_0 = b$, $s_1 = a$ of Biagi et al., these words are $s_k = x_k ab$ with $k$ even and $x_k$ a palindrome, and the Lyndon rotation of $s_k$ is $a\\,x_k b$. Their Lem. 7 factorizes its reverse, $b\\,x_k a$, as $L(s_0) \\cdot L(s_2) \\cdots L(s_{k-2}) \\cdot L(s_{k-3}) \\cdots L(s_3) \\cdot a \\cdot a$. So $x_k = L(s_2) \\cdots L(s_{k-2}) \\cdot L(s_{k-3}) \\cdots L(s_3) \\cdot a$, and $s_k = x_k ab$ ends in $aab = L(s_3)$: the Lyndon factors of $s_k$ are $L(s_2), \\ldots, L(s_{k-2})$, with $L(s_3)$ twice. That is $k - 3$ distinct factors, so $r_B \\ge k - 3$. The BBWT is the eBWT of these factors; repeats and rotations leave its number of runs unchanged (Lem. 1), and it is a subsequence of the eBWT of $\\{s_0, \\ldots, s_{k-2}\\}$, which has $2(k-2)$ runs (Lem. 10). So $k - 3 \\le r_B \\le 2k - 4$, and a direct computation gives $2k - 6$."
+        }
+      },
+      "notes": {
+        "ze": "Not stated in any source consulted. A direct computation for $8 \\le k \\le 23$ gives exactly $k$ phrases, which would be $\\Theta(\\log n)$; that is a computation, not a proof."
+      }
+    },
+    {
+      "id": "fib-even",
+      "row": "fib",
+      "label": "even",
+      "name": "Even Fibonacci words",
+      "plainName": "Even Fibonacci words",
+      "define": "The Fibonacci words $F_k$ with $k$ even, where $F_1 = b$, $F_2 = a$, $F_k = F_{k-1}F_{k-2}$ and $a < b$, the indexing of Navarro, Ochoa and Prezza and of Navarro's survey; both call these the even Fibonacci words. $r$, $v$ and $\\chi$ are taken on $F_k\\$$. Badkobeh et al. and the BBWT survey start from $F_0 = b$, $F_1 = a$ and call these the Fibonacci words of odd order.",
+      "values": {
+        "b": {
+          "is": "1",
+          "cites": [
+            {
+              "key": "nop21",
+              "where": "Lem. 35: $b \\le 4$ on every Fibonacci word"
+            },
+            {
+              "key": "survey",
+              "where": "§3.3"
+            }
+          ]
+        },
+        "z": {
+          "is": "log n",
+          "cites": [
+            {
+              "key": "nop21",
+              "where": "proof of Thm. 11, for every Fibonacci word"
+            },
+            {
+              "key": "survey",
+              "where": "§3.3"
+            }
+          ]
+        },
+        "c": {
+          "is": "log n",
+          "cites": [
+            {
+              "key": "survey",
+              "where": "§3.5, for internal collage systems"
+            },
+            {
+              "key": "nop21",
+              "where": "proof of Thm. 32 for $\\Omega(\\log n)$; Thm. 30, $c \\le 4z$, for $O(\\log n)$"
+            }
+          ]
+        },
+        "chi": {
+          "is": "1",
+          "cites": [
+            {
+              "key": "fujimaru26",
+              "where": "Lem. 16: a suffixient set of size at most 4 for $F_k\\$$"
+            }
+          ]
+        },
+        "e": {
+          "is": "log n",
+          "cites": [
+            {
+              "key": "bcgpr15",
+              "where": "§2.1, with Lem. 4 for the lower bound"
+            }
+          ]
+        },
+        "g": {
+          "is": "log n",
+          "cites": [
+            {
+              "key": "mieno22",
+              "where": "Cor. 1: the smallest grammar of $F_k$ has $k$ rules"
+            }
+          ],
+          "how": "The rules $X_k \\to X_{k-1}X_{k-2}$ already give $O(k) = O(\\log n)$."
+        },
+        "ell": {
+          "is": "1",
+          "how": "Immediate: $F_k = \\varphi^{k-2}(a)$ for the morphism $\\varphi(a) = ab$, $\\varphi(b) = a$, which is an L-system of constant size."
+        },
+        "r": {
+          "is": "1",
+          "cites": [
+            {
+              "key": "nop21",
+              "where": "Thm. 11, with Lem. 10 for the end marker"
+            },
+            {
+              "key": "survey",
+              "where": "§3.6"
+            }
+          ]
+        },
+        "v": {
+          "is": "1",
+          "cites": [
+            {
+              "key": "nop21",
+              "where": "proof of Thm. 28, from Thm. 11 and $v \\le 2r$ (Thm. 26)"
+            }
+          ]
+        },
+        "rB": {
+          "is": "log n",
+          "cites": [
+            {
+              "key": "bblSurvey25",
+              "where": "§5.4, Thm. 17, which states $\\Theta(\\log n)$"
+            },
+            {
+              "key": "badkobeh24",
+              "where": "Thm. 2, which proves $\\Omega(\\log n)$"
+            }
+          ],
+          "how": "Both index from $F_0 = b$, $F_1 = a$ and call these the Fibonacci words of odd order."
+        }
+      },
+      "notes": {
+        "ze": "Not stated in any source consulted. A direct computation for $8 \\le k \\le 23$ gives exactly $k$ phrases, which would be $\\Theta(\\log n)$; that is a computation, not a proof."
+      }
+    },
+    {
+      "id": "tm",
+      "row": "tm",
+      "label": "Thue–Morse words",
+      "name": "Thue–Morse words",
+      "plainName": "Thue–Morse words",
+      "define": "$t_k = \\mu^k(a)$ for the morphism $\\mu(a) = ab$, $\\mu(b) = ba$, of length $n = 2^k$; equivalently $t_0 = a$ and $t_{k+1}$ is $t_k$ followed by $t_k$ with $a$ and $b$ swapped.",
+      "values": {
+        "delta": {
+          "is": "1",
+          "cites": [
+            {
+              "key": "kutsukake20",
+              "where": "Thm. 3.4: $\\delta(t_k) = 10/(3 + 2^{4-k})$"
+            }
+          ]
+        },
+        "gamma": {
+          "is": "1",
+          "cites": [
+            {
+              "key": "kutsukake20",
+              "where": "Thm. 3.3: $\\gamma(t_k) = 4$ for $k \\ge 4$"
+            },
+            {
+              "key": "survey",
+              "where": "§3.11"
+            }
+          ]
+        },
+        "z": {
+          "is": "log n",
+          "cites": [
+            {
+              "key": "kutsukake20",
+              "where": "Thm. 3.5: $z(t_k) = 2k$"
+            }
+          ]
+        },
+        "b": {
+          "is": "log n",
+          "cites": [
+            {
+              "key": "bannai21",
+              "where": "Thms. 1 and 2: $b(t_k) = k + 2$"
+            },
+            {
+              "key": "survey",
+              "where": "§3.11"
+            }
+          ]
+        },
+        "ell": {
+          "is": "1",
+          "cites": [
+            {
+              "key": "survey",
+              "where": "§3.11"
+            }
+          ]
+        },
+        "e": {
+          "is": "log n",
+          "cites": [
+            {
+              "key": "bcgpr15",
+              "where": "§2.1, with Lem. 4 for the lower bound"
+            }
+          ]
+        },
+        "g": {
+          "atMost": "log n",
+          "cites": [
+            {
+              "key": "mantaci19",
+              "where": "Prop. 6: a grammar with $2k + 1$ rules"
+            }
+          ]
+        }
+      },
+      "notes": {
+        "rB": "No source consulted states $r_B$ on Thue–Morse words. Computed for $4 \\le k \\le 14$: $r_B = 3k - 3$, which would be $\\Theta(\\log n)$; a computation, not a proof.",
+        "ze": "Not stated in any source consulted. Computed for $4 \\le k \\le 14$ it stays below $3k + 1$, which would be $\\Theta(\\log n)$; a computation, not a proof."
+      }
+    },
+    {
+      "id": "bille18",
+      "row": "tm",
+      "label": "ŝ",
+      "name": "The strings $\\hat{s}$ of Bille et al.",
+      "plainName": "The strings ŝ of Bille et al., built from the Diff-Thue-Morse sequence",
+      "define": "Prefixes $t(k_1), \\dots, t(k_p)$ of what Bille, Gagie, Gørtz and Prezza call the Diff-Thue-Morse sequence, a square-free ternary sequence read off the Thue–Morse sequence, joined by $p - 1$ distinct separators; the lengths are chosen as in Charikar et al.'s grammar lower bound, with $p = \\Theta(\\log k_1)$ and $k_1$ the largest (Lem. 3). On these strings $g_{rl} = \\Omega(z_{no}\\log n/\\log\\log n)$ (Thm. 1). The authors write each string as $\\hat{s} = t(k_1)\\,|_1\\, t(k_2)\\,|_2 \\cdots |_{p-1}\\, t(k_p)$ but give the family no name; Navarro's survey calls it the string family used by Bille et al., and adds without proof that the original LZ-End, which ends every phrase with an explicit character, parses it into $O(z_{no})$ phrases.",
+      "values": {
+        "delta": {
+          "atLeast": "log n",
+          "how": "Immediate: the $p - 1$ separators are distinct symbols, $\\delta$ is at least the number of distinct symbols, and $p = \\Theta(\\log k_1) = \\Theta(\\log n)$."
+        },
+        "zno": {
+          "atMost": "log n",
+          "cites": [
+            {
+              "key": "bille18sep",
+              "where": "§3, size of the LZ77 parse: $O(\\log k_1)$, where $\\log n = \\Theta(\\log k_1)$"
+            }
+          ]
+        },
+        "grl": {
+          "atLeast": "log^2 n/log log n",
+          "cites": [
+            {
+              "key": "bille18sep",
+              "where": "§3, size of the smallest RLSLP, from Charikar et al.'s lower bound (Lem. 3)"
+            }
+          ]
+        }
+      },
+      "notes": {
+        "zend": "No upper bound is proved for this family. Navarro's survey (§3.4.1) remarks, without proof, that the original LZ-End, whose phrases end with an explicit character, parses it into $O(z_{no}) = O(\\log n)$ phrases. With Lem. 5.1 of Bille et al. 2026, $z_{end} \\le 2z^+_{end}$, that would give $z_{end} = O(\\log n)$, which the dotted arrow $z_{end} \\dashrightarrow g$ on this family relies on.",
+        "ze": "No upper bound is proved for this family. The survey's remark (§3.4.1) is about the original greedy LZ-End, and for the greedy variant drawn here no transfer is proved: Bille et al. 2026 relate the two conventions only for optimal parses. The dotted arrow $z_e \\dashrightarrow g_{rl}$ on this family rests on that remark, for the original variant."
+      },
+      "lead": "Diff-Thue-Morse"
+    },
+    {
+      "id": "knp-s",
+      "row": "knp",
+      "label": "S<sub>n</sub>",
+      "name": "The strings $S_n$ of Kociumaka, Navarro and Prezza",
+      "plainName": "The strings S_n of Kociumaka, Navarro and Prezza",
+      "define": "$S_n$ is the prefix of length $n$ of the infinite string with $b$ at each position $2^j$ and $a$ elsewhere (Def. III.1); it has $\\delta \\le 2$ and $\\gamma = \\Omega(\\log n)$ (Lem. III.2). Copies over disjoint alphabets, separated by delimiters, give $\\gamma = \\Omega(\\delta\\log(n/\\delta))$ for every $\\delta$ (Thm. III.3). The authors write $\\mathcal{S} = \\{S_n : n \\ge 1\\}$ for the family and give it no name in words.",
+      "values": {
+        "delta": {
+          "is": "1",
+          "cites": [
+            {
+              "key": "knp23",
+              "where": "Lem. III.2: $\\delta \\le 2$"
+            }
+          ]
+        },
+        "gamma": {
+          "atLeast": "log n",
+          "cites": [
+            {
+              "key": "knp23",
+              "where": "Lem. III.2: $\\gamma \\ge \\frac12\\lfloor\\log n\\rfloor$"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "nu-sd",
+      "row": "nu",
+      "label": "s<sub>d</sub>",
+      "name": "The strings $s_d$ of Navarro and Urbina",
+      "plainName": "The strings s_d of Navarro and Urbina",
+      "define": "$s_d = c\\prod_{i=0}^{d-1} a^ib = cbabaab\\cdots$, of length $1 + d(d+1)/2$, generated by the L-system $a \\to a$, $b \\to ab$, $c \\to cb$ of constant size, so $\\ell = \\Theta(1)$ and $\\nu = O(\\ell) = O(1)$, while $\\delta = \\Theta(\\sqrt n)$ (Lem. 3 and Thm. 9) and $g = \\Theta(\\sqrt n)$ (Prop. 5). The family first appears in the authors' CPM 2023 paper (Lem. 7 there); the numbers here follow the 2025 journal version, which merges that paper with their SPIRE 2021 one. The authors give the family no name in words.",
+      "values": {
+        "ell": {
+          "is": "1",
+          "cites": [
+            {
+              "key": "navUrbina25",
+              "where": "Lem. 3"
+            }
+          ]
+        },
+        "delta": {
+          "is": "sqrt n",
+          "cites": [
+            {
+              "key": "navUrbina25",
+              "where": "Lem. 3"
+            }
+          ]
+        },
+        "g": {
+          "is": "sqrt n",
+          "cites": [
+            {
+              "key": "navUrbina25",
+              "where": "Prop. 5"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "knp-sp",
+      "row": "nu",
+      "label": "<span class=\"cal\">S</span><span class=\"supsub\"><sup class=\"tt\">p</sup><sub>n</sub></span>",
+      "name": "The family $\\mathcal{S}^{\\mathtt{p}}_n$ of Kociumaka, Navarro and Prezza",
+      "plainName": "The family 𝒮ᵖₙ of Kociumaka, Navarro and Prezza",
+      "define": "The family $\\mathcal{S}^{\\mathtt{p}}_n$: strings over $\\{a,b\\}$ with the first $b$ at position 1 and, for each $j \\ge 2$, the $j$-th $b$ anywhere in positions $2\\cdot4^{j-2}+1$ to $4^{j-1}$ (Def. IV.1). They have $\\delta \\le 2$ but need $\\Omega(\\log^2 n)$ bits (Lems. IV.2 and IV.3), so some string of each length has $g = \\Omega(\\log^2 n/\\log\\log n)$ (Cor. V.1). That bound, like every other lower bound here that comes from counting, holds for some string of each length, not for every one; the upper bounds hold for every string. The authors give the family no name in words. Navarro and Urbina call it the string family $K$ of Kociumaka et al. and show $g_{rl} = \\Theta(\\log n)$, $r = \\Theta(\\log n)$ and $\\ell = \\Omega(\\log^2 n/\\log\\log n)$ on it, and $z_e = \\Theta(\\log n)$ once $a^n$ is prepended (Lems. 4 to 6).",
+      "values": {
+        "delta": {
+          "is": "1",
+          "cites": [
+            {
+              "key": "knp23",
+              "where": "proof of Lem. IV.3, and §V: $\\delta = 2$ for $n \\ge 3$"
+            }
+          ]
+        },
+        "gamma": {
+          "atLeast": "log n",
+          "uses": [
+            {
+              "key": "knp23",
+              "where": "proof of Lem. III.2: the same argument for $S_n$"
+            }
+          ],
+          "how": "Consecutive $b$s move further apart each time: for $j \\ge 2$ the gap after the $j$-th $b$ is between $4^{j-1}+1$ and $14\\cdot4^{j-2}-1$, below the next gap. So each $b\\,a^i\\,b$ between consecutive $b$s occurs only there, every second one is disjoint from the others, and an attractor needs a position in each of those: $\\gamma \\ge \\lceil(k-1)/2\\rceil$ for the $k = \\Theta(\\log n)$ $b$s, on every string of the family."
+        },
+        "g": [
+          {
+            "atLeast": "log^2 n/log log n",
+            "cites": [
+              {
+                "key": "knp23",
+                "where": "Cor. V.1, for some string of each length"
+              }
+            ]
+          },
+          {
+            "atMost": "log^2 n",
+            "uses": [
+              {
+                "key": "knp23",
+                "where": "§II: $g = O(z\\log(n/z)) = O(\\delta\\log^2(n/\\delta))$ for every string"
+              }
+            ],
+            "how": "With $\\delta \\le 2$ on this family (proof of Lem. IV.3), $g = O(\\log^2 n)$ on every string of it."
+          }
+        ],
+        "grl": {
+          "is": "log n",
+          "cites": [
+            {
+              "key": "navUrbina25",
+              "where": "Lem. 4"
+            }
+          ]
+        },
+        "r": {
+          "is": "log n",
+          "cites": [
+            {
+              "key": "navUrbina25",
+              "where": "Lem. 6"
+            }
+          ]
+        },
+        "rB": {
+          "atMost": "log n",
+          "how": "Immediate: the BBWT permutes the letters of the string, so it has the string's $\\Theta(\\log n)$ $b$s, and a binary string with $k$ $b$s has at most $2k+1$ runs."
+        },
+        "ell": {
+          "atLeast": "log^2 n/log log n",
+          "cites": [
+            {
+              "key": "navUrbina25",
+              "where": "Lem. 4, for some string of each length"
+            }
+          ]
+        },
+        "nu": {
+          "atLeast": "log n",
+          "uses": [
+            {
+              "key": "knp23",
+              "where": "Lem. IV.2: the family needs $\\Omega(\\log^2 n)$ bits"
+            },
+            {
+              "key": "navUrbina25",
+              "where": "§7.2: $\\nu$ is reachable, so a NU-system of size $\\nu$ fits in $O(\\nu)$ words; their Lem. 1 makes the same argument for $\\ell$"
+            }
+          ],
+          "how": "A NU-system of size $\\nu$ takes $O(\\nu\\log n)$ bits, so $\\nu = \\Omega(\\log n)$ on some string of each length."
+        }
+      },
+      "notes": {
+        "ze": "Navarro and Urbina show $z_e = \\Theta(\\log n)$ once $a^n$ is prepended to these strings (Lem. 5), which is a different family, listed in the key as $a^n\\mathcal{S}^{\\mathtt{p}}_n$."
+      }
+    },
+    {
+      "id": "nu-an",
+      "row": "nu",
+      "label": "a<sup>n</sup><span class=\"cal\">S</span><span class=\"supsub\"><sup class=\"tt\">p</sup><sub>n</sub></span>",
+      "name": "The strings $a^n x$, $x \\in \\mathcal{S}^{\\mathtt{p}}_n$, of Navarro and Urbina",
+      "plainName": "The strings aⁿx, x ∈ 𝒮ᵖₙ, of Navarro and Urbina",
+      "define": "Each string $x$ of length $n$ in the family of Kociumaka et al. ($\\mathcal{S}^{\\mathtt{p}}_n$ above) with $a^n$ prepended, which doubles the length. The family still needs $\\Omega(\\log^2 n)$ bits, so $\\ell = \\Omega(\\log^2 n/\\log\\log n)$ on some string of each length, as on $\\mathcal{S}^{\\mathtt{p}}_n$; the greedy LZ-End parse needs $\\Theta(\\log n)$ phrases for the prefix $a^n b$, and then each run of $a$'s followed by $b$ has a source aligned with $a^n b$, so $z_e = \\Theta(\\log n)$ (Lem. 5). The authors give the family no name: they take each string of $K_n$, their name for $\\mathcal{S}^{\\mathtt{p}}_n$ (Def. 3), and prepend $a^n$. The construction first appears in the preprint of the authors' CPM 2023 paper (arXiv:2206.01688v1, Lem. 3).",
+      "values": {
+        "ze": {
+          "is": "log n",
+          "cites": [
+            {
+              "key": "navUrbina25",
+              "where": "Lem. 5"
+            }
+          ]
+        },
+        "ell": {
+          "atLeast": "log^2 n/log log n",
+          "cites": [
+            {
+              "key": "navUrbina25",
+              "where": "Lem. 5, for some string of each length"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "nu-f",
+      "row": "nu",
+      "label": "<span class=\"cal\">F</span>",
+      "name": "The family $\\mathcal{F}$ of Navarro and Urbina",
+      "plainName": "The family ℱ of Navarro and Urbina",
+      "define": "$\\mathcal{F} = \\{x \\cdot y[1..m]\\}$, where $x$ is a string of length $m$ from the family of Kociumaka et al. ($\\mathcal{S}^p_n$ above), over $\\{0,1\\}$, and $y$ is the infinite fixed point of the L-system of Lem. 3, whose prefixes include the $s_d$; on these $\\nu = O(\\log n)$ while $\\ell = \\Omega(\\log^2 n/\\log\\log n)$ and $b = \\Omega(\\sqrt n)$ (Thm. 10). The family first appears in the authors' CPM 2023 paper (Thm. 14 there).",
+      "values": {
+        "nu": {
+          "atMost": "log n",
+          "cites": [
+            {
+              "key": "navUrbina25",
+              "where": "Thm. 10"
+            }
+          ]
+        },
+        "ell": {
+          "atLeast": "log^2 n/log log n",
+          "cites": [
+            {
+              "key": "navUrbina25",
+              "where": "Thm. 10, from Lem. 4"
+            }
+          ]
+        },
+        "b": {
+          "atLeast": "sqrt n",
+          "cites": [
+            {
+              "key": "navUrbina25",
+              "where": "proof of Thm. 10"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sf-rho",
+      "row": "sf",
+      "label": "B<sub>ρ</sub>",
+      "name": "The strings $B_\\rho$ of Shibata and Fujie",
+      "plainName": "The strings B_ρ of Shibata and Fujie",
+      "define": "Fix $m = 2^\\alpha$. For $0 < x < m$ the block $B_x$ has length $m$, and its $i$-th symbol is $a_i$, $b_i$ or $c_i$ as the bit reversal of $i$ is below, equal to or above $x$. $B_\\rho$ joins the blocks, each followed by its own delimiter $\\$_x$, in the order the authors call the LSB-decreasing permutation; on it $z/c = \\Omega(\\log n)$ (§3.1 and Cor. 15). The authors give the family no name; Bille et al. 2026 refer to it as the bit-reversal block family.",
+      "values": {
+        "z": {
+          "atLeast": "sqrt n log n",
+          "cites": [
+            {
+              "key": "shibataFujie26",
+              "where": "Thm. 9: $z(B_\\rho) \\ge m\\alpha/8$, where $n = m^2-1$ and $\\alpha = \\log_2 m$"
+            }
+          ]
+        },
+        "c": {
+          "atMost": "sqrt n",
+          "uses": [
+            {
+              "key": "shibataFujie26",
+              "where": "Thm. 13: the reverse of $B_\\rho$ has $z = O(m)$"
+            }
+          ],
+          "how": "Reversing a collage system costs nothing and $c = O(z)$, so $c(B_\\rho) = O(m) = O(\\sqrt n)$. Table 1 of the paper relies on this in pairing $z(B_\\rho)$ with $c(B_\\rho)$ for Cor. 15."
+        },
+        "delta": {
+          "atLeast": "sqrt n",
+          "how": "Immediate: the $m-1$ separators $\\$_x$ are distinct symbols, and $\\delta$ is at least the number of distinct symbols; $n = m^2 - 1$."
+        }
+      }
+    },
+    {
+      "id": "sf-id",
+      "row": "sf",
+      "label": "B<sub>id</sub>",
+      "name": "The strings $B_{id}$ of Shibata and Fujie",
+      "plainName": "The strings B_id of Shibata and Fujie",
+      "define": "The same blocks in increasing order, $B_{id} = B_1\\$_1 B_2\\$_2 \\cdots B_{m-1}\\$_{m-1}$, with $b_i \\prec a_j$ and $b_i \\prec c_j$ in the alphabet order, which the bound on $v$ needs; on it $v/z = \\Omega(\\log n)$ (§3.1 and Thms. 17 and 18).",
+      "values": {
+        "z": {
+          "atMost": "sqrt n",
+          "cites": [
+            {
+              "key": "shibataFujie26",
+              "where": "Thm. 8: $z(B_{id}) \\le 7m-11$, where $n = m^2-1$"
+            }
+          ]
+        },
+        "v": {
+          "atLeast": "sqrt n log n",
+          "cites": [
+            {
+              "key": "shibataFujie26",
+              "where": "Thm. 17, under the alphabet order of §5"
+            }
+          ]
+        },
+        "delta": {
+          "atLeast": "sqrt n",
+          "how": "Immediate: the $m-1$ separators $\\$_x$ are distinct symbols, and $\\delta$ is at least the number of distinct symbols; $n = m^2 - 1$."
+        }
+      }
+    },
+    {
+      "id": "bille26",
+      "row": "bille26",
+      "label": "T<sub>k</sub>",
+      "name": "The strings $T_k$ of Bille et al.",
+      "plainName": "The strings T_k of Bille et al.",
+      "define": "Start from $k$ distinct symbols and change one position at a time to a fresh symbol, choosing the positions in bit-reversal order; join the versions with fresh separators and encode the result in binary. The string $T_k$ has length $\\Theta(k^2\\log k)$ and $z_{no} = O(k)$, while every LZ-End parse has $\\Omega(k\\log k)$ phrases (Thm. 2.1). The authors call this the snapshot string construction: $\\mathcal{S}$ is the string over a growing alphabet (§3), and $T_k$ is its binary encoding $\\mathcal{S}_B = E(\\mathcal{S})$ (§4.3). They note that the construction is closely related to the bit-reversal block strings of Shibata and Fujie.",
+      "values": {
+        "zno": {
+          "atMost": "sqrt(n/log n)",
+          "cites": [
+            {
+              "key": "bille26end",
+              "where": "Thm. 2.1: $z_{no} = O(k)$ on a string of length $\\Theta(k^2\\log k)$"
+            }
+          ]
+        },
+        "zend": {
+          "atLeast": "sqrt(n log n)",
+          "cites": [
+            {
+              "key": "bille26end",
+              "where": "Thm. 2.1: every LZ-End parse has at least $(k\\log_2 k)/2$ phrases"
+            }
+          ]
+        },
+        "g": {
+          "atLeast": "sqrt(n log n)",
+          "cites": [
+            {
+              "key": "bille26end",
+              "where": "Cor. 2.3"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "related": {
+    "about": "Families from the literature that are built on the same words as families of the figure but are not drawn there. Table only: no arrow is coloured by them and they have no `values`. `name`, `define`, `shows` and `why` are prose with $...$ math; `why` may link to a page of this site as [label](nodes/x.html) or [label](edges/x-y.html); `cites` are listed after `shows`. Each row keeps the notation and indexing of its source.",
+    "groups": [
+      {
+        "id": "fib",
+        "title": "Built on Fibonacci words",
+        "items": [
+          {
+            "id": "fib-plus",
+            "name": "Fibonacci-plus words",
+            "define": "$s_{2k}\\,b$ and $s_{2k+1}\\,a$ for $k \\ge 2$: a Fibonacci word with one more character at its end, indexed from $s_0 = b$, $s_1 = a$ (Def. 2). The name is the authors'.",
+            "shows": "For the BWT without an end marker, $r(v) = 4$ while $r(v^R) = 2k$, so reversing the string changes $r$ by a factor $\\Theta(\\log n)$. The same paper extends the construction to standard-plus words (Def. 3). With the end marker, $r_\\$(w^R)/r_\\$(w) = \\Omega(\\log n)$ on the Fibonacci-plus words $F_k a$ with $k$ even, in the indexing of the figure.",
+            "cites": [
+              {
+                "key": "giuliani21",
+                "where": "Props. 2 and 3, Thm. 1"
+              },
+              {
+                "key": "bblSurvey25",
+                "where": "§5.3.1"
+              },
+              {
+                "key": "bannai26reversal",
+                "where": "Prop. 35 in App. A of the full version, for $r_\\$$"
+              }
+            ],
+            "why": "It shows how far reversal can move $r$, recorded on [the page for $r$](nodes/r.html). It does not separate two measures."
+          },
+          {
+            "id": "fib-edit",
+            "name": "Fibonacci words with one character edited",
+            "define": "The Fibonacci word $s$ of even order $2k > 4$, from $s_0 = b$, $s_1 = a$, which is $F_{2k+1}$ in the figure, after one insertion, deletion or substitution. The authors give these words no name.",
+            "shows": "For the BWT without an end marker, where $r(s) = 2$: inserting a $b$ at one particular position gives $\\Theta(\\log n)$ runs (Prop. 3), deleting the last character gives $2k$ (Prop. 4), and replacing the last character, a $b$, by $a$ gives $2k + 2$ (Prop. 14). With the end marker, appending $b$ to the Lyndon rotation of $s$ gives $r_\\$ = \\Theta(\\log n)$ (Prop. 35).",
+            "cites": [
+              {
+                "key": "giulianiBit25",
+                "where": "Props. 3, 4, 14 and 35"
+              }
+            ],
+            "why": "It shows how far one edit can move $r$, recorded on [the page for $r$](nodes/r.html)."
+          },
+          {
+            "id": "fib-letters",
+            "name": "Fibonacci words followed by smaller letters",
+            "define": "$\\varphi^{2i}(a)\\,c_1 c_2 \\cdots c_k$ and its image under $\\mu$, where $\\varphi$ is the Fibonacci morphism $a \\mapsto ab$, $b \\mapsto a$, the letters $c_1 < \\dots < c_k$ are smaller than $a$, and $\\mu$ extends $\\varphi$ by $c_j \\mapsto c_j$. The authors give the family no name.",
+            "shows": "For the BWT without an end marker, $r = k + 3$ on the first words (Lem. 26) and $r = \\Omega(\\log n)$ on their images (Lem. 27). So over three or more letters a morphism can increase $r$ by more than any constant (Prop. 28).",
+            "cites": [
+              {
+                "key": "fici23",
+                "where": "Lems. 26 and 27, Prop. 28"
+              }
+            ],
+            "why": "With $k = 1$ and $c_1 = \\$$ these are the even and the odd Fibonacci words of the figure with their end marker. More letters add no separation; the result is about $r$ under morphisms."
+          },
+          {
+            "id": "nakashima-t2k",
+            "name": "The strings $T_{2k}$ of Nakashima et al.",
+            "define": "$F_{2k}$ with its rightmost $b$ replaced by $a$, where $F_1 = b$, $F_2 = a$ as in the figure. $v$ is taken on the string itself, with no end marker. The authors give the family no name.",
+            "shows": "$v(T_{2k}) = 2k - 2$, while $v(F_{2k}) = 4$, so $v$ grows by a factor $\\Theta(\\log n)$ after one substitution.",
+            "cites": [
+              {
+                "key": "nakashima24",
+                "where": "Thm. 6, with Lem. 20 for $v(F_{2k})$"
+              }
+            ],
+            "why": "It shows how far one edit can move $v$, recorded on [the page for $v$](nodes/v.html)."
+          },
+          {
+            "id": "fib-order",
+            "name": "Fibonacci words under the alphabet order $b \\prec a$",
+            "define": "The words $F_k$ of the figure, compared with $b$ smaller than $a$; no end marker.",
+            "shows": "For $k \\ge 6$, $v(F_k) = \\lceil k/2\\rceil + 1$ if $k$ is odd and $a \\prec b$, or $k$ is even and $b \\prec a$; in the other two cases $v(F_k) = 4$. Exchanging the two letters in the order exchanges the odd and the even words.",
+            "cites": [
+              {
+                "key": "nakashima24",
+                "where": "Thm. 19"
+              }
+            ],
+            "why": "The figure fixes $a < b$. The other order gives the same two growth rates with the parities exchanged, so it adds no separation; it shows how far the alphabet order can move $v$."
+          },
+          {
+            "id": "cfk-rev",
+            "name": "The strings $(cF_k)^R$ for odd $k$",
+            "define": "The reverse of $cF_k$, where $c$ is a letter larger than $a$ and $b$, and $F_1 = b$, $F_2 = a$ as in the figure. The authors give the family no name.",
+            "shows": "$v(cF_k) = \\Theta(\\log n)$ (Lem. 30), while $v((cF_k)^R) = 6$ for odd $k \\ge 9$ (Lem. 31): reversing the string changes $v$ by a factor $\\Theta(\\log n)$ (Prop. 29).",
+            "cites": [
+              {
+                "key": "bannai26reversal",
+                "where": "Lems. 30 and 31, Prop. 29"
+              }
+            ],
+            "why": "It shows how far reversal can move $v$, recorded on [the page for $v$](nodes/v.html)."
+          },
+          {
+            "id": "lyndon-rev",
+            "name": "Lyndon rotations of Fibonacci words and their reverses",
+            "define": "$v_k$ is the Lyndon rotation, the lexicographically smallest rotation, of the Fibonacci word of order $k$, from $F_0 = b$, $F_1 = a$. The family is the $v_k$ together with $v_k^R$.",
+            "shows": "$r_B(v_k) = 2$, while the bijective BWT of $v_k^R$ has exactly $2(k-2)$ runs: reversing the string changes $r_B$ by a factor $\\Theta(\\log n)$.",
+            "cites": [
+              {
+                "key": "biagi24",
+                "where": null
+              },
+              {
+                "key": "bblSurvey25",
+                "where": "§5.3.1, Thm. 15"
+              }
+            ],
+            "why": "It shows how far reversal can move $r_B$, recorded on [the page for $r_B$](nodes/rB.html)."
+          },
+          {
+            "id": "lyndon-edit",
+            "name": "Fibonacci Lyndon conjugates with one character edited",
+            "define": "$L_{2k}$, the Lyndon conjugate of the Fibonacci word $F_{2k}$, from $F_0 = b$, $F_1 = a$, after one deletion, substitution or insertion. Fibonacci Lyndon conjugate is the authors' term.",
+            "shows": "$r_B(L_{2k}) = 2$ (Lem. 33), but at least $k$ runs remain after deleting the last character (Thm. 5), substituting it (Thms. 6 and 7) or inserting one character (Thms. 8 and 9): one edit multiplies $r_B$ by $\\Omega(\\log n)$.",
+            "cites": [
+              {
+                "key": "jeon25",
+                "where": "Lem. 33 and Thms. 5 to 9"
+              },
+              {
+                "key": "bblSurvey25",
+                "where": "§5.3.2, Thm. 16"
+              }
+            ],
+            "why": "It shows how far one edit can move $r_B$, recorded on [the page for $r_B$](nodes/rB.html)."
+          },
+          {
+            "id": "b-fstar",
+            "name": "The strings $w_k = b\\,F^*_{2k}$",
+            "define": "The letter $b$ followed by $F^*_{2k}$, the lexicographically smallest rotation of the Fibonacci word $F_{2k}$, from $F_0 = b$, $F_1 = a$. The authors give the family no name.",
+            "shows": "$r_B(w_k) = 3$ (Lem. 3), while $r(w_k) = 2k$ for the BWT without an end marker (Cor. 6); so $r = \\Omega(r_B\\log n)$ in that sense (Thm. 2).",
+            "cites": [
+              {
+                "key": "bannaiIN25",
+                "where": "Thm. 2, with Lem. 3 and Cor. 6"
+              },
+              {
+                "key": "bblSurvey25",
+                "where": "§5.4, Thm. 18"
+              }
+            ],
+            "why": "The separation holds only for $r$ without the end marker. The figure's $r$ is taken on $T\\$$, and there the same strings have $r = O(1)$; see the arrow between [$r$ and $r_B$](edges/r-rB.html)."
+          },
+          {
+            "id": "bbwt-inverse",
+            "name": "Strings whose bijective BWT is a Fibonacci word",
+            "define": "The string $w$ with $\\mathrm{BBWT}(w) = F_k$ for prime $k$, from $F_0 = b$, $F_1 = a$. The authors give the family no name.",
+            "shows": "$\\delta(w) = \\Omega(n/\\log n)$, although its transform, a Fibonacci word, has $r = 2$ and $z, g = O(\\log n)$: the bijective BWT can take a nearly incompressible string to a highly compressible one.",
+            "cites": [
+              {
+                "key": "bannaiIN25",
+                "where": "Thm. 16"
+              },
+              {
+                "key": "bblSurvey25",
+                "where": "§5.6, Thm. 28"
+              }
+            ],
+            "why": "It compares a string with its transform, not two measures on one string. On $w$ itself $\\delta = \\Omega(n/\\log n)$ already, as on the de Bruijn sequences of the figure."
+          }
+        ]
+      },
+      {
+        "id": "tm",
+        "title": "Built on the Thue–Morse sequence",
+        "items": [
+          {
+            "id": "tm-like",
+            "name": "Images under Thue–Morse-like morphisms",
+            "define": "$\\tau_{p,q}(w)$ for a binary word $w$ that contains both letters, where $\\tau_{p,q}$ maps $a \\mapsto ab^p$, $b \\mapsto ba^q$ with $p, q > 0$ (Def. 22); $\\tau_{1,1}$ is the Thue–Morse morphism. Thue–Morse-like is the authors' term.",
+            "shows": "For the BWT without an end marker, $r(\\tau_{p,q}(w)) = r(w) + 2$ (Lem. 24). Applied $k - 1$ times to $ab$ with $p = q = 1$, this gives $r(t_k) = 2k$ on the Thue–Morse words; that step is made here. The authors note that the BWT of the Thue–Morse words had been described before, by Brlek et al. among others.",
+            "cites": [
+              {
+                "key": "fici23",
+                "where": "Def. 22 and Lem. 24"
+              },
+              {
+                "key": "brlek19",
+                "where": null
+              }
+            ],
+            "why": "The Thue–Morse words themselves are in the figure, where $r$ is taken on $t_k\\$$ and is $\\Theta(\\log n)$ as well. The result is about $r$ under morphisms."
+          },
+          {
+            "id": "tm-prefixes",
+            "name": "Thue–Morse prefixes joined by separators",
+            "define": "$T(k_1)\\,|_1\\,T(k_2)\\,|_2 \\cdots |_{p-1}\\,T(k_p)$, where $T(k)$ is the prefix of length $k$ of the infinite Thue–Morse word over $\\{a, b\\}$, the $k_i$ are distinct and the $|_i$ are distinct separators. The authors give the family no name.",
+            "shows": "$z = O(\\log n)$, while the smallest iterated straight-line program of degree $d$ has size $g_{it(d)} = \\Omega(\\log^2 n/\\log\\log n)$. The proof relies on Thue–Morse prefixes being cube-free and takes its bounds on $z$ and $g$ from Bille et al. 2018.",
+            "cites": [
+              {
+                "key": "navUrbina24islp",
+                "where": "Lem. 3"
+              }
+            ],
+            "why": "$g_{it(d)}$ is not one of the figure's measures. The construction follows that of Bille et al. 2018, which is in the figure and uses a square-free ternary sequence read off the Thue–Morse sequence."
+          }
+        ]
+      },
+      {
+        "id": "pd",
+        "title": "Built on the period-doubling sequence",
+        "items": [
+          {
+            "id": "period-doubling",
+            "name": "Period-doubling sequence",
+            "define": "$S_0 = a$ and $S_k$ is the image of $S_{k-1}$ under the morphism $a \\mapsto ab$, $b \\mapsto aa$; $S_k$ has length $2^k$ (Def. 3). The authors use this name.",
+            "shows": "The non-overlapping LZ77 parse of $S_k$ has $k + 1$ phrases (Prop. 10) and its greedy LZ-End parse $2k - f(k)$ with $f(k) = O(\\log^* k)$ (Thm. 11), so the ratio tends to 2 over a binary alphabet (Cor. 12). Both parses end each phrase with an explicit character, unlike the figure's. Separately, Fici et al. show that the period-doubling morphism can increase $r$ by $\\Omega(\\sqrt n)$ on other words.",
+            "cites": [
+              {
+                "key": "ideue21",
+                "where": "Prop. 10, Thm. 11 and Cor. 12"
+              },
+              {
+                "key": "fici23",
+                "where": "Lem. 29 and Prop. 31, for $r$ under the morphism"
+              }
+            ],
+            "why": "It shows a constant factor, not a separation. A family on which every LZ-End parse is larger than $z_{no}$ by a factor $\\Omega(\\log n)$ came later: the strings $T_k$ of Bille et al. above, at the arrow between [$z_{no}$ and $z_{end}$](edges/zno-zend.html)."
+          }
+        ]
+      }
+    ]
+  }
+}
